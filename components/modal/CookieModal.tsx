@@ -2,18 +2,18 @@ import { when } from '@legendapp/state'
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { BaseCenterModal } from './BaseCenterModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { TextInput, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { gray } from '@radix-ui/colors'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { t } from 'i18next'
 import { showToast } from '@/lib/toast'
 import { isWeb } from '@/lib/utils'
 import { getDocumentAsync } from 'expo-document-picker'
 import { mainClient } from '@/lib/main-client'
 import { SIGN_IN_FAQ_URL } from '@/lib/help'
-import { NouLink } from '../link/NouLink'
+import { MindLink } from '../link/MindLink'
 import { settings$ } from '@/states/settings'
 import { isPlayerForeground, isSplitWatchEnabled } from '@/lib/split-view'
 import { watchLoadUrl } from '@/lib/watch-load-url'
@@ -151,11 +151,11 @@ export const CookieModal = () => {
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-5">
-        <NouText className="text-lg font-semibold mb-4">{t('settings.injectCookieTitle')}</NouText>
-        <NouText className="mb-4 text-gray-400 text-sm leading-5">{t('settings.injectCookieHint')}</NouText>
-        <NouLink href={SIGN_IN_FAQ_URL} className="mb-4 text-sm text-blue-600 dark:text-blue-400 underline">
+        <MindText className="text-lg font-semibold mb-4">{t('settings.injectCookieTitle')}</MindText>
+        <MindText className="mb-4 text-gray-400 text-sm leading-5">{t('settings.injectCookieHint')}</MindText>
+        <MindLink href={SIGN_IN_FAQ_URL} className="mb-4 text-sm text-blue-600 dark:text-blue-400 underline">
           {t('settings.cookieFaq')}
-        </NouLink>
+        </MindLink>
         <TextInput
           className="border border-gray-600 rounded mb-6 text-white p-2 text-sm"
           value={text}
@@ -168,16 +168,16 @@ export const CookieModal = () => {
         />
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center gap-2">
-            <NouButton variant="outline" size="1" onPress={onClose}>
+            <MindButton variant="outline" size="1" onPress={onClose}>
               {t('buttons.cancel')}
-            </NouButton>
-            <NouButton variant="soft" size="1" onPress={onPickFile}>
+            </MindButton>
+            <MindButton variant="soft" size="1" onPress={onPickFile}>
               {t('buttons.import')}
-            </NouButton>
+            </MindButton>
           </View>
-          <NouButton size="1" onPress={onSubmit}>
+          <MindButton size="1" onPress={onSubmit}>
             {t('buttons.save')}
-          </NouButton>
+          </MindButton>
         </View>
       </View>
     </BaseCenterModal>

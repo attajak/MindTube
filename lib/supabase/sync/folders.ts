@@ -5,7 +5,7 @@ import { RowSyncer } from './base'
 
 class FoldersSyncer extends RowSyncer<Folder> {
   NAME = 'folders'
-  TABLE_NAME = 'nou_folders'
+  TABLE_NAME = 'mind_folders'
   COLUMNS = 'id,name,json,created_at,updated_at'
 
   isPersistLoaded = () =>

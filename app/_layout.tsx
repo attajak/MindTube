@@ -4,7 +4,7 @@ import './global.css'
 import { StatusBar } from 'expo-status-bar'
 import { settings$ } from '@/states/settings'
 import { AppState, Appearance, View, useColorScheme } from 'react-native'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { useObserveEffect, useValue } from '@legendapp/state/react'
 import { Slot } from 'expo-router'
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -50,7 +50,7 @@ function RootLayoutContent() {
 
   useEffect(() => {
     return () => {
-      ;(NouTubeViewModule as any).exit?.()
+      ;(MindTubeViewModule as any).exit?.()
     }
   }, [])
 

@@ -1,4 +1,4 @@
-import { nouStorage } from './utils'
+import { mindStorage } from './utils'
 
 export interface Segment {
   // https://wiki.sponsor.ajay.app/w/Types#Category
@@ -8,7 +8,7 @@ export interface Segment {
 }
 
 export function isSponsorBlockEnabled() {
-  const value = nouStorage.getItem('nou:settings')
+  const value = mindStorage.getItem('mind:settings')
   if (!value) {
     return false
   }
@@ -33,8 +33,8 @@ const categoryColors: Record<string, string> = {
   filler: '#7300ff',
 }
 
-const overlayClass = '_nou_sb_segments'
-const segmentClass = '_nou_sb_segment'
+const overlayClass = '_mind_sb_segments'
+const segmentClass = '_mind_sb_segment'
 
 // The bar that spans the whole duration: new mobile layout, then desktop, then the older mobile one.
 const progressBarSelectors = ['.ytChapteredProgressBarHost', '.ytp-progress-list', '.progress-bar-line', '.progress-bar-background']
@@ -93,7 +93,7 @@ function getChapters(bar: HTMLElement): Chapter[] {
 
 export function clearSkipSegments() {
   for (const el of document.querySelectorAll(`.${overlayClass}`)) {
-    ;(el.parentElement as HTMLElement | null)?.removeAttribute('data-nou-sb')
+    ;(el.parentElement as HTMLElement | null)?.removeAttribute('data-mind-sb')
     el.remove()
   }
 }
@@ -115,7 +115,7 @@ export function renderSkipSegments(videoId: string, segments: Segment[], duratio
     const key = `${videoId}:${duration}:${segmentKey}:${bar.offsetWidth}:${chapterKey}`
     // YouTube re-renders and resizes its controls, so redraw whenever the
     // overlay went away or its segments/chapter geometry changed.
-    if (overlay && bar.dataset.nouSb === key) {
+    if (overlay && bar.dataset.mindSb === key) {
       continue
     }
     overlay?.remove()
@@ -124,7 +124,7 @@ export function renderSkipSegments(videoId: string, segments: Segment[], duratio
       bar.style.position = 'relative'
     }
     bar.append(buildOverlay(segments, duration, chapters))
-    bar.dataset.nouSb = key
+    bar.dataset.mindSb = key
   }
 }
 

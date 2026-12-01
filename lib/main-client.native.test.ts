@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test'
 import { settings$ } from '@/states/settings'
 
-mock.module('@/modules/nou-tube-view', () => ({ default: {} }))
+mock.module('@/modules/mind-tube-view', () => ({ default: {} }))
 const requestDirectoryPermissionsAsync = mock(async (_initialUri: string | null): Promise<{
   granted: boolean
   directoryUri?: string

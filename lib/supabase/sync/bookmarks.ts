@@ -43,7 +43,7 @@ export function foldBookmarksByUrl(rows: Bookmark[], synced: (id: string) => boo
 
 class BookmarksSyncer extends RowSyncer<Bookmark> {
   NAME = 'bookmarks'
-  TABLE_NAME = 'nou_bookmarks'
+  TABLE_NAME = 'mind_bookmarks'
   COLUMNS = 'id,url,title,json,created_at,updated_at'
 
   isPersistLoaded = () =>

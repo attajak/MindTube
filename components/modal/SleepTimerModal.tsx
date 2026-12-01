@@ -1,11 +1,11 @@
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { BaseCenterModal } from './BaseCenterModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { TextInput, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { gray } from '@radix-ui/colors'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { t } from 'i18next'
 import { showToast } from '@/lib/toast'
 import {
@@ -80,31 +80,31 @@ export const SleepTimerModal = () => {
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-5">
-        <NouText className="mb-2 text-lg font-semibold">{t('sleepTimer.label')}</NouText>
+        <MindText className="mb-2 text-lg font-semibold">{t('sleepTimer.label')}</MindText>
         {showingActiveState ? (
           <>
-            <NouText className="mb-3 text-sm leading-5 text-gray-400">{t('sleepTimer.activeHint')}</NouText>
-            <NouText className="mb-6 text-4xl font-semibold tracking-tight">
+            <MindText className="mb-3 text-sm leading-5 text-gray-400">{t('sleepTimer.activeHint')}</MindText>
+            <MindText className="mb-6 text-4xl font-semibold tracking-tight">
               {formatSleepTimerRemaining(remainingMs)}
-            </NouText>
+            </MindText>
             <View className="flex-row items-center justify-end gap-2">
-              <NouButton variant="soft" size="1" onPress={() => void onCancelTimer()}>
+              <MindButton variant="soft" size="1" onPress={() => void onCancelTimer()}>
                 {t('sleepTimer.cancel')}
-              </NouButton>
-              <NouButton size="1" onPress={() => setReplaceMode(true)}>
+              </MindButton>
+              <MindButton size="1" onPress={() => setReplaceMode(true)}>
                 {t('sleepTimer.replace')}
-              </NouButton>
+              </MindButton>
             </View>
           </>
         ) : (
           <>
-            <NouText className="mb-5 text-sm leading-5 text-gray-400">{t('sleepTimer.hint')}</NouText>
+            <MindText className="mb-5 text-sm leading-5 text-gray-400">{t('sleepTimer.hint')}</MindText>
 
             <View className="mb-5 flex-row flex-wrap gap-2">
               {SLEEP_TIMER_MINUTES_PRESETS.map((minutes) => (
-                <NouButton key={minutes} variant="soft" size="1" onPress={() => void setTimer(minutes)}>
+                <MindButton key={minutes} variant="soft" size="1" onPress={() => void setTimer(minutes)}>
                   {t('sleepTimer.preset', { value: minutes })}
-                </NouButton>
+                </MindButton>
               ))}
             </View>
 
@@ -118,7 +118,7 @@ export const SleepTimerModal = () => {
             />
 
             <View className="flex-row items-center justify-between">
-              <NouButton
+              <MindButton
                 variant="outline"
                 size="1"
                 onPress={() => {
@@ -130,10 +130,10 @@ export const SleepTimerModal = () => {
                 }}
               >
                 {t('buttons.cancel')}
-              </NouButton>
-              <NouButton size="1" onPress={() => void onSubmit()}>
+              </MindButton>
+              <MindButton size="1" onPress={() => void onSubmit()}>
                 {t('sleepTimer.set')}
-              </NouButton>
+              </MindButton>
             </View>
           </>
         )}

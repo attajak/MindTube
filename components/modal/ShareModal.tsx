@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native'
 import { useState } from 'react'
 import { BaseCenterModal } from './BaseCenterModal'
 import { ui$ } from '@/states/ui'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useValue } from '@legendapp/state/react'
 import { share } from '@/lib/share'
 import { fixSharingUrl } from '@/lib/page'
@@ -50,7 +50,7 @@ const ShareModalContent: React.FC<{ pageUrl: string; videoUrl: string }> = ({ pa
   return (
     <BaseCenterModal onClose={onClose} containerClassName="w-[24rem] max-w-[88vw]">
       <View className="p-6">
-        <NouText className="text-lg font-semibold text-center">{t('menus.share')}</NouText>
+        <MindText className="text-lg font-semibold text-center">{t('menus.share')}</MindText>
         <View className="mt-4 gap-3">
           {options.map((option) => (
             <Pressable
@@ -63,10 +63,10 @@ const ShareModalContent: React.FC<{ pageUrl: string; videoUrl: string }> = ({ pa
             >
               <MaterialIcons name={option.icon} size={22} color={tw('zinc-500')} />
               <View className="flex-1">
-                <NouText className="font-medium">{option.label}</NouText>
-                <NouText className="mt-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={1}>
+                <MindText className="font-medium">{option.label}</MindText>
+                <MindText className="mt-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={1}>
                   {fixSharingUrl(option.url)}
-                </NouText>
+                </MindText>
               </View>
             </Pressable>
           ))}
@@ -81,7 +81,7 @@ const ShareModalContent: React.FC<{ pageUrl: string; videoUrl: string }> = ({ pa
                 size={20}
                 color={includePosition ? tw('indigo-500') : tw('zinc-500')}
               />
-              <NouText className="text-sm">{t('modals.shareIncludePosition', 'Include current position')}</NouText>
+              <MindText className="text-sm">{t('modals.shareIncludePosition', 'Include current position')}</MindText>
             </Pressable>,
           )}
         </View>

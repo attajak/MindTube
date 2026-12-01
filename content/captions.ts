@@ -1,6 +1,6 @@
 import { buildCaptionCss, captionFontSizeIncrement, type SystemCaptionStyle } from '../lib/captions'
-import { noutubeSettingsEvent } from './noutube'
-import { nouStorage } from './utils'
+import { mindtubeSettingsEvent } from './mindtube'
+import { mindStorage } from './utils'
 
 let player: any = null
 
@@ -9,11 +9,11 @@ let player: any = null
  * user picked there has to be stashed somewhere that survives a reload —
  * otherwise a later reload would read our override back as the "original".
  */
-const savedFontSizeKey = 'nou:caption-font-size'
+const savedFontSizeKey = 'mind:caption-font-size'
 
 const readSavedFontSize = () => {
   try {
-    const raw = nouStorage.getItem(savedFontSizeKey)
+    const raw = mindStorage.getItem(savedFontSizeKey)
     if (raw == null) {
       return null
     }
@@ -25,7 +25,7 @@ const readSavedFontSize = () => {
 }
 
 export const getSystemCaptionStyle = (): SystemCaptionStyle | null =>
-  ((window.NouTube?.getSettings?.() as any)?.captionStyle as SystemCaptionStyle) || null
+  ((window.MindTube?.getSettings?.() as any)?.captionStyle as SystemCaptionStyle) || null
 
 export const getCaptionCss = () => buildCaptionCss(getSystemCaptionStyle())
 
@@ -60,7 +60,7 @@ export function applyCaptionFontScale(el?: any) {
     if (saved != null) {
       try {
         target.setOption('captions', 'fontSize', saved)
-        nouStorage.removeItem(savedFontSizeKey)
+        mindStorage.removeItem(savedFontSizeKey)
       } catch {}
     }
     return
@@ -71,7 +71,7 @@ export function applyCaptionFontScale(el?: any) {
   if (saved == null) {
     try {
       const current = target.getOption?.('captions', 'fontSize')
-      nouStorage.setItem(savedFontSizeKey, String(typeof current === 'number' ? current : 0))
+      mindStorage.setItem(savedFontSizeKey, String(typeof current === 'number' ? current : 0))
     } catch {}
   }
 
@@ -83,6 +83,6 @@ export function applyCaptionFontScale(el?: any) {
 export function installSystemCaptionStyle() {
   // The CSS half rides on the shared injected stylesheet, which already
   // re-renders on this event; only the font size needs its own re-apply.
-  window.addEventListener(noutubeSettingsEvent, () => applyCaptionFontScale())
+  window.addEventListener(mindtubeSettingsEvent, () => applyCaptionFontScale())
   applyCaptionFontScale()
 }

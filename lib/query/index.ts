@@ -3,7 +3,7 @@ import { auth$ } from '@/states/auth'
 
 const HOST = 'https://a.inks.page'
 
-export interface NoutubeIosEntitlement {
+export interface MindtubeIosEntitlement {
   status: string
   productId?: string | null
   expiresAt?: string | null
@@ -11,28 +11,28 @@ export interface NoutubeIosEntitlement {
   linkedEmail?: string | null
 }
 
-export interface NoutubeEntitlement {
+export interface MindtubeEntitlement {
   plan: string
   source: 'none' | 'stripe' | 'app_store'
   email?: string | null
-  ios?: NoutubeIosEntitlement | null
+  ios?: MindtubeIosEntitlement | null
 }
 
 export interface PrepareIosPurchaseResponse {
   appAccountToken: string
   email: string
-  entitlement: NoutubeEntitlement
+  entitlement: MindtubeEntitlement
 }
 
 export interface SyncIosTransactionResponse {
-  entitlement: NoutubeEntitlement
+  entitlement: MindtubeEntitlement
 }
 
 export interface WebAuthLinkResponse {
   token?: string | null
 }
 
-const defaultEntitlement: NoutubeEntitlement = {
+const defaultEntitlement: MindtubeEntitlement = {
   plan: 'free',
   source: 'none',
 }
@@ -41,7 +41,7 @@ function getErrorMessage(payload: any, fallback?: string) {
   return payload?.error?.json?.message || payload?.message || fallback || 'Request failed'
 }
 
-async function callNoutubeApi<T>(
+async function callMindtubeApi<T>(
   path: string,
   init?: RequestInit,
   authorization = auth$.accessToken.get(),
@@ -75,26 +75,26 @@ async function callNoutubeApi<T>(
   return payload?.result?.data as T
 }
 
-export const getMeQuery = (options?: Partial<UseQueryOptions<NoutubeEntitlement>>) => ({
+export const getMeQuery = (options?: Partial<UseQueryOptions<MindtubeEntitlement>>) => ({
   queryKey: ['me'],
   queryFn: async () => {
     if (!auth$.accessToken.get()) {
       return defaultEntitlement
     }
-    return callNoutubeApi<NoutubeEntitlement>('noutube.me')
+    return callMindtubeApi<MindtubeEntitlement>('mindtube.me')
   },
   staleTime: 15 * 60 * 1000, // 15 minutes
   ...options,
 })
 
 export const fetchWebAuthLink = (accessToken: string) =>
-  callNoutubeApi<WebAuthLinkResponse>('users.link', undefined, accessToken)
+  callMindtubeApi<WebAuthLinkResponse>('users.link', undefined, accessToken)
 
 export const prepareIosPurchase = () =>
-  callNoutubeApi<PrepareIosPurchaseResponse>('noutube.prepareIosPurchase', { method: 'POST' })
+  callMindtubeApi<PrepareIosPurchaseResponse>('mindtube.prepareIosPurchase', { method: 'POST' })
 
 export const syncIosTransaction = (signedTransactionInfo: string) =>
-  callNoutubeApi<SyncIosTransactionResponse>('noutube.syncIosTransaction', {
+  callMindtubeApi<SyncIosTransactionResponse>('mindtube.syncIosTransaction', {
     method: 'POST',
     body: JSON.stringify({ signedTransactionInfo }),
   })

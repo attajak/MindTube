@@ -11,11 +11,11 @@ import {
 import { transformWatchResponseStream } from '@/lib/watch-response-stream'
 import { noAdFetchArgs, noAdRequestBody } from './no-ad-request'
 
-const adsBlocked = () => window.NouTube?.getSettings?.()?.blockAds !== false
+const adsBlocked = () => window.MindTube?.getSettings?.()?.blockAds !== false
 
 // The embedded player response gets the same treatment as a fetched one below.
 const playerOptions = () => ({
-  showOriginalVideoTitle: Boolean(window.NouTube?.getSettings?.()?.showOriginalVideoTitle),
+  showOriginalVideoTitle: Boolean(window.MindTube?.getSettings?.()?.showOriginalVideoTitle),
   blockAds: adsBlocked(),
 })
 
@@ -28,10 +28,10 @@ export function intercept() {
     },
     set(value) {
       try {
-        const blocklist = window.NouTube?.getBlocklist?.()
-        filterListResponse(value, blocklist, { blockAds: adsBlocked(), hideShorts: window.NouTube?.shortsHidden })
+        const blocklist = window.MindTube?.getBlocklist?.()
+        filterListResponse(value, blocklist, { blockAds: adsBlocked(), hideShorts: window.MindTube?.shortsHidden })
       } catch (error) {
-        console.error('NouScript initialData:', error)
+        console.error('MindScript initialData:', error)
       }
       initialData = value
     },
@@ -48,7 +48,7 @@ export function intercept() {
         filterPlayerResponse(value, playerOptions())
       }
     } catch (error) {
-      console.error('NouScript initialPlayerResponse:', error)
+      console.error('MindScript initialPlayerResponse:', error)
     }
     return value
   }
@@ -72,7 +72,7 @@ export function intercept() {
     },
     set(value) {
       try {
-        const blocklist = window.NouTube?.getBlocklist?.()
+        const blocklist = window.MindTube?.getBlocklist?.()
         const options = { blockAds: adsBlocked() }
         if (typeof value === 'string') {
           value = transformReelResponse(value, blocklist, options)
@@ -80,7 +80,7 @@ export function intercept() {
           filterListResponse(value, blocklist, options)
         }
       } catch (error) {
-        console.error('NouScript initialReelSequence:', error)
+        console.error('MindScript initialReelSequence:', error)
       }
       initialReelSequence = value
     },
@@ -95,16 +95,16 @@ export function intercept() {
   window.fetch = async (...args) => {
     const request = args[0]
     const url = request instanceof Request ? request.url : request.toString()
-    let res = await winFetch(...((window as any).NouTubeNoAdRequests && adsBlocked() ? await noAdFetchArgs(args) : args))
+    let res = await winFetch(...((window as any).MindTubeNoAdRequests && adsBlocked() ? await noAdFetchArgs(args) : args))
     // Relative to the page, as fetch itself resolves it: without a base a relative
     // url throws here and turns a response that arrived fine into a rejection.
     const match = new URL(url, location.origin).pathname.match(RE_INTERCEPT)
-    const blocklist = window.NouTube?.getBlocklist?.()
-    const settings = window.NouTube?.getSettings?.()
+    const blocklist = window.MindTube?.getBlocklist?.()
+    const settings = window.MindTube?.getSettings?.()
     const options = {
       showOriginalVideoTitle: Boolean(settings?.showOriginalVideoTitle),
       blockAds: settings?.blockAds !== false,
-      hideShorts: window.NouTube?.shortsHidden,
+      hideShorts: window.MindTube?.shortsHidden,
     }
     if (res.status > 200 || !match) {
       return res
@@ -137,7 +137,7 @@ export function intercept() {
         }[match[1]] || ((text: string, blocklist?: any) => transformPlayerResponse(text, blocklist, options))
       return new Response(fn(text, blocklist), responseInit)
     } catch (error) {
-      console.error('NouScript:', error)
+      console.error('MindScript:', error)
     }
     return new Response(text, responseInit)
   }
@@ -151,7 +151,7 @@ export function intercept() {
   const playerEndpoints = new WeakMap<XMLHttpRequest, string>()
   XMLHttpRequest.prototype.send = function (body) {
     const endpoint = playerEndpoints.get(this)
-    const rewritten = (window as any).NouTubeNoAdRequests && adsBlocked() && endpoint ? noAdRequestBody(endpoint, body) : null
+    const rewritten = (window as any).MindTubeNoAdRequests && adsBlocked() && endpoint ? noAdRequestBody(endpoint, body) : null
     return xhrSend.call(this, (rewritten ?? body) as XMLHttpRequestBodyInit)
   }
   XMLHttpRequest.prototype.open = function (...args: any[]) {
@@ -176,12 +176,12 @@ export function intercept() {
       // Preserve the native InvalidStateError for responseText on JSON XHRs.
       if (asText && this.responseType === 'json') return original()
       if (cached) return this.responseType === 'json' ? filteredJson : filteredText
-      const blocklist = window.NouTube?.getBlocklist?.()
-      const settings = window.NouTube?.getSettings?.()
+      const blocklist = window.MindTube?.getBlocklist?.()
+      const settings = window.MindTube?.getSettings?.()
       const options = {
         showOriginalVideoTitle: Boolean(settings?.showOriginalVideoTitle),
         blockAds: settings?.blockAds !== false,
-        hideShorts: window.NouTube?.shortsHidden,
+        hideShorts: window.MindTube?.shortsHidden,
       }
       try {
         const fn =
@@ -198,7 +198,7 @@ export function intercept() {
         cached = true
         return this.responseType === 'json' ? filteredJson : filteredText
       } catch (error) {
-        console.error('NouScript:', error)
+        console.error('MindScript:', error)
         // A malformed/changed payload should pass through once, not be parsed
         // and logged again on every property read.
         if (this.responseType === 'json') filteredJson = responseGetter.call(this)

@@ -2,7 +2,7 @@ import { twColor } from './theme'
 
 // Toasts use an inverted surface: a dark chip in light mode, a light chip in
 // dark mode. Colors are inlined rather than set through classNames so they
-// cannot be overridden by a component's own text color (see NouText).
+// cannot be overridden by a component's own text color (see MindText).
 export interface ToastColors {
   background: string
   text: string

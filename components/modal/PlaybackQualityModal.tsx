@@ -2,17 +2,17 @@ import { View } from 'react-native'
 import { BaseCenterModal } from './BaseCenterModal'
 import { ui$ } from '@/states/ui'
 import { settings$ } from '@/states/settings'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useValue } from '@legendapp/state/react'
 import { clsx } from '@/lib/utils'
 import { playbackQualities } from '@/lib/playback-quality'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 
 import { t } from 'i18next'
 
 export const selectPlaybackQuality = (quality: string) => {
   settings$.playbackQuality.set(quality)
-  ui$.webview.get()?.executeJavaScript(`window.NouTube.setPlaybackQuality('${quality}')`)
+  ui$.webview.get()?.executeJavaScript(`window.MindTube.setPlaybackQuality('${quality}')`)
 }
 
 export const PlaybackQualityModal = () => {
@@ -31,12 +31,12 @@ export const PlaybackQualityModal = () => {
   return (
     <BaseCenterModal onClose={() => ui$.playbackQualityModalOpen.set(false)} containerClassName="w-[24rem] max-w-[88vw]">
       <View className="p-6">
-        <NouText className="text-lg font-semibold text-center">{t('modals.playbackQuality')}</NouText>
+        <MindText className="text-lg font-semibold text-center">{t('modals.playbackQuality')}</MindText>
         <View className="mt-6 flex-row flex-wrap justify-center gap-x-3 gap-y-4">
           {playbackQualities.map((q) => {
             const active = currentQuality === q.value
             return (
-              <NouButton
+              <MindButton
                 key={q.value}
                 onPress={() => onSelect(q.value)}
                 variant={active ? 'solid' : 'outline'}
@@ -50,7 +50,7 @@ export const PlaybackQualityModal = () => {
                 textClassName={active ? 'text-white' : 'text-zinc-800 dark:text-zinc-200'}
               >
                 {q.label}
-              </NouButton>
+              </MindButton>
             )
           })}
         </View>

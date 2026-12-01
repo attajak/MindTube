@@ -4,11 +4,11 @@ import withAndroidPlugin from './withAndroidPlugin'
 
 const screenMetrics = 'com.facebook.react.uimanager.DisplayMetricsHolder.setScreenDisplayMetrics(screenMetrics)'
 const windowMetrics = 'com.facebook.react.uimanager.DisplayMetricsHolder.setWindowDisplayMetrics(activityMetrics)'
-const desktopMode = 'expo.modules.noutubeview.nouController.updateDesktopMode(this)'
+const desktopMode = 'expo.modules.mindtubeview.mindController.updateDesktopMode(this)'
 const activity = (body = '') => `class MainActivity : ReactActivity() {\n${body}\n}`
 
 async function applyMainActivity(contents: string) {
-  const config: ExportedConfig = withAndroidPlugin({ name: 'NouTube', slug: 'noutube' })
+  const config: ExportedConfig = withAndroidPlugin({ name: 'MindTube', slug: 'mindtube' })
   const result = await config.mods!.android!.mainActivity!({
     ...config,
     modRawConfig: config,
@@ -50,7 +50,7 @@ describe('Android display metrics compatibility', () => {
 })
 
 it('enables extraction through Gradle packaging and replaces an existing false value', async () => {
-  const config: ExportedConfig = withAndroidPlugin({ name: 'NouTube', slug: 'noutube' })
+  const config: ExportedConfig = withAndroidPlugin({ name: 'MindTube', slug: 'mindtube' })
   const input = {
     ...config,
     modRawConfig: config,

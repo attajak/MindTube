@@ -1,7 +1,7 @@
 import { useValue } from '@legendapp/state/react'
 import { Pressable, View, useColorScheme } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { NouText } from './NouText'
+import { MindText } from './MindText'
 import { getToastColors } from '@/lib/toast-theme'
 import { dismissToast, toasts$ } from '@/states/toast'
 
@@ -35,9 +35,9 @@ export const Toast = () => {
             className="rounded-xl px-4 py-3 shadow-xl"
             style={{ backgroundColor: toastColors.background }}
           >
-            <NouText style={{ color: toastColors.text }} numberOfLines={3}>
+            <MindText style={{ color: toastColors.text }} numberOfLines={3}>
               {toast.message}
-            </NouText>
+            </MindText>
           </Pressable>
         ))}
       </View>

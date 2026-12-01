@@ -1,7 +1,7 @@
 import { useValue } from '@legendapp/state/react'
 import { BaseModal } from './BaseModal'
 import { ui$ } from '@/states/ui'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { bookmarks$ } from '@/states/bookmarks'
 import { useEffect, useState } from 'react'
 import { getPageType } from '@/lib/page'
@@ -70,7 +70,7 @@ export const LibraryModal = () => {
   return (
     <BaseModal onClose={() => ui$.libraryModalOpen.set(false)} useNativeModal={false}>
       <View className={clsx('px-2 flex-row justify-between items-center mb-4', isWeb && 'mt-4')}>
-        {isWeb ? <NouText /> : null}
+        {isWeb ? <MindText /> : null}
         <Segmented
           options={tabs.map((x) => x.label)}
           selectedIndex={tabIndex}
@@ -89,7 +89,7 @@ export const LibraryModal = () => {
         <>
           <View className="flex-row items-center gap-2 mb-2">
             <MaterialButton name="arrow-back" size={20} onPress={() => setCurrentFolder(undefined)} />
-            <NouText className="flex-1">{selectedFolder.name}</NouText>
+            <MindText className="flex-1">{selectedFolder.name}</MindText>
           </View>
           <FlatList
             data={filteredBookmarks}

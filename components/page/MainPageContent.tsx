@@ -8,7 +8,7 @@ import { watchLoadUrl } from '@/lib/watch-load-url'
 import { bookmarks$, newBookmark } from '@/states/bookmarks'
 import { createLogger } from '@/lib/log'
 import { EmbedVideoModal } from '@/components/modal/EmbedVideoModal'
-import NouTubeViewModule, { NouTubeView } from '@/modules/nou-tube-view'
+import MindTubeViewModule, { MindTubeView } from '@/modules/mind-tube-view'
 import { AppState, StyleSheet, View } from 'react-native'
 import { setPageUrl } from '@/lib/page'
 import { advanceQueue, trackQueuePlaying } from '@/lib/queue'
@@ -17,7 +17,7 @@ import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
 import { clsx, isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
 import type { WebviewTag } from 'electron'
-import { NouHeader } from '../header/NouHeader'
+import { MindHeader } from '../header/MindHeader'
 import { WebviewContainer } from './webview-container'
 import { PageLoadError } from './PageLoadError'
 import { syncSupabase } from '@/lib/supabase/sync'
@@ -102,7 +102,7 @@ const onScroll = ({
 function restoreLastPlaying(webview: any) {
   if (webview && settings$.restoreOnStart.get() && !restored) {
     restored = true
-    webview.executeJavaScript('window.NouTube.restoreLastPlaying()')
+    webview.executeJavaScript('window.MindTube.restoreLastPlaying()')
   }
 }
 
@@ -117,28 +117,28 @@ const executeQuietly = (webview: WebviewTag | null, script: string) => {
 // WebKit throws on localStorage while the webview is still on about:blank,
 // which must not keep the settings from reaching a page that is already up.
 const settingsSyncScript = (value: string) =>
-  `try { localStorage.setItem('nou:settings', '${value}') } catch {} window.NouTube?.setSettings?.(${value})`
+  `try { localStorage.setItem('mind:settings', '${value}') } catch {} window.MindTube?.setSettings?.(${value})`
 
 /* Keeps a background tab's video paused until the tab is first shown, so
  * restoring several watch pages at startup does not play them all at once.
  * Media events do not bubble, hence the capture listener on the document. */
 const holdPlaybackSource = `(() => {
-  window._nou_holdPlayback = true
+  window._mind_holdPlayback = true
   const pause = (video) => { try { video.pause() } catch {} }
-  if (!window._nou_holdPlaybackInstalled) {
-    window._nou_holdPlaybackInstalled = true
+  if (!window._mind_holdPlaybackInstalled) {
+    window._mind_holdPlaybackInstalled = true
     document.addEventListener('play', (e) => {
-      if (window._nou_holdPlayback && e.target instanceof HTMLMediaElement) pause(e.target)
+      if (window._mind_holdPlayback && e.target instanceof HTMLMediaElement) pause(e.target)
     }, true)
   }
   document.querySelectorAll('video, audio').forEach((video) => { if (!video.paused) pause(video) })
 })()`
-const releasePlaybackSource = 'window._nou_holdPlayback = false'
+const releasePlaybackSource = 'window._mind_holdPlayback = false'
 
 /* Tells the page which half of the split watch view it is, so it can hand over
  * the links the other half owns (see content/split-view.ts). */
 const splitRolePrelude = (enabled: boolean, role: 'browse' | 'player', mini = false) =>
-  enabled ? `window.NouTubeRole = ${JSON.stringify(role)};window.NouTubeNativeMini = ${mini};` : ''
+  enabled ? `window.MindTubeRole = ${JSON.stringify(role)};window.MindTubeNativeMini = ${mini};` : ''
 
 const getContentSettingsSnapshot = () => {
   const {
@@ -199,7 +199,7 @@ const DesktopTabView: React.FC<{
     if (!readyRef.current) return
     const snapshot = getUserStylesSnapshot()
     const value = JSON.stringify(snapshot)
-    executeQuietly(webviewRef.current, `window.NouTube?.setUserStyles?.(${value})`)
+    executeQuietly(webviewRef.current, `window.MindTube?.setUserStyles?.(${value})`)
     // Scripts enabled since the page loaded still need their first run; the
     // invalidation stands down anything still pending from the previous set,
     // and the in-page guard keeps what already ran from running twice.
@@ -213,7 +213,7 @@ const DesktopTabView: React.FC<{
     if (!readyRef.current) return
     const snapshot = getBlocklistSnapshot()
     const value = JSON.stringify(snapshot)
-    executeQuietly(webviewRef.current, `window.NouTube?.setBlocklist?.(${value})`)
+    executeQuietly(webviewRef.current, `window.MindTube?.setBlocklist?.(${value})`)
     void mainClient.setBlocklist(snapshot)
   }, [])
 
@@ -226,7 +226,7 @@ const DesktopTabView: React.FC<{
 
   const toggleShorts = useCallback((hide?: boolean) => {
     if (!readyRef.current) return
-    executeQuietly(webviewRef.current, hide ? 'window.NouTube?.hideShorts?.()' : 'window.NouTube?.showShorts?.()')
+    executeQuietly(webviewRef.current, hide ? 'window.MindTube?.hideShorts?.()' : 'window.MindTube?.showShorts?.()')
   }, [])
 
   const refreshCanGoBack = useCallback(() => {
@@ -296,7 +296,7 @@ const DesktopTabView: React.FC<{
       // the paste listener too.
       executeQuietly(
         webview,
-        `window.isAndroid = false;\n${buildPrelude()}\n${contentJs}\n;window.NouTube?.bridgePaste?.()`,
+        `window.isAndroid = false;\n${buildPrelude()}\n${contentJs}\n;window.MindTube?.bridgePaste?.()`,
       )
       // One call per script: a malformed script must not take the others, or
       // the content bundle above, down with it.
@@ -405,7 +405,7 @@ const DesktopTabView: React.FC<{
     if (!readyRef.current) return
     executeQuietly(
       webviewRef.current,
-      `window.NouTubePreferH264 = ${preferH264 ? 'true' : 'false'}; window.NouTubeClickbaitThumbnail = ${JSON.stringify(clickbaitThumbnail)}; document.location.reload()`,
+      `window.MindTubePreferH264 = ${preferH264 ? 'true' : 'false'}; window.MindTubeClickbaitThumbnail = ${JSON.stringify(clickbaitThumbnail)}; document.location.reload()`,
     )
   }, [clickbaitThumbnail, preferH264])
 
@@ -415,7 +415,7 @@ const DesktopTabView: React.FC<{
       style={[StyleSheet.absoluteFill, { opacity: isActive ? 1 : 0, zIndex: isActive ? 1 : 0 }]}
     >
       <GoogleLoginNotice url={tab.pageUrl || tab.url} />
-      <NouTubeView
+      <MindTubeView
         ref={webviewRef}
         style={{ flex: 1 }}
         src={initialUrlRef.current}
@@ -442,8 +442,8 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     }
   }, [activeTabId])
   const currentPageUrl = isWeb ? activePageUrl : pageUrl
-  const nativeRef = useRef<typeof NouTubeViewModule>(null)
-  const playerRef = useRef<typeof NouTubeViewModule>(null)
+  const nativeRef = useRef<typeof MindTubeViewModule>(null)
+  const playerRef = useRef<typeof MindTubeViewModule>(null)
   const splitWatchView = useValue(settings$.miniPlayer) && isAndroid
   const playerUrl = useValue(ui$.playerUrl)
   const playerMode = useValue(ui$.playerMode)
@@ -495,13 +495,13 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   )
   const loadError = (splitWatchView && playerFull ? loadErrors.player : loadErrors.browse) ?? null
   const buildPrelude = () =>
-    `window.NouTubeInitialSettings = ${JSON.stringify(getContentSettingsSnapshot())};` +
-    `window.NouTubeHideShorts = ${settings$.hideShorts.get() ? 'true' : 'false'};` +
-    `window.NouTubePreferH264 = ${settings$.preferH264.get() ? 'true' : 'false'};` +
-    `window.NouTubeClickbaitThumbnail = ${JSON.stringify(settings$.clickbaitThumbnail.get())};` +
-    `window.NouTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
-    `window.NouTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot())};` +
-    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};`
+    `window.MindTubeInitialSettings = ${JSON.stringify(getContentSettingsSnapshot())};` +
+    `window.MindTubeHideShorts = ${settings$.hideShorts.get() ? 'true' : 'false'};` +
+    `window.MindTubePreferH264 = ${settings$.preferH264.get() ? 'true' : 'false'};` +
+    `window.MindTubeClickbaitThumbnail = ${JSON.stringify(settings$.clickbaitThumbnail.get())};` +
+    `window.MindTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
+    `window.MindTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot())};` +
+    `window.MindTubeDownloads = ${isIos ? 'false' : 'true'};`
   // Subscribed so the next document starts with the current preference: the
   // prelude decides what the in-page interceptor strips before the page renders,
   // and the post-load sync cannot bring back data stripped on the way in.
@@ -511,14 +511,14 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   const userStylesState = useValue(userStyles$)
   const userScriptsOnStart = buildUserScriptSources(getUserStylesSnapshot(userStylesState))
   const preludeJs =
-    `window.NouTubeNoAdRequests = ${isAndroid || isIos};` +
-    `window.NouTubeInitialSettings = ${JSON.stringify(contentSettings)};` +
-    `window.NouTubeHideShorts = ${hideShorts ? 'true' : 'false'};` +
-    `window.NouTubePreferH264 = ${preferH264 ? 'true' : 'false'};` +
-    `window.NouTubeClickbaitThumbnail = ${JSON.stringify(clickbaitThumbnail)};` +
-    `window.NouTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
-    `window.NouTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot(blocklistState))};` +
-    `window.NouTubeDownloads = ${isIos ? 'false' : 'true'};`
+    `window.MindTubeNoAdRequests = ${isAndroid || isIos};` +
+    `window.MindTubeInitialSettings = ${JSON.stringify(contentSettings)};` +
+    `window.MindTubeHideShorts = ${hideShorts ? 'true' : 'false'};` +
+    `window.MindTubePreferH264 = ${preferH264 ? 'true' : 'false'};` +
+    `window.MindTubeClickbaitThumbnail = ${JSON.stringify(clickbaitThumbnail)};` +
+    `window.MindTubeUserStyles = ${JSON.stringify(getUserStylesSnapshot())};` +
+    `window.MindTubeBlocklist = ${JSON.stringify(getBlocklistSnapshot(blocklistState))};` +
+    `window.MindTubeDownloads = ${isIos ? 'false' : 'true'};`
   const { userId, me } = useMe()
   useAccountChoicePrompt()
   const userAgent = resolveUserAgent(
@@ -526,7 +526,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     customUserAgent,
     desktopMode,
   )
-  const getNoutube = useCallback(() => ui$.webview.get() || nativeRef.current, [])
+  const getMindtube = useCallback(() => ui$.webview.get() || nativeRef.current, [])
   const nativeDoubleTapHeader = isAndroid && doubleTapToToggleHeader
   // Native has no vertical sidebar layout, so the toolbar overlays the page in
   // portrait and landscape alike.
@@ -588,7 +588,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   const toggleShorts = useCallback(
     (hide?: boolean) => {
       for (const ref of nativeViews()) {
-        executeQuietly(ref, hide ? 'window.NouTube?.hideShorts?.()' : 'window.NouTube?.showShorts?.()')
+        executeQuietly(ref, hide ? 'window.MindTube?.hideShorts?.()' : 'window.MindTube?.showShorts?.()')
       }
     },
     [nativeViews],
@@ -598,7 +598,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     const snapshot = getUserStylesSnapshot()
     const value = JSON.stringify(snapshot)
     for (const ref of nativeViews()) {
-      executeQuietly(ref, `window.NouTube?.setUserStyles?.(${value})`)
+      executeQuietly(ref, `window.MindTube?.setUserStyles?.(${value})`)
       executeQuietly(ref, userScriptsInvalidationSource)
       for (const source of buildUserScriptSources(snapshot)) {
         executeQuietly(ref, source)
@@ -610,7 +610,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     const snapshot = getBlocklistSnapshot()
     const value = JSON.stringify(snapshot)
     for (const ref of nativeViews()) {
-      executeQuietly(ref, `window.NouTube?.setBlocklist?.(${value})`)
+      executeQuietly(ref, `window.MindTube?.setBlocklist?.(${value})`)
     }
     if (isWeb) {
       void mainClient.setBlocklist(snapshot)
@@ -833,9 +833,9 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
                 updateUrl(nextUrl)
               }
             } else if (manualNext) {
-              // Skip in the page directly: NouTube.next() would bridge back here.
+              // Skip in the page directly: MindTube.next() would bridge back here.
               const ref = source === 'player' ? playerRef.current : nativeRef.current
-              ref?.executeJavaScript('NouTube.skipToNext()')
+              ref?.executeJavaScript('MindTube.skipToNext()')
             }
           }
           break
@@ -979,7 +979,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   }, [splitWatchView])
 
   // Two webviews, one media session: whichever view holds the video owns the
-  // notification and the system media controls (see NouService.initialize).
+  // notification and the system media controls (see MindService.initialize).
   useEffect(() => {
     if (isWeb) {
       return
@@ -1090,11 +1090,11 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     // Fire and forget: the native call rejects if the view is between mounts,
     // and the fresh view loads with the new agent anyway.
     try {
-      void getNoutube()
+      void getMindtube()
         ?.executeJavaScript?.('document.location.reload()')
         ?.catch?.(() => undefined)
     } catch {}
-  }, [userAgent, getNoutube])
+  }, [userAgent, getMindtube])
 
   // Changing the preferences in Android Settings has to reach the open webview
   // without a reload.
@@ -1202,7 +1202,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     const playing = playerPlaying
     setPlayerPlaying(!playing)
     void playerRef.current
-      ?.executeJavaScript(playing ? 'window.NouTube?.pause?.()' : 'window.NouTube?.play?.()')
+      ?.executeJavaScript(playing ? 'window.MindTube?.pause?.()' : 'window.MindTube?.play?.()')
       ?.catch?.(() => undefined)
   }
 
@@ -1211,7 +1211,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   const playerView = (
     <>
       <GoogleLoginNotice url={playerPageUrl || playerUrl || ''} />
-      <NouTubeView
+      <MindTubeView
         ref={playerRef}
         style={{
           flex: 1,
@@ -1219,7 +1219,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
         useragent={userAgent}
         pullToRefreshEnabled={false}
         textZoom={defaultZoom}
-        scriptOnStart={`window.isAndroid = true;\n${splitRolePrelude(splitWatchView, 'player', playerMini)}window.NouTubePlayerWarmup = window.NouTubePlayerWarmup || ${!playerUrl};\n${preludeJs}\n${contentJs}`}
+        scriptOnStart={`window.isAndroid = true;\n${splitRolePrelude(splitWatchView, 'player', playerMini)}window.MindTubePlayerWarmup = window.MindTubePlayerWarmup || ${!playerUrl};\n${preludeJs}\n${contentJs}`}
         userScriptsOnStart={userScriptsOnStart}
         onLoad={onPlayerLoad}
         onMessage={onPlayerMessage}
@@ -1236,7 +1236,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
           headerPosition === 'bottom' && 'flex-col-reverse',
         )}
       >
-        {nIf(!pictureInPicture, <NouHeader getNoutube={getNoutube} />)}
+        {nIf(!pictureInPicture, <MindHeader getMindtube={getMindtube} />)}
         {nIf(isWeb, <SettingsModal />)}
         {isWeb ? (
           <View className="relative flex-1 min-h-0">
@@ -1257,7 +1257,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
           <WebviewContainer headerPosition={headerPosition} nativeHeaderInset={nativeHeaderInset}>
             <GoogleLoginNotice url={splitWatchView ? browsePageUrl : currentPageUrl} />
             <View style={{ flex: 1 }} pointerEvents={playerFull ? 'none' : 'auto'}>
-              <NouTubeView
+              <MindTubeView
                 ref={nativeRef}
                 style={{
                   flex: 1,
@@ -1276,7 +1276,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
                 unmounted between them, which is what keeps the video playing
                 and makes going back to it free. Even offscreen it stays
                 mounted: a detached view would read as a backgrounded app to the
-                playback guard (see NouTubeView.onWindowVisibilityChanged). */}
+                playback guard (see MindTubeView.onWindowVisibilityChanged). */}
             {nIf(
               splitWatchView,
               <PlayerFrame

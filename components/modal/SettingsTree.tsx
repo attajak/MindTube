@@ -11,8 +11,8 @@ import { queryClient } from '@/lib/query/client'
 import { getReleaseFeedQuery } from '@/lib/query/changelog'
 import { mainClient } from '@/lib/main-client'
 import { showToast } from '@/lib/toast'
-import { NouText } from '../NouText'
-import { NouLink } from '../link/NouLink'
+import { MindText } from '../MindText'
+import { MindLink } from '../link/MindLink'
 import { SettingsModalTabSync } from './SettingsModalTabSync'
 import {
   SettingsActionRow,
@@ -29,7 +29,7 @@ import { useTwColor } from '@/lib/theme'
 import { FAQ_URL } from '@/lib/help'
 import { SettingsScrollContext, useSettingsScrollView } from './settings-scroll'
 
-const repo = 'https://github.com/nonbili/NouTube'
+const repo = 'https://github.com/nonbili/MindTube'
 const donateLinks = [
   { label: 'GitHub Sponsors', detail: 'github.com/sponsors/rnons', url: 'https://github.com/sponsors/rnons' },
   { label: 'Liberapay', detail: 'liberapay.com/rnons', url: 'https://liberapay.com/rnons' },
@@ -58,7 +58,7 @@ export type SettingsPage =
 export const SettingsSection: React.FC<React.PropsWithChildren<{ label?: string }>> = ({ label, children }) => {
   return (
     <View>
-      {label ? <NouText className={sectionLabelCls}>{label}</NouText> : null}
+      {label ? <MindText className={sectionLabelCls}>{label}</MindText> : null}
       {children}
     </View>
   )
@@ -88,12 +88,12 @@ export const SettingsNavRow: React.FC<{
       </View>
       <View className="flex-1">
         <View className="flex-row items-center gap-2">
-          <NouText className="flex-1 font-medium">{title}</NouText>
+          <MindText className="flex-1 font-medium">{title}</MindText>
           {meta ? (
-            <NouText className="text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-500">{meta}</NouText>
+            <MindText className="text-xs uppercase tracking-[0.16em] text-zinc-600 dark:text-zinc-500">{meta}</MindText>
           ) : null}
         </View>
-        <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{description}</NouText>
+        <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{description}</MindText>
       </View>
       <MaterialIcons name="chevron-right" color={isDark ? tw('zinc-500') : tw('zinc-600')} size={20} />
     </Pressable>
@@ -111,7 +111,7 @@ export const SettingsExternalRow: React.FC<{
   const colorScheme = useColorScheme()
   const isDark = colorScheme !== 'light'
   return (
-    <NouLink href={href}>
+    <MindLink href={href}>
       <View
         className={clsx(
           'flex-row items-center gap-3 px-4 py-4',
@@ -122,12 +122,12 @@ export const SettingsExternalRow: React.FC<{
           <MaterialIcons name={icon} color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
         </View>
         <View className="flex-1">
-          <NouText className="font-medium">{title}</NouText>
-          <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{detail}</NouText>
+          <MindText className="font-medium">{title}</MindText>
+          <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{detail}</MindText>
         </View>
         <MaterialIcons name="chevron-right" color={isDark ? tw('zinc-500') : tw('zinc-600')} size={20} />
       </View>
-    </NouLink>
+    </MindLink>
   )
 }
 
@@ -285,11 +285,11 @@ export const SettingsTree = forwardRef<
               </View>
             </SettingsSection>
 
-            <SettingsSection label={t('settings.groupNouTube')}>
+            <SettingsSection label={t('settings.groupMindTube')}>
               <View className={surfaceCls}>
                 <SettingsNavRow
                   title={t('settings.preferences')}
-                  description={t('settings.preferencesNouTubeHint')}
+                  description={t('settings.preferencesMindTubeHint')}
                   icon="toggle-on"
                   onPress={() => pushPage('preferences')}
                 />
@@ -392,10 +392,10 @@ export const SettingsTree = forwardRef<
         return (
           <View className="gap-6">
             <View className="rounded-[28px] bg-white dark:bg-zinc-900 px-5 py-5">
-              <NouText className="text-[11px] uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-500">
-                NouTube
-              </NouText>
-              <NouText className="mt-2 text-xl font-semibold tracking-tight">v{version}</NouText>
+              <MindText className="text-[11px] uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-500">
+                MindTube
+              </MindText>
+              <MindText className="mt-2 text-xl font-semibold tracking-tight">v{version}</MindText>
             </View>
 
             {updateSupported ? (
@@ -427,7 +427,7 @@ export const SettingsTree = forwardRef<
 
             <SettingsSection label={t('about.code')}>
               <View className={surfaceCls}>
-                <SettingsExternalRow title="GitHub" detail="github.com/nonbili/NouTube" href={repo} icon="code" isLast />
+                <SettingsExternalRow title="GitHub" detail="github.com/nonbili/MindTube" href={repo} icon="code" isLast />
               </View>
             </SettingsSection>
 
@@ -476,7 +476,7 @@ export const SettingsTree = forwardRef<
             </Pressable>
           ) : null}
           <View className="flex-1">
-            <NouText className="text-lg font-semibold">{pageMeta[currentPage].title}</NouText>
+            <MindText className="text-lg font-semibold">{pageMeta[currentPage].title}</MindText>
           </View>
         </View>
       </View>

@@ -18,7 +18,7 @@ const KEEP_RULES: { comment: string; rule: string }[] = [
     rule: '-keep class org.apache.commons.compress.archivers.zip.** { *; }',
   },
   {
-    // NouYtDlp.update looks up updateYoutubeDL and the UpdateChannel class by name.
+    // MindYtDlp.update looks up updateYoutubeDL and the UpdateChannel class by name.
     comment: 'youtubedl-android is looked up by reflection.',
     rule: '-keep class com.yausername.** { *; }',
   },
@@ -49,7 +49,7 @@ const withKeepRules: ConfigPlugin = (config) =>
 // The same hooks also tell the native module which display we are on, so JS can
 // mirror desktop mode onto the YouTube user agent.
 const DESKTOP_MODE_ANCHOR = 'com.facebook.react.uimanager.DisplayMetricsHolder.setScreenDisplayMetrics(screenMetrics)'
-const DESKTOP_MODE_NOTIFY = `    expo.modules.noutubeview.nouController.updateDesktopMode(this)`
+const DESKTOP_MODE_NOTIFY = `    expo.modules.mindtubeview.mindController.updateDesktopMode(this)`
 const DISPLAY_METRICS_FIX = `
   private fun syncDisplayMetricsToCurrentDisplay() {
     val activityMetrics = resources.displayMetrics
@@ -96,7 +96,7 @@ ${DESKTOP_MODE_NOTIFY}
 
 // A deep link that arrives while the activity is being recreated -- the task is
 // alive but its activity was destroyed, which is what happens when a link is
-// tapped in another app while NouTube sits in the background on its media
+// tapped in another app while MindTube sits in the background on its media
 // service -- is delivered as onNewIntent before the React root has mounted, so
 // no JS listener exists yet to catch the `url` event. getIntent() is the only
 // carrier left, and Android keeps that pointing at the task's *original* launch
@@ -135,7 +135,7 @@ const withSecondaryDisplayMetricsFix: ConfigPlugin = (config) =>
       /\n[ \t]*com\.facebook\.react\.uimanager\.DisplayMetricsHolder\.setWindowDisplayMetrics\(activityMetrics\)/g,
       '',
     )
-    if (config.modResults.contents.includes('nouController.updateDesktopMode')) {
+    if (config.modResults.contents.includes('mindController.updateDesktopMode')) {
       return config
     }
     if (config.modResults.contents.includes('syncDisplayMetricsToCurrentDisplay')) {
@@ -160,16 +160,16 @@ const withSecondaryDisplayMetricsFix: ConfigPlugin = (config) =>
 
 // Android WebView does not implement the browser Picture-in-Picture API, so the
 // activity callbacks are forwarded to the module that owns it
-// (NouPictureInPicture) and the page shrinks itself to the video.
+// (MindPictureInPicture) and the page shrinks itself to the video.
 const PICTURE_IN_PICTURE = `
   override fun onPictureInPictureModeChanged(inPictureInPicture: Boolean, newConfig: android.content.res.Configuration) {
     super.onPictureInPictureModeChanged(inPictureInPicture, newConfig)
-    expo.modules.noutubeview.NouPictureInPicture.onModeChanged(this, inPictureInPicture)
+    expo.modules.mindtubeview.MindPictureInPicture.onModeChanged(this, inPictureInPicture)
   }
 
   override fun onUserLeaveHint() {
     super.onUserLeaveHint()
-    expo.modules.noutubeview.NouPictureInPicture.onUserLeaveHint(this)
+    expo.modules.mindtubeview.MindPictureInPicture.onUserLeaveHint(this)
   }
 `
 
@@ -185,7 +185,7 @@ const withPictureInPicture: ConfigPlugin = (config) => {
     return config
   })
   return withMainActivity(config, (config) => {
-    const existing = /\n  \/\/ @generated begin noutube-pip[\s\S]*?\/\/ @generated end noutube-pip\n/
+    const existing = /\n  \/\/ @generated begin mindtube-pip[\s\S]*?\/\/ @generated end mindtube-pip\n/
     config.modResults.contents = config.modResults.contents.replace(existing, '')
     const anchor = 'class MainActivity : ReactActivity() {'
     if (config.modResults.language !== 'kt' || !config.modResults.contents.includes(anchor)) {
@@ -193,7 +193,7 @@ const withPictureInPicture: ConfigPlugin = (config) => {
     }
     config.modResults.contents = config.modResults.contents.replace(
       anchor,
-      anchor + '\n  // @generated begin noutube-pip' + PICTURE_IN_PICTURE + '  // @generated end noutube-pip\n',
+      anchor + '\n  // @generated begin mindtube-pip' + PICTURE_IN_PICTURE + '  // @generated end mindtube-pip\n',
     )
     return config
   })

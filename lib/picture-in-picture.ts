@@ -1,4 +1,4 @@
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { isAndroid, isIos } from './utils'
 import { showToast } from './toast'
 
@@ -12,7 +12,7 @@ type PictureInPictureNativeModule = {
  * is only how the app chrome learns to get out of its way.
  */
 export function addPictureInPictureListener(listener: (active: boolean) => void) {
-  const nativeModule = NouTubeViewModule as PictureInPictureNativeModule
+  const nativeModule = MindTubeViewModule as PictureInPictureNativeModule
   if (!isAndroid || typeof nativeModule.addListener !== 'function') {
     return undefined
   }

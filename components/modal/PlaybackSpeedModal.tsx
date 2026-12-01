@@ -2,17 +2,17 @@ import { View } from 'react-native'
 import { BaseCenterModal } from './BaseCenterModal'
 import { ui$ } from '@/states/ui'
 import { settings$ } from '@/states/settings'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useValue } from '@legendapp/state/react'
 import { clsx } from '@/lib/utils'
 import { formatPlaybackRate, playbackRatesWith } from '@/lib/playback-rate'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 
 import { t } from 'i18next'
 
 export const selectPlaybackRate = (rate: number) => {
   settings$.playbackRate.set(rate)
-  ui$.webview.get()?.executeJavaScript(`window.NouTube.setPlaybackRate(${rate})`)
+  ui$.webview.get()?.executeJavaScript(`window.MindTube.setPlaybackRate(${rate})`)
 }
 
 export const PlaybackSpeedModal = () => {
@@ -31,12 +31,12 @@ export const PlaybackSpeedModal = () => {
   return (
     <BaseCenterModal onClose={() => ui$.playbackSpeedModalOpen.set(false)} containerClassName="w-[24rem] max-w-[88vw]">
       <View className="p-6">
-        <NouText className="text-lg font-semibold text-center">{t('modals.playbackSpeed')}</NouText>
+        <MindText className="text-lg font-semibold text-center">{t('modals.playbackSpeed')}</MindText>
         <View className="mt-6 flex-row flex-wrap justify-center gap-x-3 gap-y-4">
           {playbackRatesWith(currentRate).map((rate) => {
             const active = currentRate === rate
             return (
-              <NouButton
+              <MindButton
                 key={rate}
                 onPress={() => onSelect(rate)}
                 variant={active ? 'solid' : 'outline'}
@@ -50,7 +50,7 @@ export const PlaybackSpeedModal = () => {
                 textClassName={active ? 'text-white' : 'text-zinc-800 dark:text-zinc-200'}
               >
                 {formatPlaybackRate(rate)}
-              </NouButton>
+              </MindButton>
             )
           })}
         </View>

@@ -10,7 +10,7 @@ import { parseSharedUrl } from '@/lib/share-intent'
 import * as Linking from 'expo-linking'
 import { MainPage } from '@/components/page/MainPage'
 import { isAndroid, isIos, nIf } from '@/lib/utils'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { settings$ } from '@/states/settings'
 import { syncNativeSettings } from '@/lib/native-settings'
 import { sleepTimer$ } from '@/states/sleep-timer'
@@ -77,7 +77,7 @@ export default function HomeScreen() {
     })()
 
     // @ts-expect-error
-    NouTubeViewModule.addListener('log', (evt) => {
+    MindTubeViewModule.addListener('log', (evt) => {
       console.log('[kotlin]', evt.msg)
     })
 

@@ -36,7 +36,7 @@ export async function noAdFetchArgs(args: Parameters<typeof fetch>): Promise<Par
 export function installNoAdWatchLinks() {
   // Reload and back/forward can bypass both native loadUrl and link clicks.
   // A document restored with our old parameter must respect the current opt-out.
-  if (window.NouTube?.getSettings?.()?.blockAds === false) {
+  if (window.MindTube?.getSettings?.()?.blockAds === false) {
     const current = new URL(location.href)
     const cleaned = noAdWatchUrl(current.href, false)
     if (cleaned && cleaned !== current.href) location.replace(cleaned)
@@ -46,7 +46,7 @@ export function installNoAdWatchLinks() {
   document.addEventListener('click', (event) => {
     const link = event.composedPath().find((node) => node instanceof HTMLAnchorElement) as HTMLAnchorElement | undefined
     if (!link) return
-    const url = noAdWatchUrl(link.href, window.NouTube?.getSettings?.()?.blockAds !== false)
+    const url = noAdWatchUrl(link.href, window.MindTube?.getSettings?.()?.blockAds !== false)
     if (url) link.href = url
   }, true)
 }

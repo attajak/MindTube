@@ -10,7 +10,7 @@ import { clsx, nIf } from '@/lib/utils'
 import { bookmarks$ } from '@/states/bookmarks'
 import { folders$, newFolder } from '@/states/folders'
 import { ui$ } from '@/states/ui'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { BaseCenterModal } from './BaseCenterModal'
 import { useTwColor } from '@/lib/theme'
 
@@ -81,7 +81,7 @@ export const MoveBookmarkModal = () => {
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-5">
-        <NouText className="mb-4 text-lg font-semibold">{t('menus.moveTo')}</NouText>
+        <MindText className="mb-4 text-lg font-semibold">{t('menus.moveTo')}</MindText>
         <View className="max-h-[360px] overflow-hidden rounded-xl border border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900">
           <FlatList
             data={items}
@@ -98,7 +98,7 @@ export const MoveBookmarkModal = () => {
                   )}
                 >
                   <MaterialIcons name={item.id === NEW_FOLDER_ID ? 'create-new-folder' : 'folder'} size={22} color={tw('zinc-400')} />
-                  <NouText className={clsx('flex-1', selected && 'font-semibold')}>{item.name}</NouText>
+                  <MindText className={clsx('flex-1', selected && 'font-semibold')}>{item.name}</MindText>
                   {nIf(selected, <MaterialIcons name="check" size={22} color={tw('indigo-500')} />)}
                 </Pressable>
               )

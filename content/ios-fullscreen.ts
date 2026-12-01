@@ -1,5 +1,5 @@
 export function installIOSFullscreen() {
-  if (!window.NouTubeIOS || !document.fullscreenEnabled) return
+  if (!window.MindTubeIOS || !document.fullscreenEnabled) return
 
   // YouTube prefers native video fullscreen on iOS even when the full
   // Fullscreen API is available. Use the shared container: its video and

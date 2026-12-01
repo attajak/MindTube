@@ -2,7 +2,7 @@ import { type ComponentProps, type ReactNode } from 'react'
 import { Modal, Pressable, View, useColorScheme } from 'react-native'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useKeyboardHeight } from '@/lib/hooks/useKeyboardHeight'
 import { useModal } from '@/lib/hooks/useModal'
 import { useTwColor } from '@/lib/theme'
@@ -44,9 +44,9 @@ export const BaseFullScreenModal: React.FC<{
           </Pressable>
           <View className="flex-1 flex-row items-center gap-2">
             <MaterialIcons name={icon} color={tw('indigo-400')} size={18} />
-            <NouText className="text-lg font-semibold" numberOfLines={1}>
+            <MindText className="text-lg font-semibold" numberOfLines={1}>
               {title}
-            </NouText>
+            </MindText>
           </View>
           {actions}
         </View>

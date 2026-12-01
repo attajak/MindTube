@@ -1,5 +1,5 @@
 import { retry, throttle } from 'es-toolkit'
-import { emit, log, isEmbedFrame, isYTMusic, nouPolicy, nouStorage, parseJson } from './utils'
+import { emit, log, isEmbedFrame, isYTMusic, mindPolicy, mindStorage, parseJson } from './utils'
 import { hideLiveChat, showLiveChatButton, showLiveChatReplayButton } from './livechat'
 import { originalLabels } from './audio'
 import { clearSkipSegments, getSkipSegments, isSponsorBlockEnabled, renderSkipSegments, Segment } from './sponsorblock'
@@ -12,15 +12,15 @@ export let player: any
 let curVideoId = ''
 let skipSegments: { videoId: string; segments: Segment[] } = { videoId: '', segments: [] }
 let segmentsResizeBinded = false
-const fullscreenTitleId = '_nou_fullscreen_title'
+const fullscreenTitleId = '_mind_fullscreen_title'
 
 const keys = {
-  playing: 'nou:playing',
-  settings: 'nou:settings',
+  playing: 'mind:playing',
+  settings: 'mind:settings',
 }
 
 function getSettings() {
-  return parseJson(nouStorage.getItem(keys.settings), {}) as {
+  return parseJson(mindStorage.getItem(keys.settings), {}) as {
     playbackRate?: number
     playbackQuality?: string
     sponsorBlock?: boolean
@@ -30,10 +30,10 @@ function getSettings() {
 
 function applySavedAutoplayPolicy() {
   if (isYTMusic || isEmbedFrame) return
-  applyAutoplayPolicy(document, nouStorage, getSettings().disableAutoplay === true)
+  applyAutoplayPolicy(document, mindStorage, getSettings().disableAutoplay === true)
 }
 
-window.addEventListener('noutube:settings', applySavedAutoplayPolicy)
+window.addEventListener('mindtube:settings', applySavedAutoplayPolicy)
 // Controls may arrive after the player or be rerendered during SPA navigation.
 // Attribute observation also catches YouTube re-enabling the toggle.
 if (typeof MutationObserver !== 'undefined') {
@@ -85,7 +85,7 @@ function renderFullscreenTitle(title: string) {
 }
 
 function extendPlaybackRates(player: any) {
-  if (!player || player.__nouPlaybackRatesExtended) {
+  if (!player || player.__mindPlaybackRatesExtended) {
     return
   }
 
@@ -109,7 +109,7 @@ function extendPlaybackRates(player: any) {
 
       emit('playback-rate', { playbackRate: rate })
     }
-    player.__nouPlaybackRatesExtended = true
+    player.__mindPlaybackRatesExtended = true
   } catch (e) {
     log('failed to extend playback rates', e)
   }
@@ -128,7 +128,7 @@ function applySavedPlaybackRate(player: any) {
 }
 
 function extendPlaybackQuality(player: any) {
-  if (!player || player.__nouPlaybackQualityExtended) {
+  if (!player || player.__mindPlaybackQualityExtended) {
     return
   }
 
@@ -150,7 +150,7 @@ function extendPlaybackQuality(player: any) {
       }
     }
 
-    player.__nouPlaybackQualityExtended = true
+    player.__mindPlaybackQualityExtended = true
   } catch (e) {
     log('failed to extend playback quality', e)
   }
@@ -183,24 +183,24 @@ export function handleMutations(_mutations: MutationRecord[]) {
   if (found) {
     handleVideoPlayer(found)
   } else if (player && !player.isConnected) {
-    player.__nouPlayerCleanup?.()
+    player.__mindPlayerCleanup?.()
     player = undefined
   }
 }
 
 export function handleVideoPlayer(el: any) {
-  if (player !== el) player?.__nouPlayerCleanup?.()
+  if (player !== el) player?.__mindPlayerCleanup?.()
   player = el
   // YouTube re-inserts #movie_player on its own, and the mutation observer
   // hands every insertion back here. Binding twice would double the listeners
   // and, worse, start over with an empty title and duration that the branch
   // below only refills when the video id changes -- overwriting a good history
   // entry with blanks.
-  if (el.__nouPlayerBound) {
-    el.__nouSyncMedia?.()
+  if (el.__mindPlayerBound) {
+    el.__mindSyncMedia?.()
     return
   }
-  el.__nouPlayerBound = true
+  el.__mindPlayerBound = true
   let active = true
   const isCurrent = () => active && player === el && el.isConnected
   extendPlaybackRates(player)
@@ -224,7 +224,7 @@ export function handleVideoPlayer(el: any) {
 
   const saveProgress = throttle((progress: NonNullable<ReturnType<typeof getProgress>>) => {
     if (!isCurrent() || el.getPlayerResponse?.()?.videoDetails?.videoId !== progress.videoId) return
-    nouStorage.setItem(keys.playing, JSON.stringify({ url: progress.url, current: progress.current }))
+    mindStorage.setItem(keys.playing, JSON.stringify({ url: progress.url, current: progress.current }))
     emit('progress', progress)
   }, 5000)
   let lastProgressVideoId = ''
@@ -247,10 +247,10 @@ export function handleVideoPlayer(el: any) {
     const video = getVideoElement(el)
     return video ? !video.paused : el.getPlayerState() == 1
   }
-  // Android feeds its media session through NouTubeI, and the Discord presence
+  // Android feeds its media session through MindTubeI, and the Discord presence
   // rides along there. Desktop has no such channel, so it gets a message.
   const emitPlayback = throttle(() => {
-    if (!isCurrent() || window.NouTubeI) {
+    if (!isCurrent() || window.MindTubeI) {
       return
     }
     const progress = getProgress(el.getCurrentTime?.() ?? 0)
@@ -269,12 +269,12 @@ export function handleVideoPlayer(el: any) {
   let reportedPlaying = false
   const reportPlayState = (currentTime: number) => {
     if (isPreview()) {
-      if (reportedPlaying) window.NouTubeI?.notifyProgress(false, currentTime)
+      if (reportedPlaying) window.MindTubeI?.notifyProgress(false, currentTime)
       reportedPlaying = false
       return false
     }
     reportedPlaying = isPlaying()
-    window.NouTubeI?.notifyProgress(reportedPlaying, currentTime)
+    window.MindTubeI?.notifyProgress(reportedPlaying, currentTime)
     return true
   }
   const notifyProgress = throttle(() => {
@@ -366,7 +366,7 @@ export function handleVideoPlayer(el: any) {
   const syncMedia = () => {
     if (media.sync() && [1, 2, 3].includes(el.getPlayerState?.())) recordNow()
   }
-  el.__nouSyncMedia = syncMedia
+  el.__mindSyncMedia = syncMedia
   const onStateChange = async (state: number) => {
     if (!isCurrent()) return
     syncMedia()
@@ -394,7 +394,7 @@ export function handleVideoPlayer(el: any) {
       return
     }
     if (state == 0 && !isYTMusic) {
-      nouStorage.removeItem(keys.playing)
+      mindStorage.removeItem(keys.playing)
       emit('playback-end')
     }
     const { title: _title, author, thumbnail, lengthSeconds, videoId } = videoDetails
@@ -412,10 +412,10 @@ export function handleVideoPlayer(el: any) {
       const thumb = thumbnail?.thumbnails?.at(-1)
       duration = +lengthSeconds
       title = _title
-      window.NouTubeI?.notify(title, author, duration, thumb?.url || '')
+      window.MindTubeI?.notify(title, author, duration, thumb?.url || '')
       curVideoId = videoId
 
-      if (window.NouTubeI) {
+      if (window.MindTubeI) {
         renderPlayOriginalAudioBtn()
 
         hideLiveChat()
@@ -448,7 +448,7 @@ export function handleVideoPlayer(el: any) {
     }
   }
   el.addEventListener('onStateChange', onStateChange)
-  el.__nouPlayerCleanup = () => {
+  el.__mindPlayerCleanup = () => {
     active = false
     media.dispose()
     // YouTube can remove its player API before we observe the replacement.
@@ -460,9 +460,9 @@ export function handleVideoPlayer(el: any) {
       document.removeEventListener('fullscreenchange', onFullscreenChange)
       segmentsResizeBinded = false
     }
-    el.__nouPlayerBound = false
-    delete el.__nouSyncMedia
-    delete el.__nouPlayerCleanup
+    el.__mindPlayerBound = false
+    delete el.__mindSyncMedia
+    delete el.__mindPlayerCleanup
   }
   syncMedia()
 
@@ -490,20 +490,20 @@ document.addEventListener(
     // the one the desktop and embed players use.
     const target = event.target as Element | null
     if (target?.closest?.('.fullscreen-icon, .ytp-fullscreen-button')) {
-      window.NouTubeFsIntent = Date.now()
+      window.MindTubeFsIntent = Date.now()
     }
   },
   true,
 )
 
 // The WebView fakes its visibility, so visibilityState stays 'visible' in the
-// background; NouTubeBackground is the real state. Entering fullscreen while
+// background; MindTubeBackground is the real state. Entering fullscreen while
 // backgrounded attaches the player to a stopped activity and playback stops
 // (#402).
 screen.orientation.addEventListener('change', (event) => {
   if (
-    window.NouTubePip ||
-    window.NouTubeBackground ||
+    window.MindTubePip ||
+    window.MindTubeBackground ||
     document.location.pathname != '/watch' ||
     document.visibilityState != 'visible'
   ) {
@@ -561,13 +561,13 @@ export async function playDefaultAudio() {
     i++
   }
 
-  let container = document.querySelector('div#_nou_audio_picker')
+  let container = document.querySelector('div#_mind_audio_picker')
   if (!container) {
     container = document.createElement('div')
-    container.id = '_nou_audio_picker'
+    container.id = '_mind_audio_picker'
     document.body.append(container)
   }
-  container.innerHTML = nouPolicy.createHTML(/* HTML */ `
+  container.innerHTML = mindPolicy.createHTML(/* HTML */ `
     <select>
       ${options}
     </select>
@@ -607,8 +607,8 @@ async function renderPlayOriginalAudioBtn() {
   }
 
   const container = document.createElement('div')
-  container.id = '_nou_audio_btn'
-  container.innerHTML = nouPolicy.createHTML(/* HTML */ `
+  container.id = '_mind_audio_btn'
+  container.innerHTML = mindPolicy.createHTML(/* HTML */ `
     Play original audio 🦦
   `)
   container.onclick = (e) => {
@@ -658,7 +658,7 @@ async function seekToSavedPosition(current: number) {
 }
 
 export function restoreLastPlaying() {
-  const value = parseJson(nouStorage.getItem(keys.playing), {}) as { url?: string; current?: number }
+  const value = parseJson(mindStorage.getItem(keys.playing), {}) as { url?: string; current?: number }
   if (!value.url) {
     return
   }

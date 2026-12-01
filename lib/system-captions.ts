@@ -1,5 +1,5 @@
 import { Linking } from 'react-native'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { normalizeSystemCaptionStyle, type SystemCaptionStyle } from './captions'
 import { isAndroid } from './utils'
 
@@ -8,7 +8,7 @@ type SystemCaptionsNativeModule = {
   getSystemCaptionStyle?: () => unknown
 }
 
-const getNativeModule = () => NouTubeViewModule as SystemCaptionsNativeModule
+const getNativeModule = () => MindTubeViewModule as SystemCaptionsNativeModule
 
 export function hasSystemCaptionStyleSupport() {
   return isAndroid && typeof getNativeModule().getSystemCaptionStyle === 'function'

@@ -3,7 +3,7 @@ import { observablePersistIndexedDB } from '@legendapp/state/persist-plugins/ind
 export function getIndexedDBPlugin() {
   // https://legendapp.com/open-source/state/v3/sync/persist-sync/#indexeddb-react
   return observablePersistIndexedDB({
-    databaseName: 'noutube',
+    databaseName: 'mindtube',
     version: 1,
     tableNames: ['store'],
   })

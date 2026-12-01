@@ -1,8 +1,8 @@
 import { getEnabledUserStyleCss } from '../lib/user-styles'
 import { getCaptionCss } from './captions'
-import { noutubeSettingsEvent, noutubeUserStylesEvent } from './noutube'
+import { mindtubeSettingsEvent, mindtubeUserStylesEvent } from './mindtube'
 
-const injectedStyleId = '_nou_injected_css'
+const injectedStyleId = '_mind_injected_css'
 
 const css = (strings: string[] | ArrayLike<string>, ...values: any[]) => String.raw({ raw: strings }, ...values)
 
@@ -75,11 +75,11 @@ const cssContentMobile = css`
     height: min(56.25vw, 100vh) !important;
   }
 
-  #_nou_fullscreen_title {
+  #_mind_fullscreen_title {
     display: none;
   }
 
-  #player-container-id:fullscreen #_nou_fullscreen_title {
+  #player-container-id:fullscreen #_mind_fullscreen_title {
     display: block;
     position: absolute;
     top: 14px;
@@ -125,7 +125,7 @@ const cssContentMobile = css`
 
   #player-container-id:fullscreen
     #player-control-overlay:has(player-fullscreen-top-controls)
-    #_nou_fullscreen_title {
+    #_mind_fullscreen_title {
     display: none;
   }
 
@@ -135,22 +135,22 @@ const cssContentMobile = css`
    * the centered play/seek buttons and the top-right control cluster. Hidden
    * once the panel or the lock overlay takes over.
    *
-   * --_nou_cutout_left is published by the native view (NouTubeView.kt): the
+   * --_mind_cutout_left is published by the native view (MindTubeView.kt): the
    * fullscreen window draws under the display cutout, and in landscape the
    * camera sits on a side edge at the same height as the button.
    */
-  #_nou_fs_btn {
+  #_mind_fs_btn {
     display: none;
   }
 
   #player-container-id:fullscreen:has(#player-control-overlay.fadein):not(
-      :has(#_nou_lock_overlay, #_nou_fs_panel)
+      :has(#_mind_lock_overlay, #_mind_fs_panel)
     )
-    > #_nou_fs_btn {
+    > #_mind_fs_btn {
     display: flex;
     position: fixed;
     top: 50%;
-    left: calc(16px + var(--_nou_cutout_left, 0px));
+    left: calc(16px + var(--_mind_cutout_left, 0px));
     z-index: 2147483646;
     align-items: center;
     justify-content: center;
@@ -166,14 +166,14 @@ const cssContentMobile = css`
 
   /* Same chain as above so it outweighs the left-edge rule. */
   #player-container-id:fullscreen:has(#player-control-overlay.fadein):not(
-      :has(#_nou_lock_overlay, #_nou_fs_panel)
+      :has(#_mind_lock_overlay, #_mind_fs_panel)
     )
-    > #_nou_fs_btn.right {
+    > #_mind_fs_btn.right {
     left: auto;
-    right: calc(16px + var(--_nou_cutout_right, 0px));
+    right: calc(16px + var(--_mind_cutout_right, 0px));
   }
 
-  #_nou_lock_overlay {
+  #_mind_lock_overlay {
     position: fixed;
     inset: 0;
     z-index: 2147483647;
@@ -182,10 +182,10 @@ const cssContentMobile = css`
     user-select: none;
   }
 
-  #_nou_lock_overlay ._nou_lock_unlock {
+  #_mind_lock_overlay ._mind_lock_unlock {
     position: absolute;
     top: 50%;
-    left: calc(16px + var(--_nou_cutout_left, 0px));
+    left: calc(16px + var(--_mind_cutout_left, 0px));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -202,12 +202,12 @@ const cssContentMobile = css`
     pointer-events: none;
   }
 
-  #_nou_lock_overlay.right ._nou_lock_unlock {
+  #_mind_lock_overlay.right ._mind_lock_unlock {
     left: auto;
-    right: calc(16px + var(--_nou_cutout_right, 0px));
+    right: calc(16px + var(--_mind_cutout_right, 0px));
   }
 
-  #_nou_lock_overlay.reveal ._nou_lock_unlock {
+  #_mind_lock_overlay.reveal ._mind_lock_unlock {
     opacity: 1;
     pointer-events: auto;
   }
@@ -241,22 +241,22 @@ const cssFullscreenPanel = css`
    * the panel's own event blocking still runs, this just keeps the hit area from
    * falling through to YouTube's own layers visually.
    */
-  #_nou_fs_scrim {
+  #_mind_fs_scrim {
     position: fixed;
     inset: 0;
     z-index: 2147483646;
   }
 
-  #_nou_fs_panel {
+  #_mind_fs_panel {
     position: fixed;
     top: 50%;
-    left: calc(16px + var(--_nou_cutout_left, 0px));
+    left: calc(16px + var(--_mind_cutout_left, 0px));
     z-index: 2147483647;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: min(420px, calc(100vw - 32px - var(--_nou_cutout_left, 0px) - var(--_nou_cutout_right, 0px)));
+    max-width: min(420px, calc(100vw - 32px - var(--_mind_cutout_left, 0px) - var(--_mind_cutout_right, 0px)));
     max-height: 80vh;
     overflow-y: auto;
     padding: 14px 16px;
@@ -270,35 +270,35 @@ const cssFullscreenPanel = css`
     user-select: none;
   }
 
-  #_nou_fs_panel.right {
+  #_mind_fs_panel.right {
     left: auto;
-    right: calc(16px + var(--_nou_cutout_right, 0px));
+    right: calc(16px + var(--_mind_cutout_right, 0px));
   }
 
-  #_nou_fs_panel ._nou_fs_row {
+  #_mind_fs_panel ._mind_fs_row {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  #_nou_fs_panel ._nou_fs_label {
+  #_mind_fs_panel ._mind_fs_label {
     flex: none;
     width: 52px;
     color: rgba(255, 255, 255, 0.7);
   }
 
-  #_nou_fs_panel ._nou_fs_chips {
+  #_mind_fs_panel ._mind_fs_chips {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  #_nou_fs_panel ._nou_fs_chips::-webkit-scrollbar {
+  #_mind_fs_panel ._mind_fs_chips::-webkit-scrollbar {
     display: none;
   }
 
-  #_nou_fs_panel ._nou_fs_chip {
+  #_mind_fs_panel ._mind_fs_chip {
     flex: none;
     padding: 5px 10px;
     border: none;
@@ -309,11 +309,11 @@ const cssFullscreenPanel = css`
     line-height: 1;
   }
 
-  #_nou_fs_panel ._nou_fs_chip.active {
+  #_mind_fs_panel ._mind_fs_chip.active {
     background: #4f46e5;
   }
 
-  #_nou_fs_panel ._nou_fs_value {
+  #_mind_fs_panel ._mind_fs_value {
     flex: none;
     width: 40px;
     color: rgba(255, 255, 255, 0.7);
@@ -321,7 +321,7 @@ const cssFullscreenPanel = css`
     font-variant-numeric: tabular-nums;
   }
 
-  #_nou_fs_panel #_nou_fs_lock {
+  #_mind_fs_panel #_mind_fs_lock {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -334,7 +334,7 @@ const cssFullscreenPanel = css`
     font-size: 14px;
   }
 
-  #_nou_fs_panel #_nou_fs_side {
+  #_mind_fs_panel #_mind_fs_side {
     display: flex;
     flex: none;
     align-items: center;
@@ -351,10 +351,10 @@ const cssFullscreenPanel = css`
   /*
    * The WebView's native range widget centres its thumb on its own track
    * metrics, which do not match the 4px track we want, so draw both parts
-   * ourselves. --_nou_fill is written by the panel on every input so the filled
+   * ourselves. --_mind_fill is written by the panel on every input so the filled
    * portion still tracks the value without accent-color.
    */
-  #_nou_fs_panel ._nou_fs_slider {
+  #_mind_fs_panel ._mind_fs_slider {
     flex: 1;
     height: 16px;
     margin: 0;
@@ -367,17 +367,17 @@ const cssFullscreenPanel = css`
     appearance: none;
   }
 
-  #_nou_fs_panel ._nou_fs_slider::-webkit-slider-runnable-track {
+  #_mind_fs_panel ._mind_fs_slider::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
     background: linear-gradient(
       to right,
-      #4f46e5 var(--_nou_fill, 0%),
-      rgba(255, 255, 255, 0.3) var(--_nou_fill, 0%)
+      #4f46e5 var(--_mind_fill, 0%),
+      rgba(255, 255, 255, 0.3) var(--_mind_fill, 0%)
     );
   }
 
-  #_nou_fs_panel ._nou_fs_slider::-webkit-slider-thumb {
+  #_mind_fs_panel ._mind_fs_slider::-webkit-slider-thumb {
     width: 14px;
     height: 14px;
     margin-top: -5px;
@@ -397,11 +397,11 @@ const cssContentDesktop = css`
    * YouTube put into fullscreen, and fullscreen-controls.ts toggles .hidden to
    * follow the player's own autohide.
    */
-  #_nou_fs_btn {
+  #_mind_fs_btn {
     display: none;
   }
 
-  :fullscreen > #_nou_fs_btn {
+  :fullscreen > #_mind_fs_btn {
     position: fixed;
     top: 50%;
     left: 16px;
@@ -422,17 +422,17 @@ const cssContentDesktop = css`
     transition: opacity 0.2s;
   }
 
-  :fullscreen > #_nou_fs_btn:hover {
+  :fullscreen > #_mind_fs_btn:hover {
     background: rgba(0, 0, 0, 0.75);
   }
 
-  :fullscreen > #_nou_fs_btn.right {
+  :fullscreen > #_mind_fs_btn.right {
     left: auto;
     right: 16px;
   }
 
   /* Faded rather than display:none so it can still be hovered back into view. */
-  :fullscreen > #_nou_fs_btn.hidden {
+  :fullscreen > #_mind_fs_btn.hidden {
     opacity: 0;
   }
 
@@ -441,7 +441,7 @@ const cssContentDesktop = css`
    * the only way to reach the last few chips, so wrap them instead of scrolling
    * on desktop.
    */
-  #_nou_fs_panel ._nou_fs_chips {
+  #_mind_fs_panel ._mind_fs_chips {
     flex-wrap: wrap;
     overflow-x: visible;
   }
@@ -449,24 +449,24 @@ const cssContentDesktop = css`
   /* Once the chips wrap, the label belongs beside the first row of them, not
      centred against the whole block. 23px is a chip's height: 13px of text plus
      its 5px padding. */
-  #_nou_fs_panel ._nou_fs_row:has(._nou_fs_chips) {
+  #_mind_fs_panel ._mind_fs_row:has(._mind_fs_chips) {
     align-items: flex-start;
   }
 
-  #_nou_fs_panel ._nou_fs_row:has(._nou_fs_chips) ._nou_fs_label {
+  #_mind_fs_panel ._mind_fs_row:has(._mind_fs_chips) ._mind_fs_label {
     line-height: 23px;
   }
 
-  #_nou_fs_panel ._nou_fs_chip,
-  #_nou_fs_panel #_nou_fs_side {
+  #_mind_fs_panel ._mind_fs_chip,
+  #_mind_fs_panel #_mind_fs_side {
     cursor: pointer;
   }
 
-  #_nou_fs_panel ._nou_fs_chip:hover:not(.active) {
+  #_mind_fs_panel ._mind_fs_chip:hover:not(.active) {
     background: rgba(255, 255, 255, 0.24);
   }
 
-  #_nou_fs_panel #_nou_fs_side:hover {
+  #_mind_fs_panel #_mind_fs_side:hover {
     background: rgba(255, 255, 255, 0.24);
   }
 `
@@ -504,7 +504,7 @@ const cssContent = css`
     display: none !important;
   }
 
-  #_nou_livechat {
+  #_mind_livechat {
     width: 100%;
     height: 50vh;
     position: fixed;
@@ -515,7 +515,7 @@ const cssContent = css`
     background: white;
     z-index: 10;
   }
-  #_nou_livechat.right {
+  #_mind_livechat.right {
     width: 36vw;
     height: 100%;
     top: 0;
@@ -525,27 +525,27 @@ const cssContent = css`
     border-left: 1px solid #e5e5e5;
   }
 
-  #_nou_livechat > button {
+  #_mind_livechat > button {
     position: absolute;
     top: 1.25rem;
     left: 50%;
     transform: translateX(-50%);
   }
 
-  #_nou_livechat_loading {
+  #_mind_livechat_loading {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
 
-  #_nou_livechat iframe {
+  #_mind_livechat iframe {
     position: relative;
     flex: 1;
     border: none;
   }
 
-  ._nou_replay_panel {
+  ._mind_replay_panel {
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -553,7 +553,7 @@ const cssContent = css`
     color: #0f0f0f;
     font-size: 14px;
   }
-  ._nou_replay_panel header {
+  ._mind_replay_panel header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -565,7 +565,7 @@ const cssContent = css`
     font-size: 16px;
     font-weight: 600;
   }
-  ._nou_replay_panel header ._nou_livechat_close {
+  ._mind_replay_panel header ._mind_livechat_close {
     display: grid;
     place-items: center;
     width: 44px;
@@ -577,63 +577,63 @@ const cssContent = css`
     color: inherit;
     cursor: pointer;
   }
-  ._nou_replay_panel header ._nou_livechat_close:is(:hover, :active) {
+  ._mind_replay_panel header ._mind_livechat_close:is(:hover, :active) {
     background: #f2f2f2;
   }
-  ._nou_replay_panel header ._nou_livechat_close:focus-visible {
+  ._mind_replay_panel header ._mind_livechat_close:focus-visible {
     outline: 2px solid #606060;
     outline-offset: -4px;
   }
-  ._nou_replay_panel header ._nou_livechat_close svg {
+  ._mind_replay_panel header ._mind_livechat_close svg {
     width: 20px;
     height: 20px;
   }
-  ._nou_replay_panel p {
+  ._mind_replay_panel p {
     padding: 0.5rem 1rem;
   }
-  ._nou_replay_messages {
+  ._mind_replay_messages {
     flex: 1;
     overflow-y: auto;
     min-height: 0;
     padding: 0.5rem 1rem;
   }
-  ._nou_replay_message {
+  ._mind_replay_message {
     display: flex;
     align-items: flex-start;
     gap: 8px;
     padding: 6px 0;
     overflow-wrap: anywhere;
   }
-  ._nou_replay_message small,
-  ._nou_replay_message strong {
+  ._mind_replay_message small,
+  ._mind_replay_message strong {
     color: #606060;
     margin-right: 6px;
   }
-  ._nou_replay_avatar {
+  ._mind_replay_avatar {
     width: 24px;
     height: 24px;
     border-radius: 50%;
     flex-shrink: 0;
   }
-  ._nou_replay_emoji {
+  ._mind_replay_emoji {
     width: 20px;
     height: 20px;
     vertical-align: middle;
   }
-  ._nou_replay_sticker {
+  ._mind_replay_sticker {
     display: block;
     width: 64px;
     height: 64px;
     object-fit: contain;
     margin-top: 4px;
   }
-  ._nou_replay_retry {
+  ._mind_replay_retry {
     align-self: flex-start;
     margin: 0 1rem 0.5rem;
     padding: 0.5rem 1rem;
   }
 
-  #_nou_livechat_btn {
+  #_mind_livechat_btn {
     padding: 0.75rem 1rem;
     background: #e1002d;
     color: white;
@@ -651,7 +651,7 @@ const cssContent = css`
     display: none !important;
   }
 
-  #_nou_audio_btn {
+  #_mind_audio_btn {
     display: flex;
     align-items: center;
     background: #34d399;
@@ -660,19 +660,19 @@ const cssContent = css`
     border-radius: 4px;
     margin-left: 8px;
   }
-  #_nou_audio_picker {
+  #_mind_audio_picker {
     position: absolute;
     top: 1rem;
     left: 1rem;
   }
-  #_nou_audio_picker select {
+  #_mind_audio_picker select {
     border: none;
     background: #a7f3d0;
     color: #44403c;
     padding: 2px;
   }
 
-  ._nou_sb_segments {
+  ._mind_sb_segments {
     position: absolute;
     top: 0;
     left: 0;
@@ -681,7 +681,7 @@ const cssContent = css`
     pointer-events: none;
     z-index: 1;
   }
-  ._nou_sb_segment {
+  ._mind_sb_segment {
     position: absolute;
     top: 0;
     height: 100%;
@@ -693,9 +693,9 @@ export const getCoreCss = () => {
   // The Android app is the only shell with the mobile control overlay; the
   // Electron webview and the browser extension both render the plain web
   // player, so they share the same fullscreen button and panel rules.
-  const isApp = Boolean(window.NouTubeI)
-  const isAndroid = window.isAndroid && !window.NouTubeIOS
-  const blockAds = window.NouTube?.getSettings?.()?.blockAds !== false
+  const isApp = Boolean(window.MindTubeI)
+  const isAndroid = window.isAndroid && !window.MindTubeIOS
+  const blockAds = window.MindTube?.getSettings?.()?.blockAds !== false
   return (
     (blockAds ? cssContentAds : '') +
     cssContent +
@@ -715,7 +715,7 @@ export function injectCSS() {
   const style = document.querySelector<HTMLStyleElement>(`#${injectedStyleId}`) || document.createElement('style')
 
   const update = () => {
-    const userStyles = window.NouTube?.getUserStyles?.()
+    const userStyles = window.MindTube?.getUserStyles?.()
     style.textContent = getInjectedCss(userStyles)
   }
 
@@ -723,13 +723,13 @@ export function injectCSS() {
   style.type = 'text/css'
   update()
   ;(document.head || document.documentElement).appendChild(style)
-  window.addEventListener(noutubeSettingsEvent, update)
-  window.addEventListener(noutubeUserStylesEvent, update)
+  window.addEventListener(mindtubeSettingsEvent, update)
+  window.addEventListener(mindtubeUserStylesEvent, update)
 }
 
 export function hideShorts() {
   const style = document.createElement('style')
-  style.id = 'noutube-shorts'
+  style.id = 'mindtube-shorts'
   style.type = 'text/css'
   style.textContent = `
 ytm-reel-shelf-renderer,
@@ -748,5 +748,5 @@ ytm-video-with-context-renderer:has(a[href^='/shorts']) {
 }
 
 export function showShorts() {
-  document.querySelector('style#noutube-shorts')?.remove()
+  document.querySelector('style#mindtube-shorts')?.remove()
 }

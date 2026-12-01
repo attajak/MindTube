@@ -7,7 +7,7 @@ import { mergeKeys, mergeList } from './merge'
 
 class UserStylesSyncer extends DocumentSyncer<UserStylesSnapshot> {
   NAME = 'user-styles'
-  TABLE_NAME = 'nou_user_styles'
+  TABLE_NAME = 'mind_user_styles'
   pushWhenRemoteMissing = true
 
   isPersistLoaded = () =>

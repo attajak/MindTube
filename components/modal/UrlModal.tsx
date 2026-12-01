@@ -1,11 +1,11 @@
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { BaseCenterModal } from './BaseCenterModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { TextInput, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { gray } from '@radix-ui/colors'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { openSharedUrl } from '@/lib/page'
 import { t } from 'i18next'
 
@@ -37,8 +37,8 @@ export const UrlModal = () => {
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-5">
-        <NouText className="text-lg font-semibold mb-4">{t('buttons.openUrl')}</NouText>
-        <NouText className="mb-1 font-semibold text-zinc-700 dark:text-zinc-300">URL</NouText>
+        <MindText className="text-lg font-semibold mb-4">{t('buttons.openUrl')}</MindText>
+        <MindText className="mb-1 font-semibold text-zinc-700 dark:text-zinc-300">URL</MindText>
         <TextInput
           className="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 rounded mb-3 text-zinc-900 dark:text-zinc-100 p-2 text-sm"
           value={url}
@@ -49,16 +49,16 @@ export const UrlModal = () => {
           selectTextOnFocus
         />
         <View className="">
-          <NouText className="text-zinc-600 dark:text-gray-400 text-sm">Supported URLs</NouText>
-          <NouText className="text-zinc-500 dark:text-gray-500 text-sm">https://*.youtube.com/*</NouText>
-          <NouText className="text-zinc-500 dark:text-gray-500 text-sm">https://youtu.be/*</NouText>
-          <NouText className="text-zinc-500 dark:text-gray-500 text-sm">mindtube:*</NouText>
+          <MindText className="text-zinc-600 dark:text-gray-400 text-sm">Supported URLs</MindText>
+          <MindText className="text-zinc-500 dark:text-gray-500 text-sm">https://*.youtube.com/*</MindText>
+          <MindText className="text-zinc-500 dark:text-gray-500 text-sm">https://youtu.be/*</MindText>
+          <MindText className="text-zinc-500 dark:text-gray-500 text-sm">mindtube:*</MindText>
         </View>
         <View className="flex-row items-center justify-between mt-6">
-          <NouButton variant="outline" size="1" onPress={onClose}>
+          <MindButton variant="outline" size="1" onPress={onClose}>
             {t('buttons.cancel')}
-          </NouButton>
-          <NouButton onPress={onSubmit}>{t('buttons.open')}</NouButton>
+          </MindButton>
+          <MindButton onPress={onSubmit}>{t('buttons.open')}</MindButton>
         </View>
       </View>
     </BaseCenterModal>

@@ -20,10 +20,10 @@ function browser(url: string, hasRoot = true) {
   let backCalls = 0
   let observerConnected = false
   const window = Object.assign(new EventTarget(), {
-    NouTubeRole: 'player',
-    NouTubePlayerWarmup: true,
+    MindTubeRole: 'player',
+    MindTubePlayerWarmup: true,
     screen: { width: 393, height: 808 },
-    NouTubeI: { onMessage: (payload: string) => messages.push(JSON.parse(payload)) },
+    MindTubeI: { onMessage: (payload: string) => messages.push(JSON.parse(payload)) },
   })
   const document = Object.assign(new EventTarget(), {
     location,
@@ -75,7 +75,7 @@ describe('player document warmup', () => {
     const page = browser('https://m.youtube.com/watch?v=first')
     content.installSplitView()
 
-    expect(page.window.NouTubePlayerWarmup).toBe(false)
+    expect(page.window.MindTubePlayerWarmup).toBe(false)
     expect(page.media.muted).toBe(false)
     expect(page.observerConnected).toBe(false)
 
@@ -106,7 +106,7 @@ describe('player document warmup', () => {
     page.document.documentElement = {}
     page.document.dispatchEvent(new Event('DOMContentLoaded'))
 
-    expect(page.window.NouTubePlayerWarmup).toBe(false)
+    expect(page.window.MindTubePlayerWarmup).toBe(false)
     expect(page.media.muted).toBe(false)
     expect(page.observerConnected).toBe(false)
   })
@@ -117,7 +117,7 @@ describe('player document warmup', () => {
     page.history.pushState(null, '', '/watch?v=first')
     await settleNavigation()
 
-    expect(page.window.NouTubePlayerWarmup).toBe(false)
+    expect(page.window.MindTubePlayerWarmup).toBe(false)
     expect(page.media.muted).toBe(false)
     expect(page.observerConnected).toBe(false)
 

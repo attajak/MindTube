@@ -1,9 +1,9 @@
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { settings$ } from '@/states/settings'
 
 export const syncNativeSettings = () => {
   const settings = settings$.get()
-  NouTubeViewModule.setSettings({
+  MindTubeViewModule.setSettings({
     proxyEnabled: settings.proxyEnabled,
     proxyType: settings.proxyType,
     proxyHost: settings.proxyHost,

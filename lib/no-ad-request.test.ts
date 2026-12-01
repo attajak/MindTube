@@ -12,7 +12,7 @@ it('cleans an opted-out document reload without touching unrelated player params
   try {
     const location = { href: 'https://m.youtube.com/watch?v=abc&pp=oAEBogYBLg', replace: (url: string) => replacements.push(url) }
     Object.assign(globalThis, {
-      window: { NouTube: { getSettings: () => ({ blockAds: false }) } },
+      window: { MindTube: { getSettings: () => ({ blockAds: false }) } },
       location,
       document: { addEventListener: () => {} },
     })

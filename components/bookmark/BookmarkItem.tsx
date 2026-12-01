@@ -3,10 +3,10 @@ import { memo } from 'react'
 import { Bookmark, removeBookmark } from '@/states/bookmarks'
 import { tabs$ } from '@/states/tabs'
 import { ui$, updateUrl } from '@/states/ui'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { isWeb, isIos } from '@/lib/utils'
 import { getPageType, getVideoThumbnail } from '@/lib/page'
-import { NouMenu } from '../menu/NouMenu'
+import { MindMenu } from '../menu/MindMenu'
 import { t } from 'i18next'
 import { MaterialButton } from '../button/IconButtons'
 import { share } from '@/lib/share'
@@ -54,12 +54,12 @@ export const BookmarkItem: React.FC<{ bookmark: Bookmark }> = memo(({ bookmark }
         />
       </Pressable>
       <Pressable className="flex-1 ml-3" onPress={onPress}>
-        <NouText className="leading-5" numberOfLines={isWeb ? 4 : 3} ellipsizeMode="tail">
+        <MindText className="leading-5" numberOfLines={isWeb ? 4 : 3} ellipsizeMode="tail">
           {bookmark.title}
-        </NouText>
+        </MindText>
       </Pressable>
       <View>
-        <NouMenu
+        <MindMenu
           trigger={isWeb ? <MaterialButton name="more-vert" size={20} /> : isIos ? 'ellipsis' : 'filled.MoreVert'}
           items={[
             ...(isWeb

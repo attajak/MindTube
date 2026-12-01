@@ -9,7 +9,7 @@ import {
   ScrollView,
   FlatList,
 } from 'react-native'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { version } from '../../package.json'
 import { useState } from 'react'
 import { colors } from '@/lib/colors'
@@ -37,10 +37,10 @@ export const QueueModal = () => {
     <BaseModal onClose={() => ui$.queueModalOpen.set(false)}>
       <View className="mt-3 mb-4 px-4 flex-row items-center justify-between">
         <View className="flex-row items-baseline">
-          <NouText className="font-medium text-lg">{t('modals.queue')}</NouText>
-          <NouText className="text-sm text-gray-400 pl-4">
+          <MindText className="font-medium text-lg">{t('modals.queue')}</MindText>
+          <MindText className="text-sm text-gray-400 pl-4">
             {playingIndex + 1} / {size}
-          </NouText>
+          </MindText>
         </View>
         <TouchableOpacity
           onPress={() => {
@@ -48,7 +48,7 @@ export const QueueModal = () => {
             ui$.queueModalOpen.set(false)
           }}
         >
-          <NouText className="py-1 px-5 text-center border border-gray-600 rounded-full">Clear</NouText>
+          <MindText className="py-1 px-5 text-center border border-gray-600 rounded-full">Clear</MindText>
         </TouchableOpacity>
       </View>
       <FlatList

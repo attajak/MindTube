@@ -227,7 +227,7 @@ export const getEnabledUserScripts = (snapshot?: UserStylesSnapshot) => {
  * not subject to the page CSP, so the sources are handed to that channel
  * instead of being evaluated by the content script.
  */
-const userScriptsState = `(window.__nouUserScripts || (window.__nouUserScripts = { ran: {}, gen: 0 }))`
+const userScriptsState = `(window.__mindUserScripts || (window.__mindUserScripts = { ran: {}, gen: 0 }))`
 
 /*
  * Bumped before a fresh set of sources is injected. A document-end script
@@ -257,7 +257,7 @@ export const buildUserScriptSources = (snapshot?: UserStylesSnapshot) =>
     try {
 ${script.js}
     } catch (e) {
-      console.error(${JSON.stringify('[NouTube user script] ' + script.name)}, e)
+      console.error(${JSON.stringify('[MindTube user script] ' + script.name)}, e)
     }
   };
   if (${script.runAt === 'document-start' ? 'false' : 'true'} && document.readyState === 'loading') {
@@ -269,7 +269,7 @@ ${script.js}
   )
 
 export const buildUserScriptExecutionSource = (script: Pick<CustomUserScript, 'name' | 'js'>) => {
-  return `(() => { try {\n${script.js}\n} catch (e) { console.error(${JSON.stringify('[NouTube user script run] ' + script.name)}, e) } })();`
+  return `(() => { try {\n${script.js}\n} catch (e) { console.error(${JSON.stringify('[MindTube user script run] ' + script.name)}, e) } })();`
 }
 
 const normalizeCustomUserStyle = (

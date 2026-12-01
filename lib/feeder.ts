@@ -208,7 +208,7 @@ async function fetchChannel(
     feedUrl.searchParams.set('channel_id', id)
     // YouTube can cache a 404 for an existing channel's feed. A fresh query
     // keeps that stale response from hiding uploads until its cache expires.
-    feedUrl.searchParams.set('_nou_ts', String(Date.now()))
+    feedUrl.searchParams.set('_mind_ts', String(Date.now()))
     const response = await mainClient.fetchFeed(feedUrl.href)
     if (!response.ok) {
       console.warn(`Feed returned HTTP ${response.status} for channel: ${id}`)

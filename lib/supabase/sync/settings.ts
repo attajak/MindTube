@@ -7,7 +7,7 @@ import { mergeToolbarButtonOrder } from '@/lib/toolbar-buttons'
 
 class SettingsSyncer extends DocumentSyncer<SettingsSnapshot> {
   NAME = 'settings'
-  TABLE_NAME = 'nou_settings'
+  TABLE_NAME = 'mind_settings'
   pushWhenRemoteMissing = true
 
   isPersistLoaded = () =>

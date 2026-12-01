@@ -1,4 +1,4 @@
-const restoreKey = 'nou:autoplay-restore'
+const restoreKey = 'mind:autoplay-restore'
 const toggleSelector = '.ytwAutonavToggleButtonHost, .ytp-autonav-toggle-button, ytm-autonav-toggle-button-renderer button, ytm-autonav-toggle-button-renderer [role="switch"]'
 let clicking = false
 const lastClicks = new WeakMap<object, number>()

@@ -1,7 +1,7 @@
 import { View, TouchableOpacity } from 'react-native'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useEffect, useRef } from 'react'
-import { NouTubeView } from '@/modules/nou-tube-view'
+import { MindTubeView } from '@/modules/mind-tube-view'
 import { resolveUserAgent } from '@/lib/useragent'
 import { settings$ } from '@/states/settings'
 import { useValue } from '@legendapp/state/react'
@@ -30,14 +30,14 @@ export const EmbedVideoModal: React.FC<{
   }, [ref, url])
 
   const onLoad = () => {
-    ref.current?.executeJavaScript('NouTube.playDefaultAudio()')
+    ref.current?.executeJavaScript('MindTube.playDefaultAudio()')
   }
   const onMessage = async (e: { nativeEvent: { payload: string } }) => {}
 
   return (
     <View className="absolute inset-0">
       <View className="flex-1 bg-zinc-100 dark:bg-zinc-800">
-        <NouTubeView
+        <MindTubeView
           ref={ref}
           style={{ flex: 1 }}
           useragent={userAgent}
@@ -48,7 +48,7 @@ export const EmbedVideoModal: React.FC<{
         />
         <View className="items-center my-4">
           <TouchableOpacity onPress={onClose}>
-            <NouText className="rounded-full bg-zinc-200 px-6 py-2 text-center dark:bg-gray-700">Close</NouText>
+            <MindText className="rounded-full bg-zinc-200 px-6 py-2 text-center dark:bg-gray-700">Close</MindText>
           </TouchableOpacity>
         </View>
       </View>

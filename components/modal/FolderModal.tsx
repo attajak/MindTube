@@ -1,12 +1,12 @@
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { BaseCenterModal } from './BaseCenterModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { TextInput, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { gray } from '@radix-ui/colors'
 import { folders$ } from '@/states/folders'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 
 export const FolderModal = () => {
   const folder = useValue(ui$.folderModalFolder)
@@ -33,8 +33,8 @@ export const FolderModal = () => {
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-5">
-        <NouText className="text-lg font-semibold mb-4">{folder.name ? 'Edit folder' : 'New folder'}</NouText>
-        <NouText className="mb-1 font-semibold text-zinc-700 dark:text-zinc-300">Name</NouText>
+        <MindText className="text-lg font-semibold mb-4">{folder.name ? 'Edit folder' : 'New folder'}</MindText>
+        <MindText className="mb-1 font-semibold text-zinc-700 dark:text-zinc-300">Name</MindText>
         <TextInput
           className="border border-zinc-300 dark:border-gray-600 bg-white dark:bg-zinc-900 rounded mb-4 text-zinc-900 dark:text-white p-2"
           value={name}
@@ -44,7 +44,7 @@ export const FolderModal = () => {
           autoFocus
         />
         <View className="flex-row justify-end mt-4">
-          <NouButton onPress={onSubmit}>Save</NouButton>
+          <MindButton onPress={onSubmit}>Save</MindButton>
         </View>
       </View>
     </BaseCenterModal>

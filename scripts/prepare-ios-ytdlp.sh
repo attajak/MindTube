@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-vendor="$root/modules/nou-tube-view/ios/vendor"
+vendor="$root/modules/mind-tube-view/ios/vendor"
 mkdir -p "$vendor"
 stage=$(mktemp -d "$vendor/.prepare.XXXXXX")
 trap 'rm -rf "$stage"' EXIT

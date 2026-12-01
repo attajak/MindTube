@@ -203,7 +203,7 @@ describe('taskbarControls actions', () => {
     await taskbarControls.runAction('previous')
 
     expect(goBack).not.toHaveBeenCalled()
-    expect(executed).toEqual(['window.NouTube?.prev?.()'])
+    expect(executed).toEqual(['window.MindTube?.prev?.()'])
   })
 
   test('does not go back to home screen when no previous video was watched', async () => {
@@ -213,17 +213,17 @@ describe('taskbarControls actions', () => {
     await taskbarControls.runAction('previous')
 
     expect(goBack).not.toHaveBeenCalled()
-    expect(executed).toEqual(['window.NouTube?.prev?.()'])
+    expect(executed).toEqual(['window.MindTube?.prev?.()'])
   })
 
-  test('delegates to NouTube.prev() inside playlists', async () => {
+  test('delegates to MindTube.prev() inside playlists', async () => {
     taskbarControls.setTabUrl('tab-prev-test', 'https://www.youtube.com/watch?v=videoA&list=PL123')
     taskbarControls.setTabUrl('tab-prev-test', 'https://www.youtube.com/watch?v=videoB&list=PL123')
 
     await taskbarControls.runAction('previous')
 
     expect(goBack).not.toHaveBeenCalled()
-    expect(executed).toEqual(['window.NouTube?.prev?.()'])
+    expect(executed).toEqual(['window.MindTube?.prev?.()'])
   })
 
   test('skips to next in page when queue is empty', async () => {
@@ -231,7 +231,7 @@ describe('taskbarControls actions', () => {
 
     await taskbarControls.runAction('next')
 
-    expect(executed).toContain('window.NouTube?.skipToNext?.()')
+    expect(executed).toContain('window.MindTube?.skipToNext?.()')
   })
 
   test('sends localized tooltip labels with setTaskbarControls', () => {

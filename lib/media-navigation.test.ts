@@ -35,16 +35,16 @@ function browser(layout: string, ids: string[], playingId: string, selectedId = 
     body: { appendChild() {} },
   })
   const window = Object.assign(new EventTarget(), {
-    NouTubeI: { onMessage: (payload: string) => messages.push(JSON.parse(payload)) },
+    MindTubeI: { onMessage: (payload: string) => messages.push(JSON.parse(payload)) },
   })
   Object.assign(globalThis, { document, window, location, screen: { orientation: new EventTarget() } })
   return { calls, document, loads, messages, navigations }
 }
 
-let initNouTube: typeof import('../content/noutube').initNouTube
+let initMindTube: typeof import('../content/mindtube').initMindTube
 beforeAll(async () => {
   browser('singleColumnWatchNextResults', [], 'bbb')
-  try { ({ initNouTube } = await import('../content/noutube')) } finally { restore() }
+  try { ({ initMindTube } = await import('../content/mindtube')) } finally { restore() }
 })
 afterEach(restore)
 
@@ -52,7 +52,7 @@ describe('media navigation', () => {
   for (const layout of ['singleColumnWatchNextResults', 'twoColumnWatchNextResults']) {
     it(`bridges Next to the manual queue before the ${layout} playlist`, () => {
       const page = browser(layout, ['aaa', 'bbb', 'ccc'], 'bbb')
-      initNouTube().next()
+      initMindTube().next()
       expect(page.messages).toEqual([{ type: 'playback-next', data: { url: 'https://m.youtube.com/watch?v=bbb' } }])
       expect(page.navigations).toEqual([])
       expect(page.calls).toEqual([])
@@ -60,7 +60,7 @@ describe('media navigation', () => {
 
     it(`follows ${layout} neighbors when the manual queue has no next entry`, () => {
       const page = browser(layout, ['aaa', 'bbb', 'ccc'], 'bbb')
-      const controls = initNouTube()
+      const controls = initMindTube()
       controls.skipToNext()
       controls.prev()
       expect(page.navigations).toEqual(['https://m.youtube.com/watch?v=ccc&list=PL1', 'https://m.youtube.com/watch?v=aaa&list=PL1'])
@@ -69,7 +69,7 @@ describe('media navigation', () => {
 
     it(`does not escape either end of a ${layout} playlist`, () => {
       const page = browser(layout, ['bbb'], 'bbb')
-      const controls = initNouTube()
+      const controls = initMindTube()
       controls.skipToNext()
       controls.prev()
       expect(page.navigations).toEqual([])
@@ -78,7 +78,7 @@ describe('media navigation', () => {
 
     it(`reloads to leave a ${layout} playlist that is about an earlier video`, () => {
       const page = browser(layout, ['aaa', 'bbb', 'ccc'], 'aaa', 'bbb')
-      const controls = initNouTube()
+      const controls = initMindTube()
       controls.skipToNext()
       controls.prev()
       expect(page.loads).toEqual(['/watch?v=bbb&list=PL1'])
@@ -96,7 +96,7 @@ describe('media navigation', () => {
     Object.assign(globalThis.window, {
       ytInitialData: { contents: { singleColumnWatchNextResults: { playlist: { playlist } } } },
     })
-    const controls = initNouTube()
+    const controls = initMindTube()
     controls.prev()
     expect(page.navigations).toEqual(['https://m.youtube.com/watch?v=aaa&list=PL1'])
     ;(globalThis as any).location.search = ''
@@ -107,7 +107,7 @@ describe('media navigation', () => {
 
   it("offers the page's own next button to the manual queue first", () => {
     const page = browser('singleColumnWatchNextResults', [], 'bbb')
-    const controls = initNouTube()
+    const controls = initMindTube()
     const clicks: string[] = []
     const previous = { closest: () => undefined }
     const nextButton: any = { isConnected: true, getAttribute: () => 'false', click: () => clicks.push('next') }

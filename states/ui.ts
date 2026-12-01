@@ -128,7 +128,7 @@ export const ui$ = observable<Store>({
 export function updateUrl(url: string, options: { newTab?: boolean } = {}) {
   if (isWeb) {
     const webview = ui$.webview.get()
-    webview?.executeJavaScript?.('NouTube.pause()')
+    webview?.executeJavaScript?.('MindTube.pause()')
     if (options.newTab) {
       tabs$.openTab(unnormalizeUrl(url))
     } else {
@@ -142,7 +142,7 @@ export function updateUrl(url: string, options: { newTab?: boolean } = {}) {
   // here never replaces what is playing -- pausing it would be a surprise.
   if (!(isAndroid && settings$.miniPlayer.get())) {
     // workaround for beforeunload https://github.com/electron/electron/issues/43314#issuecomment-2399072938
-    webview?.executeJavaScript('NouTube.pause()')
+    webview?.executeJavaScript('MindTube.pause()')
   }
   ui$.url.set('')
   ui$.url.set(unnormalizeUrl(url))

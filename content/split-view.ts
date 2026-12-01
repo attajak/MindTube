@@ -24,7 +24,7 @@ type Role = 'browse' | 'player'
 const isWatch = (url: URL) => isWatchUrl(url.href)
 
 function role(): Role | null {
-  const value = (window as any).NouTubeRole
+  const value = (window as any).MindTubeRole
   return value === 'browse' || value === 'player' ? value : null
 }
 
@@ -33,11 +33,11 @@ function role(): Role | null {
  * permanently so a later channel/search navigation still gets handed off. */
 function isPlayerWarmup() {
   const root = window as any
-  if (root.NouTubePlayerWarmup && isWatchUrl(location.href)) {
-    root.NouTubePlayerWarmup = false
+  if (root.MindTubePlayerWarmup && isWatchUrl(location.href)) {
+    root.MindTubePlayerWarmup = false
     setMuted(false)
   }
-  return Boolean(root.NouTubePlayerWarmup)
+  return Boolean(root.MindTubePlayerWarmup)
 }
 
 function resolve(href: string | null | undefined): URL | null {
@@ -159,14 +159,14 @@ function installNavigationGuard(current: Role) {
  * does not take it. Returns true so the native side can tell a navigation that
  * happened from one that never reached the page at all (see loadIntoPlayer). */
 export function navigateWatch(url: string) {
-  if ((window as any).NouTubePlayerWarmup) {
-    ;(window as any).NouTubePlayerWarmup = false
+  if ((window as any).MindTubePlayerWarmup) {
+    ;(window as any).MindTubePlayerWarmup = false
     setMuted(false)
   }
   try {
     const target = new URL(url, location.href)
-    if ((window as any).NouTubeNoAdRequests) {
-      const adFree = noAdWatchUrl(target.href, window.NouTube?.getSettings?.()?.blockAds !== false)
+    if ((window as any).MindTubeNoAdRequests) {
+      const adFree = noAdWatchUrl(target.href, window.MindTube?.getSettings?.()?.blockAds !== false)
       if (adFree) target.href = adFree
     }
     // The router only takes same-origin links: a www.youtube.com link on
@@ -191,8 +191,8 @@ export function navigateWatch(url: string) {
 // comes straight back on the way up. Nothing is torn down, which is the whole
 // point -- the old mini player was a separate /embed iframe and had to start
 // the video over.
-const MINI_CLASS = '_nou_native_mini'
-const MINI_STYLE_ID = '_nou_native_mini_style'
+const MINI_CLASS = '_mind_native_mini'
+const MINI_STYLE_ID = '_mind_native_mini_style'
 
 const miniCss = `
   html.${MINI_CLASS}, html.${MINI_CLASS} body {
@@ -482,10 +482,10 @@ export function installSplitView() {
     return
   }
   const root = window as any
-  if (root.__nouSplitViewInstalled) {
+  if (root.__mindSplitViewInstalled) {
     return
   }
-  root.__nouSplitViewInstalled = true
+  root.__mindSplitViewInstalled = true
 
   installClickHandoff(current)
   installNavigationGuard(current)
@@ -511,7 +511,7 @@ export function installSplitView() {
   // page over, so the app hands the mode down with the prelude and it is
   // applied here at document start rather than after the page has drawn itself
   // full size.
-  if ((window as any).NouTubeNativeMini) {
+  if ((window as any).MindTubeNativeMini) {
     setNativeMini(true)
   }
 }

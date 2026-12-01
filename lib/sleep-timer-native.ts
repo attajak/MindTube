@@ -1,4 +1,4 @@
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { isAndroid } from './utils'
 
 type SleepTimerNativeModule = {
@@ -9,7 +9,7 @@ type SleepTimerNativeModule = {
 }
 
 function getSleepTimerNativeModule(): SleepTimerNativeModule {
-  return NouTubeViewModule as SleepTimerNativeModule
+  return MindTubeViewModule as SleepTimerNativeModule
 }
 
 export function hasSleepTimerNativeSupport() {

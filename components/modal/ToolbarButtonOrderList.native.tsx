@@ -7,7 +7,7 @@ import { settings$ } from '@/states/settings'
 import { getToolbarButtonLabel, isMenuToolbarButton, moveItem, type ToolbarButtonId } from '@/lib/toolbar-buttons'
 import { useTwColor } from '@/lib/theme'
 import { clsx } from '@/lib/utils'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useSettingsScroller, type SettingsScroller } from './settings-scroll'
 
 const ROW_HEIGHT = 64
@@ -267,9 +267,9 @@ const ToolbarButtonRow: React.FC<{
         <View className="h-10 w-10 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-950">
           <MaterialIcons name={buttonIcon[id]} color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
         </View>
-        <NouText className="flex-1 font-medium" numberOfLines={1}>
+        <MindText className="flex-1 font-medium" numberOfLines={1}>
           {label}
-        </NouText>
+        </MindText>
         <Switch
           value={shown}
           onValueChange={() => toggleButton(id)}

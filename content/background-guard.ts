@@ -5,20 +5,20 @@ import { log } from './utils'
 // prompts ("Video paused. Continue watching?", ytmusic-you-there-renderer)
 // pause after a few hours. The WebView reports itself as always visible, so
 // the page can't tell it is backgrounded — but the native side can, and it
-// mirrors the real app visibility into window.NouTubeBackground
-// (NouTubeView.onWindowVisibilityChanged).
+// mirrors the real app visibility into window.MindTubeBackground
+// (MindTubeView.onWindowVisibilityChanged).
 //
 // While the app is in the background the user cannot reach the page, so a
-// pause that the user did not ask for -- through NouTube.pause() (media
+// pause that the user did not ask for -- through MindTube.pause() (media
 // notification, bluetooth, sleep timer) or the page's own Media Session
 // handlers (see guardMediaSessionHandlers) -- and that is not an audio
-// interruption (call, another app playing — NouTubeI.canAutoResume) can only
+// interruption (call, another app playing — MindTubeI.canAutoResume) can only
 // come from YouTube itself: dismiss the prompt if one is shown and resume.
 
 const PLAYING = 1
 const PAUSED = 2
 
-const bridgeToken = () => window.NouTubeToken || ''
+const bridgeToken = () => window.MindTubeToken || ''
 
 let appPaused = false
 let wasPlaying = false
@@ -26,7 +26,7 @@ let pausedByInterruption = false
 let pausedTicks = 0
 let resumeAttempts = 0
 
-const isBackground = () => window.NouTubeBackground === true
+const isBackground = () => window.MindTubeBackground === true
 
 function confirmYouThereDialogs() {
   // "Continue watching?" prompts. Only click when the dialog has exactly one
@@ -48,7 +48,7 @@ function confirmYouThereDialogs() {
 }
 
 // The transport controls -- headphone button, lock screen, Control Center --
-// do not all arrive through NouTube.pause(). WebKit hands the press to the
+// do not all arrive through MindTube.pause(). WebKit hands the press to the
 // page's own Media Session handlers, and YouTube registers a full set of them,
 // so on iOS that pause never touches the app's own play/pause at all. It also
 // never reaches the capture listener below, which only records a pause while
@@ -62,7 +62,7 @@ function confirmYouThereDialogs() {
 // is installed. main.ts calls this at document start for that reason.
 export function guardMediaSessionHandlers() {
   const session = navigator.mediaSession as any
-  if (!session?.setActionHandler || session.__nouGuardedHandlers) {
+  if (!session?.setActionHandler || session.__mindGuardedHandlers) {
     return
   }
   // WebKit can collect the JS wrapper for navigator.mediaSession whenever
@@ -70,7 +70,7 @@ export function guardMediaSessionHandlers() {
   // installs is an own property of that wrapper, so a collected one comes back
   // bare and every press lands unmarked again. Keeping the reference is what
   // makes the patch outlive it.
-  ;(window as any).__nouMediaSession = session
+  ;(window as any).__mindMediaSession = session
   const original = session.setActionHandler.bind(session)
   session.setActionHandler = (action: string, handler: ((details: unknown) => void) | null) => {
     if (!handler || (action !== 'play' && action !== 'pause')) {
@@ -78,12 +78,12 @@ export function guardMediaSessionHandlers() {
     }
     return original(action, (details: unknown) => {
       // The user asked for this through the system controls, so the episode is
-      // theirs however long it lasts -- the same standing NouTube.pause() has.
+      // theirs however long it lasts -- the same standing MindTube.pause() has.
       appPaused = action === 'pause'
       return handler(details)
     })
   }
-  session.__nouGuardedHandlers = true
+  session.__mindGuardedHandlers = true
 }
 
 export function installBackgroundGuard() {
@@ -91,22 +91,22 @@ export function installBackgroundGuard() {
 
   // Track pauses the app itself asked for (media notification, bluetooth,
   // sleep timer): those episodes are never fought, however long they last.
-  const nouTube = window.NouTube as any
-  if (nouTube && !nouTube.__nouGuardedPause) {
-    const originalPause = nouTube.pause.bind(nouTube)
-    const originalPlay = nouTube.play.bind(nouTube)
-    nouTube.pause = () => {
+  const mindTube = window.MindTube as any
+  if (mindTube && !mindTube.__mindGuardedPause) {
+    const originalPause = mindTube.pause.bind(mindTube)
+    const originalPlay = mindTube.play.bind(mindTube)
+    mindTube.pause = () => {
       appPaused = true
       return originalPause()
     }
-    nouTube.play = () => {
+    mindTube.play = () => {
       appPaused = false
       return originalPlay()
     }
-    nouTube.__nouGuardedPause = true
+    mindTube.__mindGuardedPause = true
   }
 
-  // A pause from YouTube's own controls bypasses NouTube.pause(). Record it
+  // A pause from YouTube's own controls bypasses MindTube.pause(). Record it
   // synchronously while the app is visible so immediately backgrounding the
   // app cannot race the polling loop below and restart user-paused playback.
   document.addEventListener(
@@ -170,7 +170,7 @@ export function installBackgroundGuard() {
     if (resumeAttempts >= 3) {
       return
     }
-    if (window.NouTubeI?.canAutoResume?.(bridgeToken()) === false) {
+    if (window.MindTubeI?.canAutoResume?.(bridgeToken()) === false) {
       // Our own stream lingers as "active" for ~10s after a pause, so give it
       // a few ticks to clear. Still blocked after that means a call or another
       // app really took the audio over: stay paused for good — if the

@@ -6,13 +6,13 @@ import { useValue } from '@legendapp/state/react'
 import { getBookmarkKey, normalizeUrl } from '@/lib/url'
 import { Image } from 'expo-image'
 import { updateUrl, ui$ } from '@/states/ui'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { getThumbnail } from '@/lib/page'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { share } from '@/lib/share'
 import { MaterialButton } from '../button/IconButtons'
-import { NouMenu } from '../menu/NouMenu'
+import { MindMenu } from '../menu/MindMenu'
 import { isIos, isWeb, nIf } from '@/lib/utils'
 import { t } from 'i18next'
 import { RetryImage } from '../image/RetryImage'
@@ -66,15 +66,15 @@ export const FeedItem: React.FC<{
               style={{ height: 28, borderRadius: 14 }}
             />
           </View>
-          <NouText className="font-semibold flex-1" numberOfLines={1}>
+          <MindText className="font-semibold flex-1" numberOfLines={1}>
             {channel.title}
-          </NouText>
+          </MindText>
         </Pressable>
         {nIf(isPost, <MaterialIcons name="forum" size={14} color={iconColor} />)}
-        <NouText className="ml-2 text-sm whitespace-nowrap text-zinc-500 dark:text-gray-400">
+        <MindText className="ml-2 text-sm whitespace-nowrap text-zinc-500 dark:text-gray-400">
           {dayjs(bookmark.created_at).fromNow()}
-        </NouText>
-        <NouMenu
+        </MindText>
+        <MindMenu
           trigger={isWeb ? <MaterialButton name="more-vert" size={20} /> : isIos ? 'ellipsis' : 'filled.MoreVert'}
           items={[
             ...(isPost ? [] : [{
@@ -128,9 +128,9 @@ export const FeedItem: React.FC<{
           </View>,
         )}
         <Pressable className={thumbnail ? 'flex-1 ml-3' : 'flex-1'} onPress={onPress}>
-          <NouText className="leading-6" numberOfLines={isPost ? 4 : 3} ellipsizeMode="tail">
+          <MindText className="leading-6" numberOfLines={isPost ? 4 : 3} ellipsizeMode="tail">
             {bookmark.title || (isPost ? t('feeds.communityPost') : '')}
-          </NouText>
+          </MindText>
         </Pressable>
       </View>
     </>

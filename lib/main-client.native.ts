@@ -1,4 +1,4 @@
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { StorageAccessFramework } from 'expo-file-system/legacy'
 import { isAndroid } from './utils'
 import { settings$ } from '@/states/settings'
@@ -42,7 +42,7 @@ export interface MainClient {
   setTaskbarControls(state: TaskbarControlsState): Promise<void> | void
 }
 
-type NouTubeDownloadClient = {
+type MindTubeDownloadClient = {
   listFormats?: MainClient['listFormats']
   downloadVideo?: MainClient['downloadVideo']
   getDownloadsPath?: MainClient['getDownloadsPath']
@@ -53,7 +53,7 @@ type NouTubeDownloadClient = {
   getDiscordStatus?: MainClient['getDiscordStatus']
 }
 
-const nativeModule = NouTubeViewModule as NouTubeDownloadClient
+const nativeModule = MindTubeViewModule as MindTubeDownloadClient
 
 export const mainClient: MainClient = {
   async clearData() {},
@@ -104,8 +104,8 @@ export const mainClient: MainClient = {
   async fetchFeed(url) {
     // Route through the native module so the request honors the configured proxy;
     // RN's global fetch ignores the WebView ProxyController.
-    if (typeof (NouTubeViewModule as { fetchFeed?: unknown }).fetchFeed === 'function') {
-      return NouTubeViewModule.fetchFeed(url)
+    if (typeof (MindTubeViewModule as { fetchFeed?: unknown }).fetchFeed === 'function') {
+      return MindTubeViewModule.fetchFeed(url)
     }
     const res = await fetch(url)
     return {

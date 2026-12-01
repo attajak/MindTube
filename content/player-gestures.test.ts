@@ -110,8 +110,8 @@ describe('player gestures', () => {
 
     expect(move.defaultPrevented).toBe(true)
     expect(getFsClicks()).toBe(1)
-    expect(typeof window.NouTubeFsIntent).toBe('number')
-    expect(window.NouTubeFsIntent).toBeGreaterThan(0)
+    expect(typeof window.MindTubeFsIntent).toBe('number')
+    expect(window.MindTubeFsIntent).toBeGreaterThan(0)
     detach()
   })
 
@@ -183,7 +183,7 @@ describe('player gestures', () => {
   test('ignores gestures when locked, in mini player, on YouTube Music, or near screen edges', () => {
     const locked = setupDom({
       fullscreen: true,
-      extraHtml: '<div id="_nou_lock_overlay"></div>',
+      extraHtml: '<div id="_mind_lock_overlay"></div>',
     })
     const lockedSwipe = swipe(locked.document, locked.document.querySelector('video')!, { x: 200, y: 150 }, { x: 200, y: 240 })
     expect(lockedSwipe.move.defaultPrevented).toBe(false)
@@ -191,7 +191,7 @@ describe('player gestures', () => {
     locked.detach()
 
     const mini = setupDom()
-    mini.document.documentElement.classList.add('_nou_native_mini')
+    mini.document.documentElement.classList.add('_mind_native_mini')
     swipe(mini.document, mini.document.querySelector('video')!, { x: 200, y: 200 }, { x: 200, y: 120 })
     expect(mini.getFsClicks()).toBe(0)
     mini.detach()
@@ -260,7 +260,7 @@ describe('player gestures', () => {
     detach()
   })
 
-  test('catches fullscreen API rejections and clears NouTubeFsIntent', async () => {
+  test('catches fullscreen API rejections and clears MindTubeFsIntent', async () => {
     const { document, window, playerContainer, detach } = setupDom({ hasFullscreenButton: false })
     playerContainer.requestFullscreen = async () => {
       throw new Error('denied')
@@ -268,37 +268,37 @@ describe('player gestures', () => {
     const video = document.querySelector('video')!
     swipe(document, video, { x: 200, y: 200 }, { x: 200, y: 120 })
     await Promise.resolve()
-    expect(window.NouTubeFsIntent).toBe(0)
+    expect(window.MindTubeFsIntent).toBe(0)
     detach()
   })
 
-  test('clears NouTubeFsIntent when button click does not enter fullscreen', async () => {
+  test('clears MindTubeFsIntent when button click does not enter fullscreen', async () => {
     const { document, window, detach } = setupDom()
     document.querySelector('.fullscreen-icon')!.addEventListener(
       'click',
       () => {
-        window.NouTubeFsIntent = (window.NouTubeFsIntent || 0) + 5
+        window.MindTubeFsIntent = (window.MindTubeFsIntent || 0) + 5
       },
       true,
     )
     const video = document.querySelector('video')!
     swipe(document, video, { x: 200, y: 200 }, { x: 200, y: 120 })
-    expect(window.NouTubeFsIntent).toBeGreaterThan(0)
+    expect(window.MindTubeFsIntent).toBeGreaterThan(0)
     await new Promise((resolve) => setTimeout(resolve, 550))
-    expect(window.NouTubeFsIntent).toBe(0)
+    expect(window.MindTubeFsIntent).toBe(0)
     detach()
   })
 
   test('checks iOS fullscreenEnabled before isAndroid', () => {
     expect(
       isPlayerGesturesSupported(
-        { NouTubeIOS: true, isAndroid: true } as unknown as Window,
+        { MindTubeIOS: true, isAndroid: true } as unknown as Window,
         { fullscreenEnabled: false } as Document,
       ),
     ).toBe(false)
     expect(
       isPlayerGesturesSupported(
-        { NouTubeIOS: true, isAndroid: true } as unknown as Window,
+        { MindTubeIOS: true, isAndroid: true } as unknown as Window,
         { fullscreenEnabled: true } as Document,
       ),
     ).toBe(true)

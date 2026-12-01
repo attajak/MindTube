@@ -9,7 +9,7 @@ let task: () => Promise<number>
 let notificationHandler: { handleNotification: () => Promise<any> }
 const nativeSettings = mock((_settings: any) => {})
 const feederLoop = mock(async () => true)
-mock.module('@/modules/nou-tube-view', () => ({ default: { setSettings: nativeSettings } }))
+mock.module('@/modules/mind-tube-view', () => ({ default: { setSettings: nativeSettings } }))
 mock.module('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' }] }))
 mock.module('./feeder', () => ({ feederLoop }))
 
@@ -84,7 +84,7 @@ describe('mobile feed notifications', () => {
   it('requests permission and registers two-hour background checks only after opting in', async () => {
     expect(await setFeedNotificationsEnabled(true)).toBe(true)
     expect(requestPermissions).toHaveBeenCalledTimes(1)
-    expect(register).toHaveBeenCalledWith('noutube-feed-notifications', { minimumInterval: 120 })
+    expect(register).toHaveBeenCalledWith('mindtube-feed-notifications', { minimumInterval: 120 })
     expect(settings$.feedNotificationsEnabled.get()).toBe(true)
   })
 
@@ -150,7 +150,7 @@ describe('mobile feed notifications', () => {
     expect(schedule).not.toHaveBeenCalled()
     await setFeedNotificationsEnabled(true)
     await notifyFeedVideos([{ channel: 'Channel', count: 2 }])
-    expect(schedule.mock.calls[0][0].content.data).toEqual({ noutubeFeed: true })
+    expect(schedule.mock.calls[0][0].content.data).toEqual({ mindtubeFeed: true })
     granted = false
     await notifyFeedVideos([{ channel: 'Channel', count: 3 }])
     expect(schedule).toHaveBeenCalledTimes(1)
@@ -237,8 +237,8 @@ describe('mobile feed notifications', () => {
       notification: { request: { identifier: 'tap-test', content: { data } } },
     })
     responseListener(response(undefined))
-    responseListener(response({ noutubeFeed: true }))
-    responseListener(response({ noutubeFeed: true }))
+    responseListener(response({ mindtubeFeed: true }))
+    responseListener(response({ mindtubeFeed: true }))
     expect(open).toHaveBeenCalledTimes(1)
     cleanup()
     expect(removeListener).toHaveBeenCalledTimes(1)

@@ -2,7 +2,7 @@ import { openBrowser } from '@/lib/open-browser'
 import { fetchWebAuthLink } from '@/lib/query'
 import { supabase } from './client'
 
-const DELETE_ACCOUNT_URL = 'https://noutube.inks.page/auth/app/delete-account'
+const DELETE_ACCOUNT_URL = 'https://mindtube.inks.page/auth/app/delete-account'
 
 export const signOut = () => supabase.auth.signOut({ scope: 'local' })
 

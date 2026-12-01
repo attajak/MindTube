@@ -292,7 +292,7 @@ export abstract class DocumentSyncer<T> {
   /** Writes `value` if the row is still the one of `base` (no row, when absent). */
   protected async saveRemote(userId: string, value: T, base: string | undefined): Promise<{ ok: boolean; updatedAt?: string }> {
     // The server refuses it when the token the request carries is of another account.
-    const { data, error } = await supabase.rpc('nou_put_doc', {
+    const { data, error } = await supabase.rpc('mind_put_doc', {
       p_user: userId,
       p_table: this.TABLE_NAME,
       p_json: value,

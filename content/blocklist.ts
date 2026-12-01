@@ -1,8 +1,8 @@
 import { blocklistChannelsMatch, blocklistTextMatches, blocklistTextsMatch, createDefaultBlocklistSnapshot } from '../lib/blocklist'
-import { noutubeBlocklistEvent } from './noutube'
+import { mindtubeBlocklistEvent } from './mindtube'
 
-const blockedClass = '_nou_blocked'
-const styleId = '_nou_blocklist_css'
+const blockedClass = '_mind_blocked'
+const styleId = '_mind_blocklist_css'
 
 const itemSelector = [
   'ytm-media-item',
@@ -28,7 +28,7 @@ function ensureStyle() {
 }
 
 function getBlocklist() {
-  return window.NouTube?.getBlocklist?.() || createDefaultBlocklistSnapshot()
+  return window.MindTube?.getBlocklist?.() || createDefaultBlocklistSnapshot()
 }
 
 function getText(el: Element | null | undefined) {
@@ -80,7 +80,7 @@ function applyBlocklist(root: ParentNode = document) {
 
 export function installBlocklistFilter() {
   applyBlocklist()
-  window.addEventListener(noutubeBlocklistEvent, () => applyBlocklist())
+  window.addEventListener(mindtubeBlocklistEvent, () => applyBlocklist())
 
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {

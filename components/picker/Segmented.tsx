@@ -1,5 +1,5 @@
 import { View, Pressable } from 'react-native'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { clsx, isIos } from '@/lib/utils'
 
 export const Segmented: React.FC<{
@@ -23,7 +23,7 @@ export const Segmented: React.FC<{
               !isIos && index === options.length - 1 && 'rounded-r-lg',
             )}
           >
-            <NouText
+            <MindText
               className={clsx(
                 'font-medium text-zinc-600 dark:text-zinc-300',
                 size === 1 && 'text-sm',
@@ -31,7 +31,7 @@ export const Segmented: React.FC<{
               )}
             >
               {tab}
-            </NouText>
+            </MindText>
           </Pressable>
         )
       })}

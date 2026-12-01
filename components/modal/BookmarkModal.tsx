@@ -1,13 +1,13 @@
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { BaseCenterModal } from './BaseCenterModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { FlatList, Pressable, TextInput, View } from 'react-native'
 import { useMemo, useState } from 'react'
 import { gray } from '@radix-ui/colors'
 import { Bookmark, bookmarks$, removeBookmark } from '@/states/bookmarks'
 import { Folder, folders$, newFolder } from '@/states/folders'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { sortBy } from 'es-toolkit'
 import { t } from 'i18next'
 import { feeds$ } from '@/states/feeds'
@@ -109,10 +109,10 @@ const BookmarkModalContent: React.FC<{
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-6">
-        <NouText className="text-xl font-semibold mb-5">
+        <MindText className="text-xl font-semibold mb-5">
           {bookmarkModalMode === 'feed' ? t('feeds.editFeed') : t('modals.editBookmark')}
-        </NouText>
-        <NouText className="mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.title')}</NouText>
+        </MindText>
+        <MindText className="mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.title')}</MindText>
         <TextInput
           className="rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-zinc-900 dark:text-white"
           value={title}
@@ -120,18 +120,18 @@ const BookmarkModalContent: React.FC<{
           placeholder="Later"
           placeholderTextColor={gray.gray11}
         />
-        <NouText className="mt-2 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2} ellipsizeMode="middle">
+        <MindText className="mt-2 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2} ellipsizeMode="middle">
           {draftBookmark.url}
-        </NouText>
+        </MindText>
 
-        <NouText className="mt-5 mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.folder')}</NouText>
+        <MindText className="mt-5 mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.folder')}</MindText>
         <Pressable
           accessibilityRole="button"
           onPress={() => setFolderPickerShown(!folderPickerShown)}
           className="flex-row items-center gap-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 active:bg-zinc-100 dark:active:bg-zinc-800"
         >
           <MaterialIcons name="folder" size={22} color={tw('zinc-400')} />
-          <NouText className="flex-1">{folder?.name || t('modals.noFolder')}</NouText>
+          <MindText className="flex-1">{folder?.name || t('modals.noFolder')}</MindText>
           <MaterialIcons name={folderPickerShown ? 'expand-less' : 'expand-more'} size={24} color={tw('zinc-400')} />
         </Pressable>
         {folderPickerShown ? (
@@ -151,7 +151,7 @@ const BookmarkModalContent: React.FC<{
                     )}
                   >
                     <MaterialIcons name={item.id === NEW_FOLDER_ID ? 'create-new-folder' : 'folder'} size={22} color={tw('zinc-400')} />
-                    <NouText className={clsx('flex-1', selected && 'font-semibold')}>{item.name}</NouText>
+                    <MindText className={clsx('flex-1', selected && 'font-semibold')}>{item.name}</MindText>
                     {nIf(selected, <MaterialIcons name="check" size={22} color={tw('indigo-500')} />)}
                   </Pressable>
                 )
@@ -160,10 +160,10 @@ const BookmarkModalContent: React.FC<{
           </View>
         ) : null}
         <View className="flex-row items-center justify-between mt-8">
-          <NouButton variant="outline" size="2" textClassName="text-red-600 dark:text-red-400" onPress={onRemove}>
+          <MindButton variant="outline" size="2" textClassName="text-red-600 dark:text-red-400" onPress={onRemove}>
             {bookmarkModalMode === 'feed' ? t('buttons.unsubscribe') : t('buttons.remove')}
-          </NouButton>
-          <NouButton size="2" onPress={onSubmit}>{t('buttons.save')}</NouButton>
+          </MindButton>
+          <MindButton size="2" onPress={onSubmit}>{t('buttons.save')}</MindButton>
         </View>
       </View>
     </BaseCenterModal>

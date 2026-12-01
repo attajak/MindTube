@@ -1,7 +1,7 @@
 // Discord application the activity is attributed to. Artwork needs one: the
 // thumbnail has to be registered through the application's external-assets
 // endpoint before the gateway accepts it. Left empty, the presence shows
-// without artwork. Keep in sync with NouDiscord.kt.
+// without artwork. Keep in sync with MindDiscord.kt.
 export const DISCORD_APPLICATION_ID: string = '1557247525940105236'
 
 export const DISCORD_GATEWAY_URL = 'wss://gateway.discord.gg/?v=10&encoding=json'

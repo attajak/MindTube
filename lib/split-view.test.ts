@@ -182,7 +182,7 @@ describe('openInPlayer', () => {
     closePlayer()
     expect(player.loaded.at(-1)).toBe('https://m.youtube.com/')
     // Muted from its first script, whatever the scriptOnStart prop still says.
-    expect(player.startScripts.at(-1)).toContain('NouTubePlayerWarmup = true')
+    expect(player.startScripts.at(-1)).toContain('MindTubePlayerWarmup = true')
     expect(player.startScripts[0]).toBeUndefined()
   })
 })
@@ -200,7 +200,7 @@ describe('player warmup', () => {
     setPlayerWebview(player)
     warmPlayerWebview()
     expect(player.loaded).toEqual(['https://m.youtube.com/'])
-    expect(player.startScripts[0]).toContain('NouTubePlayerWarmup = true')
+    expect(player.startScripts[0]).toContain('MindTubePlayerWarmup = true')
     expect(ui$.playerUrl.get()).toBe('')
     expect(ui$.playerMode.get()).toBe('hidden')
   })

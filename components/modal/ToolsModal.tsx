@@ -4,9 +4,9 @@ import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { settings$ } from '@/states/settings'
 import { BaseModal } from './BaseModal'
-import { NouText } from '../NouText'
-import { NouButton } from '../button/NouButton'
-import { NouSwitch } from '../switch/NouSwitch'
+import { MindText } from '../MindText'
+import { MindButton } from '../button/MindButton'
+import { MindSwitch } from '../switch/MindSwitch'
 import { mainClient } from '@/lib/main-client'
 import { downloads$, failDownload } from '@/states/downloads'
 import { t } from 'i18next'
@@ -194,11 +194,11 @@ export const ToolsModal = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-row items-center justify-between">
-          <NouText className="text-lg font-semibold">{t('modals.downloadVideo', 'Download video')}</NouText>
+          <MindText className="text-lg font-semibold">{t('modals.downloadVideo', 'Download video')}</MindText>
         </View>
 
         <View className="gap-1">
-          <NouText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">URL</NouText>
+          <MindText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">URL</MindText>
           <TextInput
             className="rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 text-sm text-zinc-900 dark:text-zinc-100"
             value={url}
@@ -220,7 +220,7 @@ export const ToolsModal = () => {
         {nIf(
           !isIos && (phase === 'idle' || phase === 'choosing' || phase === 'error'),
           <View className="gap-1">
-            <NouText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t('modals.folder')}</NouText>
+            <MindText className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t('modals.folder')}</MindText>
             <Pressable
               className="flex-row items-center gap-2 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-2 active:bg-zinc-100 dark:active:bg-zinc-800"
               disabled={isPickingFolder}
@@ -237,21 +237,21 @@ export const ToolsModal = () => {
                 }
               }}
             >
-              <NouText className="flex-1 text-sm text-zinc-700 dark:text-zinc-300" numberOfLines={1}>
+              <MindText className="flex-1 text-sm text-zinc-700 dark:text-zinc-300" numberOfLines={1}>
                 {downloadFolderLabel || t('modals.downloadsFolder')}
-              </NouText>
-              <NouText className="text-xs text-zinc-400 dark:text-zinc-500">{t('buttons.browse')}</NouText>
+              </MindText>
+              <MindText className="text-xs text-zinc-400 dark:text-zinc-500">{t('buttons.browse')}</MindText>
             </Pressable>
             {nIf(isAndroid && !!downloadPath,
               <Pressable onPress={() => {
                 settings$.downloadPath.set('')
                 setFolderError('')
               }}>
-                <NouText className="text-sm text-zinc-500 dark:text-zinc-400">{t('modals.useDownloadsFolder')}</NouText>
+                <MindText className="text-sm text-zinc-500 dark:text-zinc-400">{t('modals.useDownloadsFolder')}</MindText>
               </Pressable>,
             )}
             {nIf(!!folderError,
-              <NouText className="text-sm text-red-500">{folderError}</NouText>,
+              <MindText className="text-sm text-red-500">{folderError}</MindText>,
             )}
           </View>,
         )}
@@ -259,38 +259,38 @@ export const ToolsModal = () => {
         {nIf(
           !isIos && (phase === 'idle' || phase === 'choosing' || phase === 'error'),
           <View className="gap-1">
-            <NouSwitch
+            <MindSwitch
               label={t('modals.downloadUseCookies')}
               value={useCookies}
               onPress={() => settings$.downloadUseCookies.set(!settings$.downloadUseCookies.peek())}
             />
-            <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
+            <MindText className="text-xs text-zinc-500 dark:text-zinc-400">
               {t('modals.downloadUseCookiesHint')}
-            </NouText>
+            </MindText>
           </View>,
         )}
 
         {nIf(
           isIos,
           <View className="gap-2">
-            <NouText className="text-xs text-zinc-500 dark:text-zinc-400">
+            <MindText className="text-xs text-zinc-500 dark:text-zinc-400">
               {t('modals.downloadIosHint')}
-            </NouText>
-            <NouButton
+            </MindText>
+            <MindButton
               disabled={!url.trim() || activeDownloads[url.trim()]?.phase === 'downloading'}
               onPress={() => handleDownload('mp4')}
             >
               {t('modals.downloadVideo')}
-            </NouButton>
+            </MindButton>
           </View>,
         )}
 
         {nIf(
           !isIos && (phase === 'idle' || phase === 'error'),
           <View className="flex-row justify-end">
-            <NouButton disabled={!url.trim()} onPress={() => loadFormats(url.trim())}>
+            <MindButton disabled={!url.trim()} onPress={() => loadFormats(url.trim())}>
               {t('buttons.next')}
-            </NouButton>
+            </MindButton>
           </View>,
         )}
 
@@ -306,9 +306,9 @@ export const ToolsModal = () => {
             }}
           >
             <View className="flex-row items-center justify-between">
-              <NouText className="text-sm font-bold uppercase tracking-widest text-zinc-500">
+              <MindText className="text-sm font-bold uppercase tracking-widest text-zinc-500">
                 {t('modals.downloadHistory')}
-              </NouText>
+              </MindText>
               <Pressable
                 onPress={() => {
                   for (const dUrl of activeDownloadUrls) {
@@ -319,7 +319,7 @@ export const ToolsModal = () => {
                 }}
                 className="px-2 py-1 rounded-md active:bg-zinc-200 dark:active:bg-zinc-800"
               >
-                <NouText className="text-xs text-zinc-500 font-medium">{t('buttons.clearAll')}</NouText>
+                <MindText className="text-xs text-zinc-500 font-medium">{t('buttons.clearAll')}</MindText>
               </Pressable>
             </View>
             {activeDownloadUrls.map((dUrl) => {
@@ -341,9 +341,9 @@ export const ToolsModal = () => {
                       disabled={d.phase !== 'done' || !d.savedPath}
                       onPress={() => openSavedFile(d.savedPath)}
                     >
-                      <NouText className="text-sm font-semibold text-zinc-900 dark:text-zinc-100" numberOfLines={2}>
+                      <MindText className="text-sm font-semibold text-zinc-900 dark:text-zinc-100" numberOfLines={2}>
                         {d.title || dUrl}
-                      </NouText>
+                      </MindText>
                     </Pressable>
                     {nIf(
                       d.phase === 'error',
@@ -363,27 +363,27 @@ export const ToolsModal = () => {
                     </View>
                   )}
                   {d.phase === 'downloading' && (
-                    <NouText className="text-sm text-sky-700 dark:text-sky-200 font-mono" numberOfLines={2}>
+                    <MindText className="text-sm text-sky-700 dark:text-sky-200 font-mono" numberOfLines={2}>
                       {d.progressLine || t('modals.starting')}
-                    </NouText>
+                    </MindText>
                   )}
                   {d.phase === 'done' && (
                     <View className="gap-2">
                       <View className="mt-1 flex-row items-center gap-2">
                         <View className="flex-1 shrink flex-row items-center gap-2 mr-auto">
                           <MaterialIcons name="check-circle" size={18} color={isDark ? '#86efac' : '#16a34a'} />
-                          <NouText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
+                          <MindText className="flex-1 text-xs text-zinc-500 dark:text-zinc-400" numberOfLines={2}>
                             {isAndroid ? 'Saved to the Downloads folder' : t('modals.downloadComplete')}
-                          </NouText>
+                          </MindText>
                         </View>
                         {!!d.savedPath && (
                           <Pressable
                             onPress={() => openSavedFile(d.savedPath)}
                             className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
                           >
-                            <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                            <MindText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                               {isIos ? t('modals.exportDownload') : t('buttons.open')}
-                            </NouText>
+                            </MindText>
                           </Pressable>
                         )}
                         {nIf(!!d.savedPath && !isAndroid && !isIos,
@@ -391,9 +391,9 @@ export const ToolsModal = () => {
                             onPress={() => mainClient.openFolder(d.savedPath)}
                             className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
                           >
-                            <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                            <MindText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                               {t('buttons.show')}
-                            </NouText>
+                            </MindText>
                           </Pressable>,
                         )}
                         <Pressable
@@ -402,18 +402,18 @@ export const ToolsModal = () => {
                           }}
                           className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
                         >
-                          <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                          <MindText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                             {t('buttons.clear')}
-                          </NouText>
+                          </MindText>
                         </Pressable>
                       </View>
                     </View>
                   )}
                   {d.phase === 'error' && (
                     <View className="gap-2">
-                      <NouText className="text-sm text-red-700 dark:text-red-300 font-medium">
+                      <MindText className="text-sm text-red-700 dark:text-red-300 font-medium">
                         {d.errorMsg || t('modals.downloadFailed')}
-                      </NouText>
+                      </MindText>
                       <View className="flex-row justify-end mt-1">
                         <Pressable
                           onPress={() => {
@@ -421,9 +421,9 @@ export const ToolsModal = () => {
                           }}
                           className="bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg active:bg-zinc-300 dark:active:bg-zinc-700"
                         >
-                          <NouText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                          <MindText className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
                             {t('buttons.clear')}
-                          </NouText>
+                          </MindText>
                         </Pressable>
                       </View>
                     </View>
@@ -438,9 +438,9 @@ export const ToolsModal = () => {
         {phase === 'choosing' && (
           <View className="gap-3">
             {!!parsedTitle && (
-              <NouText className="text-sm font-medium text-zinc-600 dark:text-zinc-400 italic px-1">
+              <MindText className="text-sm font-medium text-zinc-600 dark:text-zinc-400 italic px-1">
                 {parsedTitle}
-              </NouText>
+              </MindText>
             )}
             {visibleFormats.map((opt) => {
               const isPinned = pinnedByFormatId.has(opt.formatId)
@@ -456,15 +456,15 @@ export const ToolsModal = () => {
                   <View className="flex-row items-center gap-3">
                     <View className="flex-1 gap-1">
                       <View className="flex-row items-center gap-2">
-                        <NouText className="font-semibold">{opt.label}</NouText>
+                        <MindText className="font-semibold">{opt.label}</MindText>
                         {nIf(
                           isPinned,
-                          <NouText className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                          <MindText className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                             {t('modals.pinnedFormat')}
-                          </NouText>,
+                          </MindText>,
                         )}
                       </View>
-                      <NouText className="text-sm text-zinc-500 dark:text-zinc-400">{opt.description}</NouText>
+                      <MindText className="text-sm text-zinc-500 dark:text-zinc-400">{opt.description}</MindText>
                     </View>
                     <Pressable
                       onPress={() => togglePin(opt)}
@@ -498,9 +498,9 @@ export const ToolsModal = () => {
                 onPress={() => setShowAllFormats(!showAllFormats)}
                 className="flex-row items-center justify-center gap-1 rounded-lg py-2 active:bg-zinc-200 dark:active:bg-zinc-800"
               >
-                <NouText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+                <MindText className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">
                   {showAllFormats ? t('modals.showFewerFormats') : t('modals.showAllFormats')}
-                </NouText>
+                </MindText>
                 <MaterialIcons
                   name={showAllFormats ? 'expand-less' : 'expand-more'}
                   size={18}
@@ -513,9 +513,9 @@ export const ToolsModal = () => {
 
         {phase === 'error' && (
           <View className="gap-3">
-            <NouText className="text-sm text-red-500 dark:text-red-400">
+            <MindText className="text-sm text-red-500 dark:text-red-400">
               {errorMsg || t('modals.failedToLoadFormats')}
-            </NouText>
+            </MindText>
           </View>
         )}
 

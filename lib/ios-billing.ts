@@ -1,4 +1,4 @@
-import NouBilling, { type NouBillingEntitlement } from '@/modules/nou-billing'
+import MindBilling, { type MindBillingEntitlement } from '@/modules/mind-billing'
 import { syncIosTransaction } from '@/lib/query'
 import { queryClient } from '@/lib/query/client'
 import { createLogger } from '@/lib/log'
@@ -13,12 +13,12 @@ const delivering = new Map<string, Promise<void>>()
 // A transaction is finished only after the backend has recorded it, so a
 // failed request or a killed app leaves it in Transaction.unfinished for
 // reconcileIosTransactions to deliver again.
-export function deliverIosTransaction(transaction: NouBillingEntitlement) {
+export function deliverIosTransaction(transaction: MindBillingEntitlement) {
   let request = delivering.get(transaction.transactionId)
   if (!request) {
     request = (async () => {
       await syncIosTransaction(transaction.signedTransactionInfo)
-      await NouBilling.finishTransaction(transaction.transactionId)
+      await MindBilling.finishTransaction(transaction.transactionId)
       await queryClient.invalidateQueries({ queryKey: ['me'] })
     })().finally(() => delivering.delete(transaction.transactionId))
     delivering.set(transaction.transactionId, request)
@@ -26,7 +26,7 @@ export function deliverIosTransaction(transaction: NouBillingEntitlement) {
   return request
 }
 
-const deliverInBackground = async (transaction: NouBillingEntitlement) => {
+const deliverInBackground = async (transaction: MindBillingEntitlement) => {
   if (transaction.productId !== IOS_SYNC_PRODUCT_ID || !auth$.accessToken.peek()) {
     return
   }
@@ -42,7 +42,7 @@ export async function reconcileIosTransactions() {
     return
   }
   try {
-    const transactions = await NouBilling.getUnfinishedTransactions()
+    const transactions = await MindBilling.getUnfinishedTransactions()
     for (const transaction of transactions) {
       await deliverInBackground(transaction)
     }
@@ -55,7 +55,7 @@ export function listenIosTransactions() {
   if (!isIos) {
     return () => {}
   }
-  const subscription = NouBilling.addListener('onTransactionUpdated', (transaction) => {
+  const subscription = MindBilling.addListener('onTransactionUpdated', (transaction) => {
     void deliverInBackground(transaction)
   })
   return () => subscription.remove()

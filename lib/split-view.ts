@@ -87,7 +87,7 @@ export function setPlayerWebview(webview: any) {
 // playerUrl only once React has re-rendered, and a home page started with the
 // stale one would play out loud and step its history back to the closed video.
 const WARM_URL = 'https://m.youtube.com/'
-const WARM_SCRIPT = 'window.NouTubePlayerWarmup = true;'
+const WARM_SCRIPT = 'window.MindTubePlayerWarmup = true;'
 
 /* Load YouTube's shell before the first video is requested. A blank WebView
  * warms the renderer, but leaves all of the site's startup work for that tap.
@@ -120,7 +120,7 @@ function applyPlayerMode(mode: 'full' | 'mini' | 'hidden') {
   ui$.playerMode.set(mode)
   try {
     void playerWebview
-      ?.executeJavaScript?.(`window.NouTube?.setNativeMini?.(${mode === 'mini'})`)
+      ?.executeJavaScript?.(`window.MindTube?.setNativeMini?.(${mode === 'mini'})`)
       ?.catch?.(() => undefined)
   } catch {}
   syncForegroundWebview()
@@ -189,7 +189,7 @@ export function closePlayer() {
 
 export function pausePlayer() {
   try {
-    void playerWebview?.executeJavaScript?.('window.NouTube?.pause?.()')?.catch?.(() => undefined)
+    void playerWebview?.executeJavaScript?.('window.MindTube?.pause?.()')?.catch?.(() => undefined)
   } catch {}
 }
 
@@ -214,11 +214,11 @@ function loadIntoPlayer(url: string) {
   if (isWatchUrl(pageUrl) || warmedHome) {
     try {
       // The page answers with a sentinel: without one, a player that has not
-      // installed window.NouTube yet -- still loading, a recovered renderer, an
+      // installed window.MindTube yet -- still loading, a recovered renderer, an
       // interstitial that kept the /watch path -- would resolve having done
       // nothing at all and silently drop the video.
       const navigating = webview.executeJavaScript?.(
-        `window.NouTube?.navigateWatch?.(${JSON.stringify(url)}) ? 'navigated' : 'no-bridge'`,
+        `window.MindTube?.navigateWatch?.(${JSON.stringify(url)}) ? 'navigated' : 'no-bridge'`,
       )
       if (navigating?.then) {
         // Onto the webview this started on, and only while this is still the
@@ -310,7 +310,7 @@ export function syncBrowseMute() {
   const browsingShorts = isShortsUrl(ui$.browsePageUrl.get())
   const muted = hasPlayer && !browsingShorts
   try {
-    void browseWebview?.executeJavaScript?.(`window.NouTube?.setMuted?.(${muted})`)?.catch?.(() => undefined)
+    void browseWebview?.executeJavaScript?.(`window.MindTube?.setMuted?.(${muted})`)?.catch?.(() => undefined)
   } catch {}
   if (hasPlayer && browsingShorts) {
     pausePlayer()

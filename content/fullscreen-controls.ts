@@ -1,21 +1,21 @@
 import { formatPlaybackQuality, playbackQualities } from '../lib/playback-quality'
 import { formatPlaybackRate, playbackRatesWith } from '../lib/playback-rate'
-import { nouPolicy, nouStorage, parseJson } from './utils'
+import { mindPolicy, mindStorage, parseJson } from './utils'
 
-const btnId = '_nou_fs_btn'
-const panelId = '_nou_fs_panel'
-const scrimId = '_nou_fs_scrim'
-const overlayId = '_nou_lock_overlay'
-const unlockBtnClass = '_nou_lock_unlock'
-const rowClass = '_nou_fs_row'
-const chipClass = '_nou_fs_chip'
-const sliderClass = '_nou_fs_slider'
+const btnId = '_mind_fs_btn'
+const panelId = '_mind_fs_panel'
+const scrimId = '_mind_fs_scrim'
+const overlayId = '_mind_lock_overlay'
+const unlockBtnClass = '_mind_lock_unlock'
+const rowClass = '_mind_fs_row'
+const chipClass = '_mind_fs_chip'
+const sliderClass = '_mind_fs_slider'
 const activeClass = 'active'
 const revealClass = 'reveal'
 const hiddenClass = 'hidden'
 const revealMs = 3000
-const brightnessKey = 'nou:brightness'
-const sideKey = 'nou:fsControlsSide'
+const brightnessKey = 'mind:brightness'
+const sideKey = 'mind:fsControlsSide'
 const rightClass = 'right'
 
 const iconTune = /* HTML */ `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
@@ -55,14 +55,14 @@ let revealTimer: ReturnType<typeof setTimeout> | undefined
 // Which edge the button, the panel and the unlock button hug. Kept in
 // localStorage rather than in app settings: it is only ever changed from the
 // panel itself, so it never needs to cross the bridge.
-const getSide = () => (nouStorage.getItem(sideKey) === 'right' ? 'right' : 'left')
+const getSide = () => (mindStorage.getItem(sideKey) === 'right' ? 'right' : 'left')
 
 function applySide(element: HTMLElement | null) {
   element?.classList.toggle(rightClass, getSide() === 'right')
 }
 
 function toggleSide() {
-  nouStorage.setItem(sideKey, getSide() === 'right' ? 'left' : 'right')
+  mindStorage.setItem(sideKey, getSide() === 'right' ? 'left' : 'right')
   for (const id of [btnId, panelId, overlayId]) {
     applySide(document.getElementById(id))
   }
@@ -80,11 +80,11 @@ const isWebPlayer = () => !window.isAndroid
 
 // Only the main frame is given the token, so the device-level bridge calls
 // below are unreachable from ad iframes.
-const bridgeToken = () => window.NouTubeToken || ''
+const bridgeToken = () => window.MindTubeToken || ''
 
-const hasNativeBrightness = () => typeof window.NouTubeI?.setBrightness == 'function'
+const hasNativeBrightness = () => typeof window.MindTubeI?.setBrightness == 'function'
 
-const hasNativeVolume = () => typeof window.NouTubeI?.setVolumeIndex == 'function'
+const hasNativeVolume = () => typeof window.MindTubeI?.setVolumeIndex == 'function'
 
 const swallowedEvents = [
   'touchstart',
@@ -177,7 +177,7 @@ function lockScreen() {
   const overlay = document.createElement('div')
   overlay.id = overlayId
   applySide(overlay)
-  overlay.innerHTML = nouPolicy.createHTML(/* HTML */ `
+  overlay.innerHTML = mindPolicy.createHTML(/* HTML */ `
     <button type="button" class="${unlockBtnClass}" aria-label="Unlock">${iconLockOpen}</button>
   `)
   const unlockBtn = overlay.querySelector<HTMLButtonElement>(`.${unlockBtnClass}`)!
@@ -190,7 +190,7 @@ function lockScreen() {
 }
 
 function getSavedBrightness() {
-  const saved = Number(nouStorage.getItem(brightnessKey))
+  const saved = Number(mindStorage.getItem(brightnessKey))
   return Number.isFinite(saved) && saved > 0 && saved <= 100 ? saved : undefined
 }
 
@@ -201,7 +201,7 @@ function getCurrentBrightness() {
   if (saved !== undefined) {
     return saved
   }
-  const native = window.NouTubeI?.getBrightness?.(bridgeToken())
+  const native = window.MindTubeI?.getBrightness?.(bridgeToken())
   return typeof native == 'number' && native > 0 ? Math.round(linearToGamma(native) * 100) : 100
 }
 
@@ -226,7 +226,7 @@ function linearToGamma(linear: number) {
 
 function applyBrightness(percent: number) {
   // The native side takes 0..1, with -1 meaning "hand control back to Android".
-  window.NouTubeI?.setBrightness?.(bridgeToken(), percent >= 100 ? -1 : gammaToLinear(percent / 100))
+  window.MindTubeI?.setBrightness?.(bridgeToken(), percent >= 100 ? -1 : gammaToLinear(percent / 100))
 }
 
 function applySavedBrightness() {
@@ -237,19 +237,19 @@ function applySavedBrightness() {
 }
 
 export function resetBrightness() {
-  window.NouTubeI?.setBrightness?.(bridgeToken(), -1)
+  window.MindTubeI?.setBrightness?.(bridgeToken(), -1)
 }
 
 // Android WebView ignores writes to the media element's volume, so the slider
 // drives the system media stream instead. That stream is stepped (typically 15
 // notches), so the slider runs in step indices, not percent.
 function getVolumeSteps() {
-  const steps = window.NouTubeI?.getVolumeSteps?.(bridgeToken())
+  const steps = window.MindTubeI?.getVolumeSteps?.(bridgeToken())
   return typeof steps == 'number' && steps > 0 ? steps : 0
 }
 
 function getVolumeIndex() {
-  const index = window.NouTubeI?.getVolumeIndex?.(bridgeToken())
+  const index = window.MindTubeI?.getVolumeIndex?.(bridgeToken())
   return typeof index == 'number' && Number.isFinite(index) ? index : 0
 }
 
@@ -364,7 +364,7 @@ function getAvailableQualities() {
 // The player reports the level it actually picked, which is not the user's
 // choice while on auto, so read the same saved setting player.ts applies.
 function getCurrentQuality() {
-  const settings = parseJson(nouStorage.getItem('nou:settings'), {}) as { playbackQuality?: string }
+  const settings = parseJson(mindStorage.getItem('mind:settings'), {}) as { playbackQuality?: string }
   return typeof settings.playbackQuality == 'string' ? settings.playbackQuality : 'auto'
 }
 
@@ -377,7 +377,7 @@ function paintSlider(input: HTMLInputElement | null) {
   const min = Number(input.min)
   const max = Number(input.max)
   const ratio = max > min ? (Number(input.value) - min) / (max - min) : 0
-  input.style.setProperty('--_nou_fill', `${Math.round(ratio * 100)}%`)
+  input.style.setProperty('--_mind_fill', `${Math.round(ratio * 100)}%`)
 }
 
 const chip = (group: string, value: string, label: string, active: boolean) => /* HTML */ `
@@ -409,34 +409,34 @@ function renderPanelContent(panel: HTMLElement) {
     .map((q) => chip('quality', q, formatPlaybackQuality(q), q === currentQuality))
     .join('')
 
-  panel.innerHTML = nouPolicy.createHTML(/* HTML */ `
+  panel.innerHTML = mindPolicy.createHTML(/* HTML */ `
     <div class="${rowClass}">
       ${window.isAndroid
-        ? /* HTML */ `<button type="button" id="_nou_fs_lock">${iconLock}<span>Lock</span></button>`
+        ? /* HTML */ `<button type="button" id="_mind_fs_lock">${iconLock}<span>Lock</span></button>`
         : ''}
-      <button type="button" id="_nou_fs_side" aria-label="Switch side">${iconSwap}</button>
+      <button type="button" id="_mind_fs_side" aria-label="Switch side">${iconSwap}</button>
     </div>
     <div class="${rowClass}">
-      <span class="_nou_fs_label">Speed</span>
-      <div class="_nou_fs_chips">${speedChips}</div>
+      <span class="_mind_fs_label">Speed</span>
+      <div class="_mind_fs_chips">${speedChips}</div>
     </div>
     <div class="${rowClass}">
-      <span class="_nou_fs_label">Quality</span>
-      <div class="_nou_fs_chips">${qualityChips}</div>
+      <span class="_mind_fs_label">Quality</span>
+      <div class="_mind_fs_chips">${qualityChips}</div>
     </div>
     ${volume
       ? /* HTML */ `<div class="${rowClass}">
           ${iconVolume}
           <input
             class="${sliderClass}"
-            id="_nou_fs_volume"
+            id="_mind_fs_volume"
             type="range"
             min="0"
             max="${volume.max}"
             step="1"
             value="${volume.value}"
           />
-          <span class="_nou_fs_value" id="_nou_fs_volume_value"
+          <span class="_mind_fs_value" id="_mind_fs_volume_value"
             >${formatVolume(volume.value, volume.max)}</span
           >
         </div>`
@@ -446,7 +446,7 @@ function renderPanelContent(panel: HTMLElement) {
           ${iconBrightness}
           <input
             class="${sliderClass}"
-            id="_nou_fs_brightness"
+            id="_mind_fs_brightness"
             type="range"
             min="1"
             max="100"
@@ -457,12 +457,12 @@ function renderPanelContent(panel: HTMLElement) {
       : ''}
   `)
 
-  panel.querySelector<HTMLButtonElement>('#_nou_fs_lock')?.addEventListener('click', () => {
+  panel.querySelector<HTMLButtonElement>('#_mind_fs_lock')?.addEventListener('click', () => {
     closePanel()
     lockScreen()
   })
 
-  panel.querySelector<HTMLButtonElement>('#_nou_fs_side')!.addEventListener('click', () => toggleSide())
+  panel.querySelector<HTMLButtonElement>('#_mind_fs_side')!.addEventListener('click', () => toggleSide())
 
   panel.addEventListener('click', (event) => {
     const target = event.target
@@ -491,12 +491,12 @@ function renderPanelContent(panel: HTMLElement) {
     }
   })
 
-  const volumeInput = panel.querySelector<HTMLInputElement>('#_nou_fs_volume')
-  const volumeValue = panel.querySelector<HTMLElement>('#_nou_fs_volume_value')
+  const volumeInput = panel.querySelector<HTMLInputElement>('#_mind_fs_volume')
+  const volumeValue = panel.querySelector<HTMLElement>('#_mind_fs_volume_value')
   volumeInput?.addEventListener('input', () => {
     const value = Number(volumeInput.value)
     if (volume?.native) {
-      window.NouTubeI?.setVolumeIndex?.(bridgeToken(), value)
+      window.MindTubeI?.setVolumeIndex?.(bridgeToken(), value)
     } else {
       setWebVolume(value)
     }
@@ -507,10 +507,10 @@ function renderPanelContent(panel: HTMLElement) {
   })
   paintSlider(volumeInput)
 
-  const brightnessInput = panel.querySelector<HTMLInputElement>('#_nou_fs_brightness')
+  const brightnessInput = panel.querySelector<HTMLInputElement>('#_mind_fs_brightness')
   brightnessInput?.addEventListener('input', () => {
     const percent = Number(brightnessInput.value)
-    nouStorage.setItem(brightnessKey, String(percent))
+    mindStorage.setItem(brightnessKey, String(percent))
     applyBrightness(percent)
     paintSlider(brightnessInput)
   })
@@ -585,7 +585,7 @@ function renderControlsButton() {
   btn.id = btnId
   btn.type = 'button'
   btn.setAttribute('aria-label', 'Player controls')
-  btn.innerHTML = nouPolicy.createHTML(iconTune)
+  btn.innerHTML = mindPolicy.createHTML(iconTune)
   applySide(btn)
   btn.onclick = () => openPanel()
   isolateEvents(btn)

@@ -1,4 +1,4 @@
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { isAndroid } from './utils'
 
 type DesktopModeNativeModule = {
@@ -6,7 +6,7 @@ type DesktopModeNativeModule = {
   isSystemDesktopMode?: () => unknown
 }
 
-const getNativeModule = () => NouTubeViewModule as DesktopModeNativeModule
+const getNativeModule = () => MindTubeViewModule as DesktopModeNativeModule
 
 /**
  * Whether Android is showing the app on a desktop-class screen (an external

@@ -19,8 +19,8 @@ import { bookmarks$, type Bookmark } from '@/states/bookmarks'
 import { folders$, newFolder } from '@/states/folders'
 import { ui$ } from '@/states/ui'
 import { clsx, isWeb } from '@/lib/utils'
-import { NouText } from '../NouText'
-import { NouButton } from '../button/NouButton'
+import { MindText } from '../MindText'
+import { MindButton } from '../button/MindButton'
 import { useModal } from '@/lib/hooks/useModal'
 
 const NO_FOLDER_ID = '__no_folder__'
@@ -147,13 +147,13 @@ export const FeedEditorSheet: React.FC<{
             <View className="h-1.5 w-14 rounded-full bg-zinc-300 dark:bg-zinc-700" />
           </View>
         ) : null}
-        <NouText className="text-xl font-semibold">{t('feeds.editFeed')}</NouText>
-        <NouText className={clsx('text-sm text-zinc-600 dark:text-zinc-400', isNarrowNative ? 'mt-1' : 'mt-2')}>
+        <MindText className="text-xl font-semibold">{t('feeds.editFeed')}</MindText>
+        <MindText className={clsx('text-sm text-zinc-600 dark:text-zinc-400', isNarrowNative ? 'mt-1' : 'mt-2')}>
           {bookmark.url}
-        </NouText>
+        </MindText>
 
         <View className="mt-6">
-          <NouText className="mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.title')}</NouText>
+          <MindText className="mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.title')}</MindText>
           <TextInput
             className="rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-4 py-3 text-zinc-900 dark:text-white"
             value={title}
@@ -164,12 +164,12 @@ export const FeedEditorSheet: React.FC<{
         </View>
 
         <View className="mt-5">
-          <NouText className="mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.folder')}</NouText>
+          <MindText className="mb-2 font-semibold text-zinc-700 dark:text-zinc-300">{t('modals.folder')}</MindText>
           <Pressable
             onPress={() => setFolderPickerShown((value) => !value)}
             className="rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-4 py-3"
           >
-            <NouText>{currentFolder?.name || t('modals.noFolder')}</NouText>
+            <MindText>{currentFolder?.name || t('modals.noFolder')}</MindText>
           </Pressable>
           {folderPickerShown ? (
             <View className="mt-3 overflow-hidden rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
@@ -182,7 +182,7 @@ export const FeedEditorSheet: React.FC<{
                     index < folderOptions.length - 1 && 'border-b border-zinc-300 dark:border-zinc-800',
                   )}
                 >
-                  <NouText>{item.name}</NouText>
+                  <MindText>{item.name}</MindText>
                 </Pressable>
               ))}
             </View>
@@ -190,10 +190,10 @@ export const FeedEditorSheet: React.FC<{
         </View>
 
         <View className="mt-8 flex-row items-center justify-between gap-3">
-          <NouButton variant="outline" size="1" onPress={() => onRemove(bookmark)}>
+          <MindButton variant="outline" size="1" onPress={() => onRemove(bookmark)}>
             {t('buttons.unsubscribe')}
-          </NouButton>
-          <NouButton onPress={onSubmit}>{t('buttons.save')}</NouButton>
+          </MindButton>
+          <MindButton onPress={onSubmit}>{t('buttons.save')}</MindButton>
         </View>
       </ScrollView>
     </Animated.View>

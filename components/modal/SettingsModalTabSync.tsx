@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Alert, useColorScheme, View } from 'react-native'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { Image } from 'expo-image'
 import { useValue } from '@legendapp/state/react'
 import { auth$ } from '@/states/auth'
@@ -10,13 +10,13 @@ import { openDeleteAccount, signOut } from '@/lib/supabase/auth'
 import { prepareIosPurchase } from '@/lib/query'
 import { deliverIosTransaction, IOS_SYNC_PRODUCT_ID } from '@/lib/ios-billing'
 import { useMe } from '@/lib/hooks/useMe'
-import NouBilling from '@/modules/nou-billing'
-import { NouLink } from '../link/NouLink'
-import { NouMenu } from '../menu/NouMenu'
+import MindBilling from '@/modules/mind-billing'
+import { MindLink } from '../link/MindLink'
+import { MindMenu } from '../menu/MindMenu'
 import { capitalize } from 'es-toolkit'
 import { t } from 'i18next'
 import { MaterialButton } from '../button/IconButtons'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { useTwColor } from '@/lib/theme'
 import { accountChoice$ } from '@/lib/supabase/sync/session'
 import type { AccountChoice } from '@/lib/supabase/sync/account'
@@ -44,7 +44,7 @@ const mergeBackups = [
 const SettingsBadge: React.FC<{ label: string }> = ({ label }) => {
   return (
     <View className="rounded-full border border-zinc-300 dark:border-zinc-700 bg-zinc-200 dark:bg-zinc-950 px-3 py-1">
-      <NouText className="text-xs text-zinc-700 dark:text-zinc-300">{label}</NouText>
+      <MindText className="text-xs text-zinc-700 dark:text-zinc-300">{label}</MindText>
     </View>
   )
 }
@@ -89,7 +89,7 @@ export const SettingsModalTabSync = () => {
     if (!switchBackup) return
     try {
       // A fresh name each time: native saves refuse a file already in the cache.
-      await saveFile(`NouTube_bookmarks_${Date.now()}.csv`, switchBackup.bookmarksCsv)
+      await saveFile(`MindTube_bookmarks_${Date.now()}.csv`, switchBackup.bookmarksCsv)
       await saveFile(settingsBackupFilename(), switchBackup.settingsJson)
     } catch (error) {
       setActionError(getErrorMessage(error))
@@ -102,7 +102,7 @@ export const SettingsModalTabSync = () => {
     }
 
     let active = true
-    NouBilling.getProducts([IOS_SYNC_PRODUCT_ID])
+    MindBilling.getProducts([IOS_SYNC_PRODUCT_ID])
       .then((products) => {
         if (active) {
           setProductPrice(products[0]?.displayPrice)
@@ -150,7 +150,7 @@ export const SettingsModalTabSync = () => {
     }
   }
 
-  // The subscription follows the NouTube account, not the Apple ID, so make
+  // The subscription follows the MindTube account, not the Apple ID, so make
   // the account it binds to explicit before StoreKit takes over.
   const confirmAccountBinding = () =>
     new Promise<boolean>((resolve) => {
@@ -166,7 +166,7 @@ export const SettingsModalTabSync = () => {
         return
       }
       const { appAccountToken } = await prepareIosPurchase()
-      const transaction = await NouBilling.purchase(IOS_SYNC_PRODUCT_ID, appAccountToken)
+      const transaction = await MindBilling.purchase(IOS_SYNC_PRODUCT_ID, appAccountToken)
       await deliverIosTransaction(transaction)
     })
 
@@ -176,7 +176,7 @@ export const SettingsModalTabSync = () => {
         return
       }
       await prepareIosPurchase()
-      const entitlements = await NouBilling.restore()
+      const entitlements = await MindBilling.restore()
       const entitlement = entitlements.find((entry) => entry.productId === IOS_SYNC_PRODUCT_ID)
       if (!entitlement) {
         throw new Error(t('sync.noPurchaseToRestore'))
@@ -186,7 +186,7 @@ export const SettingsModalTabSync = () => {
 
   const onManageSubscriptions = () =>
     withBusyAction('manage', async () => {
-      await NouBilling.manageSubscriptions()
+      await MindBilling.manageSubscriptions()
     })
 
   const onDeleteAccount = async () => {
@@ -237,21 +237,21 @@ export const SettingsModalTabSync = () => {
     return (
       <View className="gap-6">
         <View>
-          <NouText className={sectionLabelCls}>{t('sync.label')}</NouText>
+          <MindText className={sectionLabelCls}>{t('sync.label')}</MindText>
           <View className={surfaceCls}>
             <View className="px-5 py-5">
-              <NouText className="text-lg font-semibold">{t('sync.label')}</NouText>
-              <NouText className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('sync.hint')}</NouText>
+              <MindText className="text-lg font-semibold">{t('sync.label')}</MindText>
+              <MindText className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('sync.hint')}</MindText>
               <View className="mt-5 items-start">
                 {/* Link renders a Text, so style it directly: a View nested in
                     it gets clipped on iOS. */}
-                <NouLink
+                <MindLink
                   className="overflow-hidden rounded-full bg-indigo-600 px-6 py-2 text-white dark:bg-indigo-500"
-                  href="https://noutube.inks.page/auth/app"
+                  href="https://mindtube.inks.page/auth/app"
                   target="_blank"
                 >
-                  Login NouTube
-                </NouLink>
+                  Login MindTube
+                </MindLink>
               </View>
             </View>
           </View>
@@ -263,7 +263,7 @@ export const SettingsModalTabSync = () => {
   return (
     <View className="gap-6">
       <View>
-        <NouText className={sectionLabelCls}>{t('sync.label')}</NouText>
+        <MindText className={sectionLabelCls}>{t('sync.label')}</MindText>
         <View className={surfaceCls}>
           <View className="flex-row items-center gap-3 px-4 py-4">
             <Image
@@ -272,12 +272,12 @@ export const SettingsModalTabSync = () => {
               contentFit="cover"
             />
             <View className="flex-1">
-              <NouText className="font-medium">{userEmail || user.email}</NouText>
-              <NouText className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              <MindText className="font-medium">{userEmail || user.email}</MindText>
+              <MindText className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                 {t('sync.currentPlan')}: {planLabel}
-              </NouText>
+              </MindText>
             </View>
-            <NouMenu
+            <MindMenu
               trigger={isWeb ? <MaterialButton name="more-vert" /> : isIos ? 'ellipsis' : 'filled.MoreVert'}
               items={accountMenuItems}
             />
@@ -288,31 +288,31 @@ export const SettingsModalTabSync = () => {
       {nIf(
         needsAccountChoice,
         <View>
-          <NouText className={sectionLabelCls}>{t('sync.accountChoiceTitle')}</NouText>
+          <MindText className={sectionLabelCls}>{t('sync.accountChoiceTitle')}</MindText>
           <View className={surfaceCls}>
             <View className="px-5 py-5">
-              <NouText className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              <MindText className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                 {t('sync.accountChoiceMessage')}
-              </NouText>
-              <NouText className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              </MindText>
+              <MindText className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                 {t('sync.accountChoiceHint')}
-              </NouText>
+              </MindText>
               <View className="mt-5 gap-3">
-                <NouButton
+                <MindButton
                   loading={choosing === 'useAccount'}
                   disabled={Boolean(choosing)}
                   onPress={() => void onAccountChoice('useAccount')}
                 >
                   {t('sync.accountChoiceUseAccount')}
-                </NouButton>
-                <NouButton
+                </MindButton>
+                <MindButton
                   variant="outline"
                   loading={choosing === 'mergeDevice'}
                   disabled={Boolean(choosing)}
                   onPress={() => void onAccountChoice('mergeDevice')}
                 >
                   {t('sync.accountChoiceMerge')}
-                </NouButton>
+                </MindButton>
               </View>
             </View>
           </View>
@@ -320,55 +320,55 @@ export const SettingsModalTabSync = () => {
       )}
 
       <View>
-        <NouText className={sectionLabelCls}>{t('sync.currentPlan')}</NouText>
+        <MindText className={sectionLabelCls}>{t('sync.currentPlan')}</MindText>
         <View className={surfaceCls}>
           <View className="px-5 py-5">
             <View className="flex-row flex-wrap gap-2">
               <SettingsBadge label={planLabel} />
               {nIf(viaAppStore, <SettingsBadge label={t('sync.activeViaIos')} />)}
             </View>
-            <NouText className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('sync.hint')}</NouText>
+            <MindText className="mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('sync.hint')}</MindText>
             {nIf(
               iosStatusText,
-              <NouText className="mt-3 text-xs text-zinc-600 dark:text-zinc-500">{iosStatusText}</NouText>,
+              <MindText className="mt-3 text-xs text-zinc-600 dark:text-zinc-500">{iosStatusText}</MindText>,
             )}
-            {nIf(notice, <NouText className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">{notice}</NouText>)}
-            {nIf(actionError, <NouText className="mt-3 text-sm text-red-500">{actionError}</NouText>)}
+            {nIf(notice, <MindText className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">{notice}</MindText>)}
+            {nIf(actionError, <MindText className="mt-3 text-sm text-red-500">{actionError}</MindText>)}
             {nIf(
               switchBackup && !needsAccountChoice,
               <View className="mt-3 gap-2">
-                <NouButton variant="outline" onPress={() => void onExportSwitchBackup()}>
+                <MindButton variant="outline" onPress={() => void onExportSwitchBackup()}>
                   {t('sync.exportSwitchBackup')}
-                </NouButton>
-                <NouText className="text-xs text-zinc-600 dark:text-zinc-500">
+                </MindButton>
+                <MindText className="text-xs text-zinc-600 dark:text-zinc-500">
                   {t('sync.exportSwitchBackupHint', {
                     date: new Date(switchBackup?.savedAt ?? 0).toLocaleString(),
                     interpolation: { escapeValue: false },
                   })}
-                </NouText>
+                </MindText>
               </View>,
             )}
             {nIf(
               restorableBackups.length > 0,
               <View className="mt-4 gap-2">
-                <NouText className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('sync.mergeBackupHint')}</NouText>
+                <MindText className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('sync.mergeBackupHint')}</MindText>
                 {restorableBackups.map(({ key, syncer, label }) => (
-                  <NouButton key={key} variant="outline" onPress={() => syncer.restoreBackup()}>
+                  <MindButton key={key} variant="outline" onPress={() => syncer.restoreBackup()}>
                     {t('sync.restoreMergeBackup', {
                       name: label(),
                       date: new Date(backupTimes[key]!).toLocaleString(),
                       interpolation: { escapeValue: false },
                     })}
-                  </NouButton>
+                  </MindButton>
                 ))}
               </View>,
             )}
             {nIf(
               restoreConflict,
               <View className="mt-3">
-                <NouButton variant="outline" onPress={signOut}>
+                <MindButton variant="outline" onPress={signOut}>
                   {t('sync.signOutSwitch')}
-                </NouButton>
+                </MindButton>
               </View>,
             )}
             {isIos ? (
@@ -379,57 +379,57 @@ export const SettingsModalTabSync = () => {
                   <>
                     {nIf(
                       loadingProduct,
-                      <NouText className="text-sm text-zinc-600 dark:text-zinc-400">{t('sync.priceLoading')}</NouText>,
+                      <MindText className="text-sm text-zinc-600 dark:text-zinc-400">{t('sync.priceLoading')}</MindText>,
                     )}
                     {nIf(
                       !loadingProduct && !productPrice,
-                      <NouText className="text-sm text-zinc-600 dark:text-zinc-400">
+                      <MindText className="text-sm text-zinc-600 dark:text-zinc-400">
                         {t('sync.productUnavailable')}
-                      </NouText>,
+                      </MindText>,
                     )}
-                    <NouButton
+                    <MindButton
                       loading={busyAction === 'buy'}
                       disabled={loadingProduct || !productPrice || busyAction !== null}
                       onPress={() => void onPurchase()}
                     >
                       {productPrice ? `${t('sync.buy')} ${productPrice}` : t('sync.buy')}
-                    </NouButton>
+                    </MindButton>
                   </>,
                 )}
                 {nIf(
                   busyAction === 'restore' || busyAction === 'manage',
-                  <NouText className="text-sm text-zinc-600 dark:text-zinc-400">
+                  <MindText className="text-sm text-zinc-600 dark:text-zinc-400">
                     {busyAction === 'manage' ? t('sync.manageIos') : t('sync.restore')}
-                  </NouText>,
+                  </MindText>,
                 )}
                 <View className="gap-2 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-950/70 px-4 py-3">
-                  <NouText className="text-xs leading-5 text-zinc-600 dark:text-zinc-400">
+                  <MindText className="text-xs leading-5 text-zinc-600 dark:text-zinc-400">
                     {t('sync.legalNotice')}
-                  </NouText>
+                  </MindText>
                   <View className="flex-row flex-wrap gap-3">
-                    <NouLink href={TERMS_OF_USE_URL}>
-                      <NouText className="text-xs text-zinc-900 dark:text-zinc-100 underline">
+                    <MindLink href={TERMS_OF_USE_URL}>
+                      <MindText className="text-xs text-zinc-900 dark:text-zinc-100 underline">
                         {t('sync.termsOfUse')}
-                      </NouText>
-                    </NouLink>
-                    <NouLink href={PRIVACY_POLICY_URL}>
-                      <NouText className="text-xs text-zinc-900 dark:text-zinc-100 underline">
+                      </MindText>
+                    </MindLink>
+                    <MindLink href={PRIVACY_POLICY_URL}>
+                      <MindText className="text-xs text-zinc-900 dark:text-zinc-100 underline">
                         {t('sync.privacyPolicy')}
-                      </NouText>
-                    </NouLink>
+                      </MindText>
+                    </MindLink>
                   </View>
                 </View>
               </View>
             ) : (
               <View className="mt-5">
                 {viaAppStore ? (
-                  <NouText className="text-sm text-zinc-600 dark:text-zinc-400">{t('sync.activeViaIos')}</NouText>
+                  <MindText className="text-sm text-zinc-600 dark:text-zinc-400">{t('sync.activeViaIos')}</MindText>
                 ) : (
-                  <NouLink href="https://noutube.inks.page/app">
+                  <MindLink href="https://mindtube.inks.page/app">
                     <View className="items-center rounded-full border border-zinc-300 bg-zinc-100 px-5 py-2.5 dark:border-zinc-700 dark:bg-zinc-950">
-                      <NouText className="text-sm text-zinc-900 dark:text-zinc-100">{t('sync.managePlan')}</NouText>
+                      <MindText className="text-sm text-zinc-900 dark:text-zinc-100">{t('sync.managePlan')}</MindText>
                     </View>
-                  </NouLink>
+                  </MindLink>
                 )}
               </View>
             )}

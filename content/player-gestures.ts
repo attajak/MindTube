@@ -50,35 +50,35 @@ function getFullscreenElement(doc: Document): Element | null {
 function isGesturesBlocked(doc: Document): boolean {
   if (doc.location?.hostname === 'music.youtube.com') return true
   if (doc.location?.pathname !== '/watch') return true
-  if (doc.documentElement?.classList.contains('_nou_native_mini')) return true
-  if (doc.getElementById('_nou_lock_overlay') || doc.getElementById('_nou_fs_panel')) return true
+  if (doc.documentElement?.classList.contains('_mind_native_mini')) return true
+  if (doc.getElementById('_mind_lock_overlay') || doc.getElementById('_mind_fs_panel')) return true
   return false
 }
 
 function enterFullscreen(doc: Document, win: Window, player: Element) {
   const intentAt = Date.now()
-  win.NouTubeFsIntent = intentAt
+  win.MindTubeFsIntent = intentAt
   const host = (player.closest('#player-container-id') || player.closest('#movie_player') || player) as HTMLElement
   const fsButton = host.querySelector<HTMLButtonElement>('.fullscreen-icon, .ytp-fullscreen-button')
   if (fsButton && !fsButton.disabled) {
     fsButton.click()
-    const stampedAt = win.NouTubeFsIntent
+    const stampedAt = win.MindTubeFsIntent
     setTimeout(() => {
-      if (win.NouTubeFsIntent === stampedAt && !getFullscreenElement(doc)) {
-        win.NouTubeFsIntent = 0
+      if (win.MindTubeFsIntent === stampedAt && !getFullscreenElement(doc)) {
+        win.MindTubeFsIntent = 0
       }
     }, 500)
     return
   }
   if (!host.requestFullscreen) {
-    if (win.NouTubeFsIntent === intentAt) {
-      win.NouTubeFsIntent = 0
+    if (win.MindTubeFsIntent === intentAt) {
+      win.MindTubeFsIntent = 0
     }
     return
   }
   Promise.resolve(host.requestFullscreen()).catch(() => {
-    if (win.NouTubeFsIntent === intentAt) {
-      win.NouTubeFsIntent = 0
+    if (win.MindTubeFsIntent === intentAt) {
+      win.MindTubeFsIntent = 0
     }
   })
 }
@@ -232,7 +232,7 @@ export function attachPlayerGestureListeners(doc: Document, win: Window) {
 }
 
 export function isPlayerGesturesSupported(win: Window, doc: Document): boolean {
-  if (win.NouTubeIOS) {
+  if (win.MindTubeIOS) {
     return Boolean(doc.fullscreenEnabled)
   }
   return Boolean(win.isAndroid)
@@ -243,11 +243,11 @@ export function installPlayerGestures() {
     return
   }
 
-  const root = window as Window & typeof globalThis & { __noutubePlayerGesturesInit?: boolean }
-  if (root.__noutubePlayerGesturesInit) {
+  const root = window as Window & typeof globalThis & { __mindtubePlayerGesturesInit?: boolean }
+  if (root.__mindtubePlayerGesturesInit) {
     return
   }
-  root.__noutubePlayerGesturesInit = true
+  root.__mindtubePlayerGesturesInit = true
 
   attachPlayerGestureListeners(document, window)
 }

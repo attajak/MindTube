@@ -156,15 +156,15 @@ async function playNext(tabId: string, webview: ExecutableWebview): Promise<void
   const pageUrl = tabStates.get(tabId)?.pageUrl || ''
   // The page url stops naming the video once the user browses away from it
   // with the player still going, so prefer the player's own.
-  const videoUrl = String((await webview.executeJavaScript('window.NouTube?.getVideoUrl?.() || ""').catch(() => '')) ?? '')
+  const videoUrl = String((await webview.executeJavaScript('window.MindTube?.getVideoUrl?.() || ""').catch(() => '')) ?? '')
   const endedUrl = videoUrl.includes('v=') ? videoUrl : pageUrl
   const nextUrl = endedUrl ? advanceQueue(endedUrl, { manual: true, ytMusic: isYtMusicUrl(pageUrl) }) : undefined
   const tabIndex = findTabIndex(tabId)
   if (nextUrl && tabIndex >= 0) {
     tabs$.updateTabUrl(nextUrl, tabIndex)
   } else {
-    // Straight to the page: NouTube.next() would consult the queue again.
-    executeQuietly(webview, 'window.NouTube?.skipToNext?.()')
+    // Straight to the page: MindTube.next() would consult the queue again.
+    executeQuietly(webview, 'window.MindTube?.skipToNext?.()')
   }
 }
 
@@ -183,7 +183,7 @@ function playPrevious(tabId: string, webview: ExecutableWebview): void {
     webview.goBack?.()
     return
   }
-  executeQuietly(webview, 'window.NouTube?.prev?.()')
+  executeQuietly(webview, 'window.MindTube?.prev?.()')
 }
 
 export const taskbarControls = {
@@ -266,7 +266,7 @@ export const taskbarControls = {
 
     switch (action) {
       case 'play-pause':
-        executeQuietly(webview, state.playing ? 'window.NouTube?.pause?.()' : 'window.NouTube?.play?.()')
+        executeQuietly(webview, state.playing ? 'window.MindTube?.pause?.()' : 'window.MindTube?.play?.()')
         break
       case 'previous':
         playPrevious(targetTabId, webview)

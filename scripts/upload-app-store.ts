@@ -16,7 +16,7 @@ import {
 const [ipaArg] = Bun.argv.slice(2)
 const pkg = await packageInfo()
 const iosVersion = pkg.iosVersion ?? pkg.version
-const ipaPath = ipaArg ?? process.env.IPA_PATH ?? resolve(repoRoot, 'ios/build/NouTube.ipa')
+const ipaPath = ipaArg ?? process.env.IPA_PATH ?? resolve(repoRoot, 'ios/build/MindTube.ipa')
 const appIdentifier = process.env.IOS_APP_IDENTIFIER ?? 'com.mindtube.app'
 const changelogSource = process.env.IOS_CHANGELOG_SOURCE
   ?? resolve(repoRoot, `metadata/en-US/changelogs/${pkg.versionCode}04.txt`)

@@ -7,7 +7,7 @@ function isWatch(href: string): boolean {
 }
 
 function isEnabled(): boolean {
-  return Boolean(window.NouTube?.getSettings?.()?.replaceWatchNavigation)
+  return Boolean(window.MindTube?.getSettings?.()?.replaceWatchNavigation)
 }
 
 function resolveHistoryUrl(url: unknown): string {
@@ -25,11 +25,11 @@ function resolveHistoryUrl(url: unknown): string {
 // history entry instead of pushing a new one, so the back button returns to the
 // previous non-watch page instead of stepping through every visited video.
 export function installWatchNavigation() {
-  const root = window as Window & typeof globalThis & { __noutubeWatchNavInit?: boolean }
-  if (root.__noutubeWatchNavInit) {
+  const root = window as Window & typeof globalThis & { __mindtubeWatchNavInit?: boolean }
+  if (root.__mindtubeWatchNavInit) {
     return
   }
-  root.__noutubeWatchNavInit = true
+  root.__mindtubeWatchNavInit = true
 
   const originalPushState = history.pushState
   history.pushState = function (this: History, ...args: any[]) {

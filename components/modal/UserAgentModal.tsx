@@ -1,11 +1,11 @@
 import { useValue } from '@legendapp/state/react'
 import { ui$ } from '@/states/ui'
 import { BaseCenterModal } from './BaseCenterModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { TextInput, TouchableOpacity, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { gray } from '@radix-ui/colors'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { t } from 'i18next'
 import { settings$ } from '@/states/settings'
 import { showToast } from '@/lib/toast'
@@ -53,16 +53,16 @@ export const UserAgentModal = () => {
   return (
     <BaseCenterModal onClose={onClose}>
       <View className="p-5">
-        <NouText className="text-lg font-semibold mb-5">{t('settings.userAgent.title')}</NouText>
+        <MindText className="text-lg font-semibold mb-5">{t('settings.userAgent.title')}</MindText>
 
         <TouchableOpacity className="mb-4" onPress={() => setMode('default')}>
           <View className="flex-row items-center">
             <View className={checkedCls}>
               {mode === 'default' && <View className="w-2.5 h-2.5 rounded-full bg-zinc-700 dark:bg-white" />}
             </View>
-            <NouText className="ml-3 font-medium">{t('settings.userAgent.default')}</NouText>
+            <MindText className="ml-3 font-medium">{t('settings.userAgent.default')}</MindText>
           </View>
-          <NouText className="ml-8 mt-2 text-zinc-600 dark:text-gray-400 text-sm">{defaultUserAgent}</NouText>
+          <MindText className="ml-8 mt-2 text-zinc-600 dark:text-gray-400 text-sm">{defaultUserAgent}</MindText>
         </TouchableOpacity>
 
         <TouchableOpacity className="mb-3" onPress={() => setMode('custom')}>
@@ -70,7 +70,7 @@ export const UserAgentModal = () => {
             <View className={checkedCls}>
               {mode === 'custom' && <View className="w-2.5 h-2.5 rounded-full bg-zinc-700 dark:bg-white" />}
             </View>
-            <NouText className="ml-3 font-medium">{t('settings.userAgent.title')}</NouText>
+            <MindText className="ml-3 font-medium">{t('settings.userAgent.title')}</MindText>
           </View>
           <TextInput
             className="ml-8 mt-2 border border-zinc-300 dark:border-gray-600 bg-white dark:bg-zinc-900 rounded text-zinc-900 dark:text-white text-sm min-h-24 p-2"
@@ -89,10 +89,10 @@ export const UserAgentModal = () => {
         </TouchableOpacity>
 
         <View className="mt-4 flex-row items-center justify-between">
-          <NouButton variant="outline" size="1" onPress={onClose}>
+          <MindButton variant="outline" size="1" onPress={onClose}>
             {t('buttons.cancel')}
-          </NouButton>
-          <NouButton onPress={onSubmit}>{t('buttons.save')}</NouButton>
+          </MindButton>
+          <MindButton onPress={onSubmit}>{t('buttons.save')}</MindButton>
         </View>
       </View>
     </BaseCenterModal>

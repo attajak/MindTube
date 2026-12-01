@@ -1,11 +1,11 @@
 import { useColorScheme, View, Pressable } from 'react-native'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { updateUrl, ui$ } from '@/states/ui'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { clsx, isWeb, isIos, nIf } from '@/lib/utils'
 import { getThumbnail } from '@/lib/page'
 import { History, history$ } from '@/states/history'
-import { NouMenu } from '../menu/NouMenu'
+import { MindMenu } from '../menu/MindMenu'
 import { bookmarks$, newBookmark } from '@/states/bookmarks'
 import { library$ } from '@/states/library'
 import { useValue } from '@legendapp/state/react'
@@ -71,12 +71,12 @@ export const HistoryItem: React.FC<{ bookmark: History }> = ({ bookmark }) => {
         </Pressable>
       </View>
       <Pressable className="flex-1 ml-3" onPress={onPress}>
-        <NouText className="leading-6" numberOfLines={3} ellipsizeMode="tail">
+        <MindText className="leading-6" numberOfLines={3} ellipsizeMode="tail">
           {bookmark.title}
-        </NouText>
+        </MindText>
       </Pressable>
       <View>
-        <NouMenu
+        <MindMenu
           trigger={isWeb ? <MaterialButton name="more-vert" size={20} /> : isIos ? 'ellipsis' : 'filled.MoreVert'}
           items={[
             {

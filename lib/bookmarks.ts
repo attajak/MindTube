@@ -6,7 +6,7 @@ import { getWatchPageBookmark } from './webview'
 import { withoutResumeTime } from './last-playing'
 import { fetchYouTubeChannelMetadata } from './youtube-channel'
 
-export async function toggleStar(noutube: any, starred: boolean) {
+export async function toggleStar(mindtube: any, starred: boolean) {
   const isYTMusic = settings$.isYTMusic.get()
   const uiState = ui$.get()
   const pageType = getPageType(uiState.pageUrl)
@@ -15,7 +15,7 @@ export async function toggleStar(noutube: any, starred: boolean) {
   let bookmark = newBookmark({ url: pageUrl })
 
   if (!starred) {
-    bookmark.title = fixPageTitle((await noutube?.executeJavaScript('document.title')) || '')
+    bookmark.title = fixPageTitle((await mindtube?.executeJavaScript('document.title')) || '')
     if (isYTMusic) {
       switch (pageType?.type) {
         case 'watch': {
@@ -23,10 +23,10 @@ export async function toggleStar(noutube: any, starred: boolean) {
           break
         }
         case 'channel': {
-          const title = await noutube?.executeJavaScript(
+          const title = await mindtube?.executeJavaScript(
             `document.querySelector('ytmusic-immersive-header-renderer h1')?.textContent?.trim()`,
           )
-          const thumbnail = await noutube?.executeJavaScript(
+          const thumbnail = await mindtube?.executeJavaScript(
             `document.querySelector('ytmusic-immersive-header-renderer img')?.src`,
           )
           if (title && title !== 'null') {
@@ -37,14 +37,14 @@ export async function toggleStar(noutube: any, starred: boolean) {
         }
         case 'podcast':
         case 'playlist': {
-          const thumbnail = await noutube?.executeJavaScript(
+          const thumbnail = await mindtube?.executeJavaScript(
             `document.querySelector('ytmusic-responsive-header-renderer ytmusic-thumbnail-renderer.thumbnail img')?.src`,
           )
           bookmark.json.thumbnail = thumbnail
-          const title = await noutube?.executeJavaScript(
+          const title = await mindtube?.executeJavaScript(
             `document.querySelector('ytmusic-responsive-header-renderer h1')?.textContent?.trim()`,
           )
-          let author = await noutube?.executeJavaScript(
+          let author = await mindtube?.executeJavaScript(
             `document.querySelector('ytmusic-responsive-header-renderer .strapline-text')?.textContent?.trim()`,
           )
           if (title) {
@@ -70,7 +70,7 @@ export async function toggleStar(noutube: any, starred: boolean) {
 
       // DOM fallback for platforms where cross-origin fetch is unavailable.
       if (!bookmark.json.id) {
-        const feedUrl = await noutube?.executeJavaScript(
+        const feedUrl = await mindtube?.executeJavaScript(
           `document.querySelector('link[type="application/rss+xml"]')?.href`,
         )
         if (feedUrl) {
@@ -81,13 +81,13 @@ export async function toggleStar(noutube: any, starred: boolean) {
         }
       }
       if (!bookmark.json.thumbnail) {
-        const thumbnail = await noutube?.executeJavaScript(
+        const thumbnail = await mindtube?.executeJavaScript(
           `document.querySelector('yt-page-header-view-model yt-avatar-shape img')?.src`,
         )
         bookmark.json.thumbnail = thumbnail
       }
     } else if (pageType?.type === 'playlist') {
-      const thumbnail = await noutube?.executeJavaScript(
+      const thumbnail = await mindtube?.executeJavaScript(
         `document.querySelector('yt-content-preview-image-view-model img.ytCoreImageLoaded')?.src`,
       )
       bookmark.json.thumbnail = thumbnail

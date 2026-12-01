@@ -7,11 +7,11 @@ import { isDynamicColorAvailable } from '@/lib/dynamic-palette'
 import { useValue } from '@legendapp/state/react'
 import { settings$, ZOOM_PRESETS } from '@/states/settings'
 import { Segmented } from '../picker/Segmented'
-import { NouMenu } from '../menu/NouMenu'
+import { MindMenu } from '../menu/MindMenu'
 import { getDocumentAsync } from 'expo-document-picker'
 import { importCsv, importList, importZip } from '@/lib/import'
 import { onClearData$, ui$ } from '@/states/ui'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { showToast } from '@/lib/toast'
 import { showConfirm } from '@/lib/confirm'
 import JSZip from 'jszip'
@@ -19,8 +19,8 @@ import { exportBookmarksCsv } from '@/lib/export'
 import { applySettingsBackup, exportSettingsJson, parseSettingsBackup, settingsBackupFilename } from '@/lib/settings-transfer'
 import { t } from 'i18next'
 import { saveFile } from '@/lib/file'
-import { NouText } from '../NouText'
-import { NouButton } from '../button/NouButton'
+import { MindText } from '../MindText'
+import { MindButton } from '../button/MindButton'
 import MaterialIcons, { type MaterialIconsIconName } from '@react-native-vector-icons/material-icons'
 import { formatSleepTimerRemaining, useSleepTimerStatus } from '@/lib/sleep-timer'
 import { hasSleepTimerNativeSupport } from '@/lib/sleep-timer-native'
@@ -152,7 +152,7 @@ const findSupportedTranslationLanguage = (language: string | undefined, availabl
 const SettingsSection: React.FC<React.PropsWithChildren<{ label?: string }>> = ({ label, children }) => {
   return (
     <View>
-      {label ? <NouText className={sectionLabelCls}>{label}</NouText> : null}
+      {label ? <MindText className={sectionLabelCls}>{label}</MindText> : null}
       {children}
     </View>
   )
@@ -181,10 +181,10 @@ const SettingsToggleRow: React.FC<{
         <MaterialIcons name={icon} color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
       </View>
       <View className="flex-1">
-        <NouText className="font-medium">{label}</NouText>
+        <MindText className="font-medium">{label}</MindText>
         {nIf(
           !!description,
-          <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{description}</NouText>,
+          <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{description}</MindText>,
         )}
       </View>
       <View {...(isWeb ? { onClick: (e: any) => e.stopPropagation() } : {})}>
@@ -231,9 +231,9 @@ export const SettingsActionRow: React.FC<{
         <MaterialIcons name={icon} color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
       </View>
       <View className="flex-1">
-        <NouText className="font-medium">{label}</NouText>
+        <MindText className="font-medium">{label}</MindText>
         {description ? (
-          <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{description}</NouText>
+          <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">{description}</MindText>
         ) : null}
       </View>
       {loading ? (
@@ -358,7 +358,7 @@ const ProxyTextInput = ({ field, ...props }: TextInputProps & { field: ProxyFiel
   )
 }
 
-// NouTube's own behavior. Anything that changes the YouTube page itself belongs on the YouTube
+// MindTube's own behavior. Anything that changes the YouTube page itself belongs on the YouTube
 // side of the settings index instead (see SettingsYouTubeContent).
 export const SettingsPreferencesContent = () => {
   const tw = useTwColor()
@@ -432,7 +432,7 @@ export const SettingsPreferencesContent = () => {
               settings.proxyEnabled,
               <>
                 <View className="flex-row items-center justify-between gap-3 border-b border-zinc-300 px-4 py-4 dark:border-zinc-800">
-                  <NouText className="font-medium">{t('settings.proxy.type')}</NouText>
+                  <MindText className="font-medium">{t('settings.proxy.type')}</MindText>
                   <Segmented
                     options={['HTTP', 'SOCKS']}
                     selectedIndex={settings.proxyType === 'socks' ? 1 : 0}
@@ -447,7 +447,7 @@ export const SettingsPreferencesContent = () => {
                   />
                 </View>
                 <View className="flex-row items-center justify-between gap-3 border-b border-zinc-300 px-4 py-4 dark:border-zinc-800">
-                  <NouText className="w-24 font-medium">{t('settings.proxy.host')}</NouText>
+                  <MindText className="w-24 font-medium">{t('settings.proxy.host')}</MindText>
                   <ProxyTextInput
                     className="flex-1 rounded-lg border border-zinc-300 bg-zinc-100 px-3 py-2 text-right text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
                     field="proxyHost"
@@ -458,7 +458,7 @@ export const SettingsPreferencesContent = () => {
                   />
                 </View>
                 <View className="flex-row items-center justify-between gap-3 px-4 py-4">
-                  <NouText className="w-24 font-medium">{t('settings.proxy.port')}</NouText>
+                  <MindText className="w-24 font-medium">{t('settings.proxy.port')}</MindText>
                   <ProxyTextInput
                     className="w-32 rounded-lg border border-zinc-300 bg-zinc-100 px-3 py-2 text-right text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
                     field="proxyPort"
@@ -472,9 +472,9 @@ export const SettingsPreferencesContent = () => {
                   supportsProxy,
                   (['proxyUsername', 'proxyPassword'] as const).map((key) => (
                     <View key={key} className="flex-row items-center justify-between gap-3 border-t border-zinc-300 px-4 py-4 dark:border-zinc-800">
-                      <NouText className="w-24 font-medium">
+                      <MindText className="w-24 font-medium">
                         {t(key === 'proxyUsername' ? 'settings.proxy.username' : 'settings.proxy.password')}
-                      </NouText>
+                      </MindText>
                       <ProxyTextInput
                         className="flex-1 rounded-lg border border-zinc-300 bg-zinc-100 px-3 py-2 text-right text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
                         accessibilityLabel={t(key === 'proxyUsername' ? 'settings.proxy.username' : 'settings.proxy.password')}
@@ -488,9 +488,9 @@ export const SettingsPreferencesContent = () => {
                 )}
                 {nIf(
                   supportsProxy,
-                  <NouText className="px-4 pb-4 text-sm text-zinc-500">
+                  <MindText className="px-4 pb-4 text-sm text-zinc-500">
                     {t(isIos ? 'settings.proxy.credentialsHintIos' : 'settings.proxy.credentialsHint')}
-                  </NouText>,
+                  </MindText>,
                 )}
               </>,
             )}
@@ -592,17 +592,17 @@ export const SettingsYouTubeContent = () => {
                 <MaterialIcons name="image" color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
               </View>
               <View className="flex-1">
-                <NouText className="font-medium">{t('settings.clickbaitThumbnail.label')}</NouText>
-                <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
+                <MindText className="font-medium">{t('settings.clickbaitThumbnail.label')}</MindText>
+                <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
                   {t('settings.clickbaitThumbnail.hint')}
-                </NouText>
+                </MindText>
               </View>
-              <NouMenu
+              <MindMenu
                 trigger={
                   isWeb ? (
-                    <NouButton size="1" variant="outline" onPress={() => {}}>
+                    <MindButton size="1" variant="outline" onPress={() => {}}>
                       {clickbaitLabel(settings.clickbaitThumbnail)}
-                    </NouButton>
+                    </MindButton>
                   ) : (
                     'ellipsis'
                   )
@@ -697,16 +697,16 @@ export const SettingsYouTubeContent = () => {
                   <MaterialIcons name="zoom-in" color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
                 </View>
                 <View className="flex-1">
-                  <NouText className="font-medium">{t('settings.zoom.defaultLabel')}</NouText>
-                  <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
+                  <MindText className="font-medium">{t('settings.zoom.defaultLabel')}</MindText>
+                  <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
                     {t('settings.zoom.defaultHint')}
-                  </NouText>
+                  </MindText>
                 </View>
-                <NouMenu
+                <MindMenu
                   trigger={
-                    <NouButton size="1" variant="outline" onPress={() => {}}>
+                    <MindButton size="1" variant="outline" onPress={() => {}}>
                       {settings.defaultZoom}%
-                    </NouButton>
+                    </MindButton>
                   }
                   items={ZOOM_PRESETS.map((zoom) => ({
                     label: `${zoom}%`,
@@ -730,14 +730,14 @@ export const SettingsYouTubeContent = () => {
                   <MaterialIcons name="g-translate" color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
                 </View>
                 <View className="flex-1">
-                  <NouText className="font-medium">{t('settings.translation.enable')}</NouText>
-                  <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
+                  <MindText className="font-medium">{t('settings.translation.enable')}</MindText>
+                  <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
                     {settings.translateComments && settings.translationTargetLanguage
                       ? `${t('settings.translation.targetLanguage')} ${translationLanguageLabel(settings.translationTargetLanguage, effectiveLanguage)}`
                       : t('menus.off')}
-                  </NouText>
+                  </MindText>
                 </View>
-                <NouMenu
+                <MindMenu
                   trigger="ellipsis"
                   items={[
                     {
@@ -811,7 +811,7 @@ export const SettingsAppearanceContent = () => {
               <View className={iconWrapCls}>
                 <MaterialIcons name="vertical-align-bottom" color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
               </View>
-              <NouText className="flex-1 font-medium">{t('settings.headerPosition.label')}</NouText>
+              <MindText className="flex-1 font-medium">{t('settings.headerPosition.label')}</MindText>
               <Segmented
                 options={[t('settings.headerPosition.top'), t('settings.headerPosition.bottom')]}
                 selectedIndex={headerPositions.indexOf(settings.headerPosition)}
@@ -1008,9 +1008,9 @@ export const SettingsAppearanceContent = () => {
                 isLast
               />
             </View>
-            <NouText className="mt-2 px-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
+            <MindText className="mt-2 px-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
               {t('settings.mediaNotificationButtonsHint', { selected: mediaNotificationButtonCount })}
-            </NouText>
+            </MindText>
           </SettingsSection>
         </View>,
       )}
@@ -1040,17 +1040,17 @@ export const SettingsAppearanceContent = () => {
                 <MaterialIcons name="translate" color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
               </View>
               <View className="flex-1">
-                <NouText className="font-medium">{t('settings.language.label')}</NouText>
-                <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
+                <MindText className="font-medium">{t('settings.language.label')}</MindText>
+                <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
                   {currentLanguageLabel}
-                </NouText>
+                </MindText>
               </View>
-              <NouMenu
+              <MindMenu
                 trigger={
                   isWeb ? (
-                    <NouButton size="1" variant="outline" textClassName="max-w-48 truncate" onPress={() => {}}>
+                    <MindButton size="1" variant="outline" textClassName="max-w-48 truncate" onPress={() => {}}>
                       {currentLanguageLabel}
-                    </NouButton>
+                    </MindButton>
                   ) : (
                     'ellipsis'
                   )
@@ -1071,10 +1071,10 @@ export const SettingsAppearanceContent = () => {
                   <MaterialIcons name="palette" color={isDark ? tw('zinc-300') : tw('slate-600')} size={18} />
                 </View>
                 <View className="flex-1">
-                  <NouText className="font-medium">{t('settings.theme.label')}</NouText>
-                  <NouText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
+                  <MindText className="font-medium">{t('settings.theme.label')}</MindText>
+                  <MindText className="mt-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
                     {t('settings.theme.hint')}
-                  </NouText>
+                  </MindText>
                 </View>
               </View>
             </View>
@@ -1232,7 +1232,7 @@ export const SettingsTransferContent: React.FC<{
   }
 
   const onClickExportList = async () => {
-    const filename = `NouTube_bookmarks_${Date.now()}.csv`
+    const filename = `MindTube_bookmarks_${Date.now()}.csv`
     await saveFile(filename, exportBookmarksCsv())
   }
 
@@ -1290,7 +1290,7 @@ export const SettingsTransferContent: React.FC<{
 
         if (isZip) {
           if (Platform.OS === 'android') {
-            const files = await NouTubeViewModule.extractTakeoutCsvFiles(asset.uri)
+            const files = await MindTubeViewModule.extractTakeoutCsvFiles(asset.uri)
             let total = 0
             for (const file of files) {
               const response = await fetch(file.uri)
@@ -1330,7 +1330,7 @@ export const SettingsTransferContent: React.FC<{
         <View className={surfaceCls}>
           <SettingsActionRow
             label={t('settings.importList')}
-            description="Plain text, copied links, or a NouTube CSV export"
+            description="Plain text, copied links, or a MindTube CSV export"
             icon="playlist-add"
             onPress={() => {
               void onClickImportList()

@@ -5,7 +5,7 @@ import { getDocumentAsync } from 'expo-document-picker'
 import { useValue } from '@legendapp/state/react'
 import { t } from 'i18next'
 import { BaseFullScreenModal } from './BaseFullScreenModal'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { clsx, isWeb, nIf } from '@/lib/utils'
 import {
   buildUserScriptExecutionSource,
@@ -19,7 +19,7 @@ import { useKeyboardHeight } from '@/lib/hooks/useKeyboardHeight'
 import { userStyles$ } from '@/states/user-styles'
 import { ui$ } from '@/states/ui'
 import { showToast } from '@/lib/toast'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { MaterialButton } from '../button/IconButtons'
 import { useTwColor } from '@/lib/theme'
 
@@ -56,8 +56,8 @@ const ToggleRow: React.FC<{
       className={clsx('flex-row items-center justify-between px-4 py-3', !isLast && rowBorderCls, disabled && 'opacity-50')}
     >
       <View className="flex-1 pr-4">
-        <NouText className="font-medium">{title}</NouText>
-        <NouText className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-500">{hint}</NouText>
+        <MindText className="font-medium">{title}</MindText>
+        <MindText className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-500">{hint}</MindText>
       </View>
       <Switch
         value={value}
@@ -284,13 +284,13 @@ export const SettingsUserStylesContent = () => {
         <>
           <View>
             <View className="mb-3 flex-row items-center justify-between">
-              <NouText className={subheaderCls}>{t('settings.userStyles.custom.label')}</NouText>
+              <MindText className={subheaderCls}>{t('settings.userStyles.custom.label')}</MindText>
               <Pressable
                 onPress={() => setDraft(createDraft())}
                 className="flex-row items-center gap-1 rounded-full bg-indigo-600/10 px-3 py-1.5 active:bg-indigo-600/20"
               >
                 <MaterialIcons name="add" color={tw('indigo-400')} size={18} />
-                <NouText className="text-xs font-semibold text-indigo-400">{t('settings.userStyles.add')}</NouText>
+                <MindText className="text-xs font-semibold text-indigo-400">{t('settings.userStyles.add')}</MindText>
               </Pressable>
             </View>
             <View className={surfaceCls}>
@@ -299,9 +299,9 @@ export const SettingsUserStylesContent = () => {
                   <View className="h-12 w-12 items-center justify-center rounded-2xl bg-zinc-200 dark:bg-zinc-950">
                     <MaterialIcons name="brush" color={tw('zinc-700')} size={24} />
                   </View>
-                  <NouText className="mt-4 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-500">
+                  <MindText className="mt-4 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-500">
                     {t('settings.userStyles.custom.empty')}
-                  </NouText>
+                  </MindText>
                 </View>
               ) : null}
               {customStyles.map((style, index) => (
@@ -315,9 +315,9 @@ export const SettingsUserStylesContent = () => {
                   )}
                 >
                   <View className="flex-1 pr-4">
-                    <NouText className={clsx('font-medium', !style.enabled && 'text-zinc-500')} numberOfLines={1}>
+                    <MindText className={clsx('font-medium', !style.enabled && 'text-zinc-500')} numberOfLines={1}>
                       {style.name}
-                    </NouText>
+                    </MindText>
                   </View>
                   <Switch
                     value={style.enabled}
@@ -340,13 +340,13 @@ export const SettingsUserStylesContent = () => {
 
           <View className="mt-10">
             <View className="mb-3 flex-row items-center justify-between">
-              <NouText className={subheaderCls}>{t('settings.userStyles.scripts.label')}</NouText>
+              <MindText className={subheaderCls}>{t('settings.userStyles.scripts.label')}</MindText>
               <Pressable
                 onPress={() => setScriptDraft(createScriptDraft())}
                 className="flex-row items-center gap-1 rounded-full bg-indigo-600/10 px-3 py-1.5 active:bg-indigo-600/20"
               >
                 <MaterialIcons name="add" color={tw('indigo-400')} size={18} />
-                <NouText className="text-xs font-semibold text-indigo-400">{t('settings.userStyles.scripts.add')}</NouText>
+                <MindText className="text-xs font-semibold text-indigo-400">{t('settings.userStyles.scripts.add')}</MindText>
               </Pressable>
             </View>
             <View className={surfaceCls}>
@@ -355,9 +355,9 @@ export const SettingsUserStylesContent = () => {
                   <View className="h-12 w-12 items-center justify-center rounded-2xl bg-zinc-200 dark:bg-zinc-950">
                     <MaterialIcons name="code" color={tw('zinc-700')} size={24} />
                   </View>
-                  <NouText className="mt-4 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-500">
+                  <MindText className="mt-4 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-500">
                     {t('settings.userStyles.scripts.empty')}
-                  </NouText>
+                  </MindText>
                 </View>
               ) : null}
               {customScripts.map((script, index) => (
@@ -371,14 +371,14 @@ export const SettingsUserStylesContent = () => {
                   )}
                 >
                   <View className="flex-1 pr-4">
-                    <NouText className={clsx('font-medium', !script.enabled && 'text-zinc-500')} numberOfLines={1}>
+                    <MindText className={clsx('font-medium', !script.enabled && 'text-zinc-500')} numberOfLines={1}>
                       {script.name}
-                    </NouText>
+                    </MindText>
                     {nIf(
                       script.runAt === 'document-start',
-                      <NouText className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-500">
+                      <MindText className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-500">
                         {t('settings.userStyles.scripts.runAtStartBadge')}
-                      </NouText>,
+                      </MindText>,
                     )}
                   </View>
                   {nIf(
@@ -419,15 +419,15 @@ export const SettingsUserStylesContent = () => {
                 <View className="h-10 w-10 items-center justify-center rounded-xl bg-indigo-600/10">
                   <MaterialIcons name="auto-fix-high" color={tw('indigo-400')} size={20} />
                 </View>
-                <NouText className="text-xl font-bold tracking-tight">
+                <MindText className="text-xl font-bold tracking-tight">
                   {draft.id ? t('settings.userStyles.editTitle') : t('settings.userStyles.addTitle')}
-                </NouText>
+                </MindText>
               </View>
 
               <View className="mt-8">
-                <NouText className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
+                <MindText className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
                   {t('settings.userStyles.nameLabel')}
-                </NouText>
+                </MindText>
                 <TextInput
                   className={textInputCls}
                   autoCapitalize="none"
@@ -440,9 +440,9 @@ export const SettingsUserStylesContent = () => {
               </View>
 
               <View className="mt-6">
-                <NouText className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
+                <MindText className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
                   CSS
-                </NouText>
+                </MindText>
                 <ScrollView
                   horizontal
                   showsHorizontalScrollIndicator={false}
@@ -468,9 +468,9 @@ export const SettingsUserStylesContent = () => {
 
               <View className="mt-10 flex-row items-center justify-between gap-4">
                 <View className="flex-row items-center gap-2">
-                  <NouButton variant="outline" size="1" onPress={closeDraft}>
+                  <MindButton variant="outline" size="1" onPress={closeDraft}>
                     {t('buttons.cancel')}
-                  </NouButton>
+                  </MindButton>
                   <MaterialButton name="folder-open" size={20} onPress={onImportCss} />
                   {draft.id ? (
                     <MaterialButton
@@ -493,7 +493,7 @@ export const SettingsUserStylesContent = () => {
                     />
                   ) : null}
                 </View>
-                <NouButton onPress={onSave}>{t('buttons.save')}</NouButton>
+                <MindButton onPress={onSave}>{t('buttons.save')}</MindButton>
               </View>
             </View>
           </View>
@@ -525,9 +525,9 @@ export const SettingsUserStylesContent = () => {
                     }}
                   />
                 ) : null}
-                <NouButton size="1" onPress={onSave}>
+                <MindButton size="1" onPress={onSave}>
                   {t('buttons.save')}
-                </NouButton>
+                </MindButton>
               </>
             }
           >
@@ -545,7 +545,7 @@ export const SettingsUserStylesContent = () => {
                 />,
               )}
 
-              <NouText className={clsx(editorLabelCls, codeExpanded && 'mt-0')}>CSS</NouText>
+              <MindText className={clsx(editorLabelCls, codeExpanded && 'mt-0')}>CSS</MindText>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -584,15 +584,15 @@ export const SettingsUserStylesContent = () => {
                 <View className="h-10 w-10 items-center justify-center rounded-xl bg-indigo-600/10">
                   <MaterialIcons name="code" color={tw('indigo-400')} size={20} />
                 </View>
-                <NouText className="text-xl font-bold tracking-tight">
+                <MindText className="text-xl font-bold tracking-tight">
                   {scriptDraft.id ? t('settings.userStyles.scripts.editTitle') : t('settings.userStyles.scripts.addTitle')}
-                </NouText>
+                </MindText>
               </View>
 
               <View className="mt-8">
-                <NouText className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
+                <MindText className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
                   {t('settings.userStyles.nameLabel')}
-                </NouText>
+                </MindText>
                 <TextInput
                   className={textInputCls}
                   autoCapitalize="none"
@@ -625,17 +625,17 @@ export const SettingsUserStylesContent = () => {
 
               <View className="mt-6">
                 <View className="mb-2 flex-row items-center justify-between px-1">
-                  <NouText className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
+                  <MindText className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
                     JavaScript
-                  </NouText>
+                  </MindText>
                   <Pressable
                     onPress={onRunScript}
                     className="h-8 flex-row items-center gap-1.5 rounded-lg bg-indigo-600 px-3 active:bg-indigo-700"
                   >
                     <MaterialIcons name="play-arrow" color="white" size={16} />
-                    <NouText className="text-xs font-semibold" style={{ color: 'white' }}>
+                    <MindText className="text-xs font-semibold" style={{ color: 'white' }}>
                       {t('settings.userStyles.scripts.run')}
-                    </NouText>
+                    </MindText>
                   </Pressable>
                 </View>
                 <ScrollView
@@ -650,7 +650,7 @@ export const SettingsUserStylesContent = () => {
                     multiline
                     scrollEnabled
                     onChangeText={(js) => setScriptDraft((value) => (value ? { ...value, js } : value))}
-                    placeholder={`document.title = 'noutube'`}
+                    placeholder={`document.title = 'mindtube'`}
                     placeholderTextColor={tw('zinc-500')}
                     style={{
                       height: 300,
@@ -665,9 +665,9 @@ export const SettingsUserStylesContent = () => {
 
               <View className="mt-10 flex-row items-center justify-between gap-4">
                 <View className="flex-row items-center gap-2">
-                  <NouButton variant="outline" size="1" onPress={closeScriptDraft}>
+                  <MindButton variant="outline" size="1" onPress={closeScriptDraft}>
                     {t('buttons.cancel')}
-                  </NouButton>
+                  </MindButton>
                   <MaterialButton name="folder-open" size={20} onPress={onImportScript} />
                   {scriptDraft.id ? (
                     <MaterialButton
@@ -690,7 +690,7 @@ export const SettingsUserStylesContent = () => {
                     />
                   ) : null}
                 </View>
-                <NouButton onPress={onSaveScript}>{t('buttons.save')}</NouButton>
+                <MindButton onPress={onSaveScript}>{t('buttons.save')}</MindButton>
               </View>
             </View>
           </View>
@@ -722,9 +722,9 @@ export const SettingsUserStylesContent = () => {
                     }}
                   />
                 ) : null}
-                <NouButton size="1" onPress={onSaveScript}>
+                <MindButton size="1" onPress={onSaveScript}>
                   {t('buttons.save')}
-                </NouButton>
+                </MindButton>
               </>
             }
           >
@@ -765,17 +765,17 @@ export const SettingsUserStylesContent = () => {
               )}
 
               <View className={clsx('mb-2 flex-row items-center justify-between px-1', !codeExpanded && 'mt-4')}>
-                <NouText className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
+                <MindText className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-500">
                   JavaScript
-                </NouText>
+                </MindText>
                 <Pressable
                   onPress={onRunScript}
                   className="h-8 flex-row items-center gap-1.5 rounded-lg bg-indigo-600 px-3 active:bg-indigo-700"
                 >
                   <MaterialIcons name="play-arrow" color="white" size={16} />
-                  <NouText className="text-xs font-semibold" style={{ color: 'white' }}>
+                  <MindText className="text-xs font-semibold" style={{ color: 'white' }}>
                     {t('settings.userStyles.scripts.run')}
-                  </NouText>
+                  </MindText>
                 </Pressable>
               </View>
               <ScrollView
@@ -794,7 +794,7 @@ export const SettingsUserStylesContent = () => {
                   onFocus={() => setCodeFocused(true)}
                   onBlur={() => setCodeFocused(false)}
                   onChangeText={(js) => setScriptDraft((value) => (value ? { ...value, js } : value))}
-                  placeholder={`document.title = 'noutube'`}
+                  placeholder={`document.title = 'mindtube'`}
                   placeholderTextColor={tw('zinc-500')}
                   style={{
                     textAlignVertical: 'top',

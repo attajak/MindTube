@@ -3,7 +3,7 @@ import { installNoAdWatchLinks } from './no-ad-request'
 import { installH264ify } from './h264ify'
 import { installClickbaitThumbnails } from './clickbait'
 import { injectCSS } from './css'
-import { initNouTube } from './noutube'
+import { initMindTube } from './mindtube'
 import { handleMutations, handleVideoPlayer } from './player'
 import { emit } from './utils'
 import { handleDialogs } from './dialogs'
@@ -23,11 +23,11 @@ import { installSplitView, navigateWatch, setMuted, setNativeMini } from './spli
 import { installPlayerGestures } from './player-gestures'
 
 try {
-  if ((window as any).NouTubePreferH264) {
+  if ((window as any).MindTubePreferH264) {
     installH264ify()
   }
 
-  const clickbaitTarget = (window as any).NouTubeClickbaitThumbnail
+  const clickbaitTarget = (window as any).MindTubeClickbaitThumbnail
   if (clickbaitTarget && clickbaitTarget !== 'default') {
     installClickbaitThumbnails(clickbaitTarget)
   }
@@ -39,12 +39,12 @@ try {
     guardMediaSessionHandlers()
   }
 
-  window.NouTube = initNouTube()
+  window.MindTube = initMindTube()
   installIOSFullscreen()
-  if ((window as any).NouTubeNoAdRequests) installNoAdWatchLinks()
-  ;(window.NouTube as any).setMuted = setMuted
-  ;(window.NouTube as any).setNativeMini = setNativeMini
-  ;(window.NouTube as any).navigateWatch = navigateWatch
+  if ((window as any).MindTubeNoAdRequests) installNoAdWatchLinks()
+  ;(window.MindTube as any).setMuted = setMuted
+  ;(window.MindTube as any).setNativeMini = setNativeMini
+  ;(window.MindTube as any).navigateWatch = navigateWatch
   interceptClipboard()
   installWatchNavigation()
   installSplitView()
@@ -72,7 +72,7 @@ try {
   // the whole background playback, not just the first prompt interval.
   setInterval(() => (window._lact = Date.now()), 60 * 1000)
 } catch (e) {
-  console.error('NouScript: ', e)
+  console.error('MindScript: ', e)
 }
 
 async function initObserver() {
@@ -112,11 +112,11 @@ function installDoubleTapGestures() {
     return
   }
 
-  const root = window as Window & typeof globalThis & { __noutubeDoubleTapGesturesInit?: boolean }
-  if (root.__noutubeDoubleTapGesturesInit) {
+  const root = window as Window & typeof globalThis & { __mindtubeDoubleTapGesturesInit?: boolean }
+  if (root.__mindtubeDoubleTapGesturesInit) {
     return
   }
-  root.__noutubeDoubleTapGesturesInit = true
+  root.__mindtubeDoubleTapGesturesInit = true
 
   let lastTapAt = 0
   let lastTapX = 0
@@ -172,7 +172,7 @@ function installDoubleTapGestures() {
       const eventTarget = event.target instanceof Element ? event.target : null
       const target = eventTarget || document.elementFromPoint(touch.clientX, touch.clientY)
       if (!target || isIgnored(target)) return
-      const settings = window.NouTube?.getSettings?.()
+      const settings = window.MindTube?.getSettings?.()
       if (settings?.doubleTapToToggleHeader) {
         event.preventDefault()
         emit('header-double-tap')

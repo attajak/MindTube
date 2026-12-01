@@ -4,7 +4,7 @@ import { Appearance, useColorScheme } from 'react-native'
 import { twColors, type DynamicPalette, type TwColor } from './tw-colors'
 
 // The wallpaper palette when dynamic color is on, otherwise null and the static
-// Tailwind colors apply. Classes pick it up through the --nou-* CSS variables
+// Tailwind colors apply. Classes pick it up through the --mind-* CSS variables
 // (see tailwind.config.js); inline colors go through twColor/useTwColor.
 export const dynamicPalette$ = observable<DynamicPalette | null>(null)
 

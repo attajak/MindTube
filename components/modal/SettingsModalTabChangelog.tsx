@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import { Linking, Pressable, View } from 'react-native'
 import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { version } from '../../package.json'
-import { NouText } from '../NouText'
-import { NouButton } from '../button/NouButton'
+import { MindText } from '../MindText'
+import { MindButton } from '../button/MindButton'
 import { clsx } from '@/lib/utils'
 import { t } from 'i18next'
 import { getReleaseFeedQuery } from '@/lib/query/changelog'
@@ -30,7 +30,7 @@ export const SettingsChangelogContent = () => {
   if (isLoading) {
     return (
       <View className={surfaceCls}>
-        <NouText className="px-4 py-4 text-sm text-zinc-600 dark:text-zinc-400">{t('changelog.loading')}</NouText>
+        <MindText className="px-4 py-4 text-sm text-zinc-600 dark:text-zinc-400">{t('changelog.loading')}</MindText>
       </View>
     )
   }
@@ -39,12 +39,12 @@ export const SettingsChangelogContent = () => {
     return (
       <View className="gap-4">
         <View className={surfaceCls}>
-          <NouText className="px-4 py-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('changelog.error')}</NouText>
+          <MindText className="px-4 py-4 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('changelog.error')}</MindText>
         </View>
         <View className="items-end">
-          <NouButton variant="outline" loading={isFetching} onPress={() => void refetch()}>
+          <MindButton variant="outline" loading={isFetching} onPress={() => void refetch()}>
             {t('changelog.retry')}
-          </NouButton>
+          </MindButton>
         </View>
       </View>
     )
@@ -53,7 +53,7 @@ export const SettingsChangelogContent = () => {
   if (!data?.length) {
     return (
       <View className={surfaceCls}>
-        <NouText className="px-4 py-4 text-sm text-zinc-600 dark:text-zinc-400">{t('changelog.empty')}</NouText>
+        <MindText className="px-4 py-4 text-sm text-zinc-600 dark:text-zinc-400">{t('changelog.empty')}</MindText>
       </View>
     )
   }
@@ -82,26 +82,26 @@ export const SettingsChangelogContent = () => {
               </View>
               <View className="flex-1">
                 <View className="flex-row items-center gap-2">
-                  <NouText className="flex-1 text-base font-semibold tracking-tight">{entry.tag}</NouText>
+                  <MindText className="flex-1 text-base font-semibold tracking-tight">{entry.tag}</MindText>
                   {isCurrent ? (
                     <View className="rounded-full border border-blue-500/40 bg-blue-500/10 px-2 py-1">
-                      <NouText className="text-[10px] uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
+                      <MindText className="text-[10px] uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
                         {t('changelog.current')}
-                      </NouText>
+                      </MindText>
                     </View>
                   ) : null}
                 </View>
-                <NouText className="mt-1 text-sm text-zinc-500">{formatReleaseDate(entry.updatedAt)}</NouText>
+                <MindText className="mt-1 text-sm text-zinc-500">{formatReleaseDate(entry.updatedAt)}</MindText>
                 <View className="mt-4 gap-2">
                   {entry.items.length ? (
                     entry.items.map((item) => (
                       <View className="flex-row gap-2" key={`${entry.url}-${item}`}>
-                        <NouText className="text-sm leading-6 text-zinc-500">{'\u2022'}</NouText>
-                        <NouText className="flex-1 text-sm leading-6 text-zinc-800 dark:text-zinc-200">{item}</NouText>
+                        <MindText className="text-sm leading-6 text-zinc-500">{'\u2022'}</MindText>
+                        <MindText className="flex-1 text-sm leading-6 text-zinc-800 dark:text-zinc-200">{item}</MindText>
                       </View>
                     ))
                   ) : (
-                    <NouText className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('changelog.noNotes')}</NouText>
+                    <MindText className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t('changelog.noNotes')}</MindText>
                   )}
                 </View>
               </View>

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["MindTubeViewModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.mindtubeview.MindTubeViewModule"]
+  }
+}

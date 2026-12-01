@@ -11,7 +11,7 @@ interface TestValue {
 
 const emptyMeta = (): ResourceSyncMeta<TestValue> => ({ dirty: false })
 
-/** One row, written only on top of the copy a device read, as nou_put_doc does. */
+/** One row, written only on top of the copy a device read, as mind_put_doc does. */
 class FakeServer {
   row: { value: TestValue; updatedAt: string } | null = null
   clock = 0

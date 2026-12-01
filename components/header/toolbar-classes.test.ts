@@ -58,8 +58,8 @@ const webOnlyRanges = (source: string) => {
   return ranges
 }
 
-describe('NouHeader breakpoint usage', () => {
-  const source = readFileSync(new URL('./NouHeader.tsx', import.meta.url), 'utf8')
+describe('MindHeader breakpoint usage', () => {
+  const source = readFileSync(new URL('./MindHeader.tsx', import.meta.url), 'utf8')
 
   it('finds the web-only subtrees it relies on', () => {
     expect(webOnlyRanges(source).length).toBeGreaterThan(0)

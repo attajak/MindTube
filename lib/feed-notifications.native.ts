@@ -11,10 +11,10 @@ import type { FeedNotificationUpdate } from './feed-notification-videos'
 import { settings$ } from '@/states/settings'
 import { pushToast } from '@/states/toast'
 import { ui$ } from '@/states/ui'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 
 // F-Droid builds strip the Firebase-backed push token module, so importing
-// expo-notifications throws at startup there. NouTube's own module posts the
+// expo-notifications throws at startup there. MindTube's own module posts the
 // notifications on Android then.
 let Notifications: typeof import('expo-notifications') | null = null
 try {
@@ -23,12 +23,12 @@ try {
   console.warn('expo-notifications unavailable:', error)
 }
 
-type NativeNotifications = Omit<typeof NouTubeViewModule, 'addListener'> & {
+type NativeNotifications = Omit<typeof MindTubeViewModule, 'addListener'> & {
   addListener?: (eventName: 'feedNotificationOpened', listener: () => void) => { remove?: () => void }
 }
 const nativeNotifications =
-  Platform.OS === 'android' && !Notifications && NouTubeViewModule.postNotification
-    ? (NouTubeViewModule as NativeNotifications)
+  Platform.OS === 'android' && !Notifications && MindTubeViewModule.postNotification
+    ? (MindTubeViewModule as NativeNotifications)
     : null
 const canNotify = Boolean(Notifications || nativeNotifications)
 
@@ -44,7 +44,7 @@ async function requestPermission() {
 
 let nativeId = 1000 + Math.floor(Math.random() * 0x40000000)
 
-const TASK_NAME = 'noutube-feed-notifications'
+const TASK_NAME = 'mindtube-feed-notifications'
 const CHANNEL_ID = 'feed-videos'
 const isAppActive = () => AppState.currentState === 'active'
 
@@ -166,7 +166,7 @@ export async function notifyFeedVideos(updates: FeedNotificationUpdate[]): Promi
     content: {
       title: t('feeds.notificationTitle'),
       body,
-      data: { noutubeFeed: true },
+      data: { mindtubeFeed: true },
     },
     trigger: Platform.OS === 'android' ? { channelId: CHANNEL_ID } : null,
   })
@@ -185,7 +185,7 @@ export function listenFeedNotifications(openFeed: () => void): () => void {
   const handle = (response: NotificationResponse | null) => {
     if (!active || !response || response.actionIdentifier !== notifications.DEFAULT_ACTION_IDENTIFIER) return
     const { identifier, content } = response.notification.request
-    if (content.data?.noutubeFeed !== true || identifier === lastResponseId) return
+    if (content.data?.mindtubeFeed !== true || identifier === lastResponseId) return
     lastResponseId = identifier
     openFeed()
     void notifications.clearLastNotificationResponseAsync()

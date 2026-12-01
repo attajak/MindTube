@@ -1,6 +1,6 @@
 export function emit(type: string, data?: any) {
-  if (window.NouTubeI) {
-    window.NouTubeI.onMessage(JSON.stringify({ type, data }))
+  if (window.MindTubeI) {
+    window.MindTubeI.onMessage(JSON.stringify({ type, data }))
   } else if (window.electron) {
     window.electron.ipcRenderer.sendToHost(type, data)
   }
@@ -26,8 +26,8 @@ export function parseJson(v: string | null, fallback: any) {
 // window.trustedTypes at all. It is only ever used to satisfy the policy the
 // page enforces, and the createHTML below is the identity function, so falling
 // back to it directly is equivalent everywhere it is missing.
-export const nouPolicy = window.trustedTypes
-  ? window.trustedTypes.createPolicy('nouPolicy', {
+export const mindPolicy = window.trustedTypes
+  ? window.trustedTypes.createPolicy('mindPolicy', {
       createHTML: (x: string) => x,
     })
   : { createHTML: (x: string) => x }
@@ -42,7 +42,7 @@ export const isEmbedFrame = window !== window.top && document.location.pathname.
 // player on another site) can be denied storage altogether, and there merely
 // reading window.localStorage throws.
 const memoryStorage = new Map<string, string>()
-export const nouStorage = {
+export const mindStorage = {
   getItem(key: string) {
     try {
       return localStorage.getItem(key)

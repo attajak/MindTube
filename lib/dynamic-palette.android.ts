@@ -83,14 +83,14 @@ export const getDynamicPalette = (): DynamicPalette | null => {
 
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
 
-// Sets the --nou-* root variables tailwind.config.js points the themed classes
+// Sets the --mind-* root variables tailwind.config.js points the themed classes
 // at, or restores the stock colors when palette is null.
 export const applyPalette = (palette: DynamicPalette | null) => {
   const { light, dark } = palette ?? { light: twColors, dark: twColors }
   StyleSheet.registerCompiled({
     rootVariables: Object.fromEntries(
       (Object.keys(twColors) as TwColor[]).map((name) => [
-        `--nou-${name}`,
+        `--mind-${name}`,
         { light: channels(light[name]), dark: channels(dark[name]) },
       ]),
     ),

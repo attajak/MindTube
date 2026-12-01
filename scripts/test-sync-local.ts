@@ -5,7 +5,7 @@ import { localConfig } from '../test/sync-local/protocol'
 localConfig()
 const child = Bun.spawn([process.execPath, 'test', '--timeout', '30000', './test/sync-local/sync.test.ts'], {
   cwd: fileURLToPath(new URL('..', import.meta.url)),
-  env: { ...process.env, NOUTUBE_SYNC_LOCAL: '1' },
+  env: { ...process.env, MINDTUBE_SYNC_LOCAL: '1' },
   stdin: 'inherit',
   stdout: 'inherit',
   stderr: 'inherit',

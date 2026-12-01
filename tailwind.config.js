@@ -12,14 +12,14 @@ const dynamicColors = Object.fromEntries(
   dynamicFamilies.map((family) => [
     family,
     Object.fromEntries(
-      Object.keys(twColors[family]).map((shade) => [shade, `rgb(var(--nou-${family}-${shade}) / <alpha-value>)`]),
+      Object.keys(twColors[family]).map((shade) => [shade, `rgb(var(--mind-${family}-${shade}) / <alpha-value>)`]),
     ),
   ]),
 );
 
 const defaultVars = Object.fromEntries(
   dynamicFamilies.flatMap((family) =>
-    Object.entries(twColors[family]).map(([shade, hex]) => [`--nou-${family}-${shade}`, channels(hex)]),
+    Object.entries(twColors[family]).map(([shade, hex]) => [`--mind-${family}-${shade}`, channels(hex)]),
   ),
 );
 

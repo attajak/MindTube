@@ -1,5 +1,5 @@
 import { ActivityIndicator, BackHandler, FlatList, Pressable, TextInput, View, useColorScheme, useWindowDimensions } from 'react-native'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { useEffect, useState } from 'react'
 import { clsx, isWeb, nIf } from '@/lib/utils'
 import { useValue } from '@legendapp/state/react'
@@ -380,15 +380,15 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
               <MaterialIcons name={mode === 'manage' ? 'arrow-back' : 'close'} color={iconColor} size={22} />
             </Pressable>,
           )}
-          <NouText className="flex-1 text-lg font-semibold">{t('modals.feeds')}</NouText>
+          <MindText className="flex-1 text-lg font-semibold">{t('modals.feeds')}</MindText>
           <Pressable
             onPress={() => setActiveMenu((value) => (value === 'folder' ? undefined : 'folder'))}
             className="max-w-[150px] flex-row items-center gap-2 rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-2"
           >
             {renderFilterAvatar({ icon: currentFilterIcon, thumbnail: currentFilterThumbnail })}
-            <NouText className="flex-1 text-sm" numberOfLines={1}>
+            <MindText className="flex-1 text-sm" numberOfLines={1}>
               {currentFilterLabel}
-            </NouText>
+            </MindText>
             <MaterialIcons name="arrow-drop-down" color={iconColor} size={18} />
           </Pressable>
           {mode === 'manage' ? (
@@ -397,9 +397,9 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
               className="max-w-[110px] flex-row items-center gap-2 rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-2"
             >
               <MaterialIcons name="swap-vert" color={iconColor} size={16} />
-              <NouText className="flex-1 text-sm" numberOfLines={1}>
+              <MindText className="flex-1 text-sm" numberOfLines={1}>
                 {currentOrderLabel}
-              </NouText>
+              </MindText>
               <MaterialIcons name="arrow-drop-down" color={iconColor} size={18} />
             </Pressable>
           ) : (
@@ -440,8 +440,8 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
                     size={24}
                   />
                 </View>
-                <NouText className="text-center text-base font-semibold">{updatesEmptyState.title}</NouText>
-                <NouText className="mt-2 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-400">{updatesEmptyState.body}</NouText>
+                <MindText className="text-center text-base font-semibold">{updatesEmptyState.title}</MindText>
+                <MindText className="mt-2 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-400">{updatesEmptyState.body}</MindText>
                 {updatesEmptyState.actions.length ? (
                   <View className="mt-5 flex-row flex-wrap items-center justify-center gap-2">
                     {updatesEmptyState.actions.map((action) => (
@@ -465,9 +465,9 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
                               size={16}
                             />
                           ) : null}
-                          <NouText className={clsx('text-sm', action.tone === 'accent' && 'text-orange-200')}>
+                          <MindText className={clsx('text-sm', action.tone === 'accent' && 'text-orange-200')}>
                             {action.label}
-                          </NouText>
+                          </MindText>
                         </View>
                       </Pressable>
                     ))}
@@ -496,9 +496,9 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
           )}
           ListEmptyComponent={
             <View className="px-6 py-12">
-              <NouText className="text-center text-zinc-600 dark:text-zinc-400">
+              <MindText className="text-center text-zinc-600 dark:text-zinc-400">
                 {managementItems.length && parsedFilter.kind !== 'all' ? t('feeds.manageNoResults') : t('feeds.manageEmpty')}
-              </NouText>
+              </MindText>
             </View>
           }
         />
@@ -538,14 +538,14 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
                   >
                     <View className="flex-row items-center gap-3">
                       {renderFilterAvatar(item)}
-                      <NouText className="flex-1">{item.label}</NouText>
+                      <MindText className="flex-1">{item.label}</MindText>
                       {item.selected ? <MaterialIcons name="check" color={iconColor} size={16} /> : <View className="w-4" />}
                     </View>
                   </Pressable>
                 )}
                 ListEmptyComponent={
                   <View className="px-4 py-6">
-                    <NouText className="text-center text-zinc-600 dark:text-zinc-400">{t('feeds.filterDropdownEmpty')}</NouText>
+                    <MindText className="text-center text-zinc-600 dark:text-zinc-400">{t('feeds.filterDropdownEmpty')}</MindText>
                   </View>
                 }
               />
@@ -563,7 +563,7 @@ export const FeedContent: React.FC<{ showClose?: boolean; onClose?: () => void; 
                 >
                   <View className="flex-row items-center gap-3">
                     <MaterialIcons name={item.icon as any} color={iconColor} size={16} />
-                    <NouText className="flex-1">{item.label}</NouText>
+                    <MindText className="flex-1">{item.label}</MindText>
                     {item.selected ? <MaterialIcons name="check" color={iconColor} size={16} /> : <View className="w-4" />}
                   </View>
                 </Pressable>

@@ -1,6 +1,6 @@
 import { retry } from 'es-toolkit'
 import { iconAddQueue, iconDownload, iconStar } from './icons'
-import { emit, nouPolicy } from './utils'
+import { emit, mindPolicy } from './utils'
 
 // Items on a playlist page link into the playlist, e.g.
 // watch?v=ID&list=WL&index=1&pp=..., and a bookmark made from that url would
@@ -16,7 +16,7 @@ const stripPlaylistContext = (url: string) => {
 }
 
 const makeMenuItem = ({ icon, label }: { icon: string; label: string }) =>
-  nouPolicy.createHTML(/* HTML */ `
+  mindPolicy.createHTML(/* HTML */ `
     <button class="menu-item-button" style="display: flex; align-items: center; width: 100%; padding: 0 16px; min-height: 48px; background: none; border: none; font-family: inherit; font-size: 14px; text-align: left; cursor: pointer;">
       <c3-icon fill-icon="false" style="margin-right: 16px; flex-shrink: 0; width: 24px; height: 24px;">
         <span class="yt-icon-shape yt-spec-icon-shape" style="width: 24px; height: 24px; display: block;">
@@ -28,7 +28,7 @@ const makeMenuItem = ({ icon, label }: { icon: string; label: string }) =>
   `)
 
 const makePaperItem = ({ icon, label }: { icon: string; label: string }) =>
-  nouPolicy.createHTML(/* HTML */ `
+  mindPolicy.createHTML(/* HTML */ `
     <tp-yt-paper-item
       class="style-scope ytd-menu-service-item-renderer"
       role="option"
@@ -60,7 +60,7 @@ const updateClonedItem = (menuItem: HTMLElement, { icon, label }: { icon: string
     if (menuItem.tagName.toLowerCase() === 'ytm-menu-item') {
       stableIcon.style.marginRight = '16px'
     }
-    stableIcon.innerHTML = nouPolicy.createHTML(/* HTML */ `
+    stableIcon.innerHTML = mindPolicy.createHTML(/* HTML */ `
       <span class="yt-icon-shape ytSpecIconShapeHost" style="width: 24px; height: 24px; display: block;">
         <div style="width: 24px; height: 24px; display: block; fill: currentcolor;">${icon}</div>
       </span>
@@ -81,7 +81,7 @@ const updateClonedItem = (menuItem: HTMLElement, { icon, label }: { icon: string
 
 const getNativeListItem = (menu: HTMLElement) =>
   Array.from(menu.children).find(
-    (el) => el.tagName.toLowerCase() === 'yt-list-item-view-model' && !el.className.includes('_nou_'),
+    (el) => el.tagName.toLowerCase() === 'yt-list-item-view-model' && !el.className.includes('_mind_'),
   )
 
 const createMenuItem = (
@@ -107,7 +107,7 @@ const createMenuItem = (
       break
     default: {
       const nativeItem = Array.from(menu.children).find(
-        (el) => el.tagName.toLowerCase() === 'ytm-menu-item' && !el.className.includes('_nou_'),
+        (el) => el.tagName.toLowerCase() === 'ytm-menu-item' && !el.className.includes('_mind_'),
       )
       menuItem = nativeItem
         ? updateClonedItem(nativeItem.cloneNode(true) as HTMLElement, item)
@@ -159,8 +159,8 @@ export function handleMenu() {
       const url = href ? stripPlaylistContext(href) : href
       let menuItem: HTMLElement
 
-      if (window.NouTubeI) {
-        const queueCls = '_nou_queue_'
+      if (window.MindTubeI) {
+        const queueCls = '_mind_queue_'
         menu.querySelectorAll(`.${queueCls}`).forEach((el) => el.remove())
         menuItem = createMenuItem(
           menu,
@@ -177,7 +177,7 @@ export function handleMenu() {
         menu.prepend(menuItem)
       }
 
-      const itemCls = '_nou_menu_'
+      const itemCls = '_mind_menu_'
       menu.querySelectorAll(`.${itemCls}`).forEach((el) => el.remove())
       const item = { icon: iconStar, label: 'Star' }
       menuItem = createMenuItem(menu, item, itemCls, listItemTemplate)
@@ -188,8 +188,8 @@ export function handleMenu() {
       }
       menu.prepend(menuItem)
 
-      if (window.NouTubeDownloads !== false) {
-        const downloadCls = '_nou_download_'
+      if (window.MindTubeDownloads !== false) {
+        const downloadCls = '_mind_download_'
         menu.querySelectorAll(`.${downloadCls}`).forEach((el) => el.remove())
         const downloadItemData = { icon: iconDownload, label: 'Download' }
         const downloadMenuItem = createMenuItem(menu, downloadItemData, downloadCls, listItemTemplate)
@@ -206,7 +206,7 @@ export function handleMenu() {
           }
           const icon = downloadMenuItem.querySelector('yt-icon')
           if (icon?.hasAttribute('hidden')) {
-            icon.innerHTML = nouPolicy.createHTML(/* HTML */ `
+            icon.innerHTML = mindPolicy.createHTML(/* HTML */ `
               <span class="yt-icon-shape style-scope yt-icon ytSpecIconShapeHost">
                 <div style="width: 100%; height: 100%; display: block; fill: currentcolor;">${downloadItemData.icon}</div>
               </span>
@@ -224,7 +224,7 @@ export function handleMenu() {
         }
         const icon = menuItem.querySelector('yt-icon')
         if (icon?.hasAttribute('hidden')) {
-          icon.innerHTML = nouPolicy.createHTML(/* HTML */ `
+          icon.innerHTML = mindPolicy.createHTML(/* HTML */ `
             <span class="yt-icon-shape style-scope yt-icon ytSpecIconShapeHost">
               <div style="width: 100%; height: 100%; display: block; fill: currentcolor;">${item.icon}</div>
             </span>

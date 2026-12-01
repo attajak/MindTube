@@ -23,15 +23,15 @@ it('filters XHR before early listeners read it, supports JSON and reuse, and pre
   const globals = ['window', 'location', 'XMLHttpRequest'] as const
   const saved = globals.map((key) => Object.getOwnPropertyDescriptor(globalThis, key))
   const originalFetch = globalThis.fetch
-  const win: any = { NouTubeNoAdRequests: true, NouTube: { getSettings: () => ({ blockAds: true }), shortsHidden: true } }
+  const win: any = { MindTubeNoAdRequests: true, MindTube: { getSettings: () => ({ blockAds: true }), shortsHidden: true } }
   try {
     Object.assign(globalThis, { window: win, location: { origin: 'https://m.youtube.com' }, XMLHttpRequest: FakeXHR })
     intercept()
     const short = { shortsLockupViewModel: { entityId: 'short' } }
-    win.NouTube.shortsHidden = false
+    win.MindTube.shortsHidden = false
     win.ytInitialData = { contents: [short] }
     expect(win.ytInitialData.contents).toEqual([short])
-    win.NouTube.shortsHidden = true
+    win.MindTube.shortsHidden = true
     win.ytInitialData = { contents: [short] }
     expect(win.ytInitialData.contents).toEqual([])
     const xhr = new FakeXHR()
@@ -58,7 +58,7 @@ it('filters XHR before early listeners read it, supports JSON and reuse, and pre
     xhr.complete({ adSlots: [{}], untouched: true })
     expect(observed).toEqual({ adSlots: [{}], untouched: true })
 
-    win.NouTube.getSettings = () => ({ blockAds: false })
+    win.MindTube.getSettings = () => ({ blockAds: false })
     xhr.open('POST', '/youtubei/v1/player')
     xhr.send('{"params":"keep"}')
     expect(JSON.parse(xhr.sent).params).toBe('keep')
@@ -66,9 +66,9 @@ it('filters XHR before early listeners read it, supports JSON and reuse, and pre
     expect(observed.adPlacements).toHaveLength(1)
     // Only the explicit gate enables the request changes, not the legacy
     // isAndroid flag (which is also set on iOS).
-    win.NouTube.getSettings = () => ({ blockAds: true })
+    win.MindTube.getSettings = () => ({ blockAds: true })
     win.isAndroid = true
-    win.NouTubeNoAdRequests = false
+    win.MindTubeNoAdRequests = false
     xhr.open('POST', '/youtubei/v1/player')
     xhr.send('{"params":"original"}')
     expect(JSON.parse(xhr.sent).params).toBe('original')
@@ -84,8 +84,8 @@ it('filters XHR before early listeners read it, supports JSON and reuse, and pre
 it('seeds the saved Shorts preference before content initialization on each shell', () => {
   const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
   const app = read('../components/page/MainPageContent.tsx')
-  expect(app).toContain('window.NouTubeHideShorts = ${settings$.hideShorts.get()')
-  expect(app).toContain('window.NouTubeHideShorts = ${hideShorts')
-  expect(read('../content/noutube.ts')).toContain('shortsHidden: window.NouTubeHideShorts !== false')
-  expect(read('../extension/lib/page/prelude.ts')).toContain('window.NouTubeHideShorts = cache.hideShorts !== false')
+  expect(app).toContain('window.MindTubeHideShorts = ${settings$.hideShorts.get()')
+  expect(app).toContain('window.MindTubeHideShorts = ${hideShorts')
+  expect(read('../content/mindtube.ts')).toContain('shortsHidden: window.MindTubeHideShorts !== false')
+  expect(read('../extension/lib/page/prelude.ts')).toContain('window.MindTubeHideShorts = cache.hideShorts !== false')
 })

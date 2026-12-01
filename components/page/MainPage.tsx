@@ -27,7 +27,7 @@ import { ToolsModal } from '../modal/ToolsModal'
 import { ShareModal } from '../modal/ShareModal'
 import { useLocales } from 'expo-localization'
 import { changeLanguage, t as i18nextT } from 'i18next'
-import NouTubeViewModule from '@/modules/nou-tube-view'
+import MindTubeViewModule from '@/modules/mind-tube-view'
 import { isWeb, nIf } from '@/lib/utils'
 import { resolveI18nLanguageFromExpoLocale } from '@/lib/i18n'
 import { settings$ } from '@/states/settings'
@@ -72,7 +72,7 @@ export const MainPage: React.FC<{ contentJs: string }> = ({ contentJs }) => {
       }
       if (!isWeb) {
         const strings = i18nextT('native', { returnObjects: true }) as Record<string, string>
-        NouTubeViewModule.setLocaleStrings(strings)
+        MindTubeViewModule.setLocaleStrings(strings)
       }
       setLanguageRevision((revision) => revision + 1)
     }

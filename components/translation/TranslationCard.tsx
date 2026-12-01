@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { t } from 'i18next'
 import { translateText } from '@/lib/translation'
 import { ui$ } from '@/states/ui'
-import { NouText } from '@/components/NouText'
+import { MindText } from '@/components/MindText'
 import { nIf } from '@/lib/utils'
 import { useTwColor } from '@/lib/theme'
 
@@ -77,11 +77,11 @@ export const TranslationCard = () => {
       style={{ top, left, maxHeight: maxCardHeight, zIndex: 1000, elevation: 12 }}
     >
       <View className="flex-row items-center justify-between gap-2">
-        <NouText className="text-sm font-semibold">
+        <MindText className="text-sm font-semibold">
           {result?.sourceLanguage
             ? `${result.sourceLanguage} → ${request.targetLanguage}`
             : t('settings.translation.loading')}
-        </NouText>
+        </MindText>
         <View className="flex-row items-center gap-3">
           <Pressable
             accessibilityRole="button"
@@ -108,16 +108,16 @@ export const TranslationCard = () => {
           showsVerticalScrollIndicator
         >
           {translatedParagraphs.map((paragraph, index) => (
-            <NouText
+            <MindText
               key={`${index}-${paragraph.slice(0, 24)}`}
               className={index < translatedParagraphs.length - 1 ? 'mb-3 text-base leading-6' : 'text-base leading-6'}
             >
               {paragraph}
-            </NouText>
+            </MindText>
           ))}
         </ScrollView>,
       )}
-      {nIf(!result && Boolean(error), <NouText className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</NouText>)}
+      {nIf(!result && Boolean(error), <MindText className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</MindText>)}
       {nIf(!result && !error, <ActivityIndicator className="mt-5 mb-2" />)}
       {nIf(
         Boolean(result),
@@ -126,13 +126,13 @@ export const TranslationCard = () => {
             className="rounded-full border border-zinc-300 px-3 py-2 dark:border-zinc-700"
             onPress={() => void Clipboard.setStringAsync(request.text)}
           >
-            <NouText className="text-xs font-semibold">{t('settings.translation.copySource')}</NouText>
+            <MindText className="text-xs font-semibold">{t('settings.translation.copySource')}</MindText>
           </Pressable>
           <Pressable
             className="rounded-full border border-zinc-300 px-3 py-2 dark:border-zinc-700"
             onPress={() => void Clipboard.setStringAsync(result?.text || '')}
           >
-            <NouText className="text-xs font-semibold">{t('settings.translation.copy')}</NouText>
+            <MindText className="text-xs font-semibold">{t('settings.translation.copy')}</MindText>
           </Pressable>
         </View>,
       )}

@@ -1,5 +1,5 @@
 import { Pressable, View, TouchableOpacity, ActivityIndicator, ScrollView, FlatList } from 'react-native'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { version } from '../../package.json'
 import { useMemo, useState } from 'react'
 import { colors } from '@/lib/colors'
@@ -14,7 +14,7 @@ import { history$ } from '@/states/history'
 import { ui$ } from '@/states/ui'
 import { BaseModal } from './BaseModal'
 import { getPageType } from '@/lib/page'
-import { NouButton } from '../button/NouButton'
+import { MindButton } from '../button/MindButton'
 import { t } from 'i18next'
 import { useActivePageUrl } from '@/lib/hooks/useActivePageUrl'
 import { showUndoToast } from '@/states/undo-toast'
@@ -37,12 +37,12 @@ export const HistoryModal = () => {
     <BaseModal onClose={() => ui$.historyModalOpen.set(false)}>
       <View className="mt-3 mb-4 px-2 flex-row items-center justify-between">
         <View className="flex-row items-baseline">
-          <NouText className="font-semibold text-lg">{t('modals.history')}</NouText>
-          <NouText className="text-sm text-gray-400 pl-4"></NouText>
+          <MindText className="font-semibold text-lg">{t('modals.history')}</MindText>
+          <MindText className="text-sm text-gray-400 pl-4"></MindText>
         </View>
         {nIf(
           filteredBookmarks.length,
-          <NouButton
+          <MindButton
             variant="outline"
             size="1"
             onPress={() => {
@@ -56,7 +56,7 @@ export const HistoryModal = () => {
             }}
           >
             {t('buttons.clear')}
-          </NouButton>,
+          </MindButton>,
         )}
       </View>
       <FlatList

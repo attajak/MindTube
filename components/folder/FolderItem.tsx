@@ -3,9 +3,9 @@ import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { Folder, removeFolder } from '@/states/folders'
 import { ui$ } from '@/states/ui'
 import { colors } from '@/lib/colors'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { nIf, isWeb, isIos } from '@/lib/utils'
-import { NouMenu } from '../menu/NouMenu'
+import { MindMenu } from '../menu/MindMenu'
 import { MaterialButton } from '../button/IconButtons'
 import { t } from 'i18next'
 import { useTwColor } from '@/lib/theme'
@@ -23,15 +23,15 @@ export const FolderItem: React.FC<{ folder: Folder; readOnly?: boolean; onPress:
     <View className="flex-row items-center min-h-[56px] px-2">
       <Pressable className="flex-1 flex-row items-center gap-3 py-2" onPress={onPress}>
         <MaterialIcons name="folder" color={isDark ? tw(colors.icon) : tw(colors.iconLight)} size={24} />
-        <NouText className="flex-1 leading-5" numberOfLines={2} ellipsizeMode="tail">
+        <MindText className="flex-1 leading-5" numberOfLines={2} ellipsizeMode="tail">
           {folder.name}
-        </NouText>
+        </MindText>
         <MaterialIcons name="chevron-right" color={isDark ? tw(colors.icon) : tw(colors.iconLight)} size={22} />
       </Pressable>
       {nIf(
         !readOnly,
         <View>
-          <NouMenu
+          <MindMenu
             trigger={
               isWeb ? (
                 <MaterialButton name="more-vert" size={20} />

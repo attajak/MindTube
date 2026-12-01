@@ -52,7 +52,7 @@ const listFormatsFromWebview = async (url: string) => {
 
   const payload: PlayerFormatsPayload | null = await evalJson(
     webview,
-    `window.NouTube?.getPlayerFormats?.('${videoId}') ?? null`,
+    `window.MindTube?.getPlayerFormats?.('${videoId}') ?? null`,
   )
   return buildFormatOptionsFromPlayer(payload)
 }

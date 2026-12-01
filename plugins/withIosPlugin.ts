@@ -9,7 +9,7 @@ import {
 // older ones (RNCAsyncStorage 13.4, RNSVG 12.4), which fails the archive.
 // Raise every pod to at least 15.1, matching React Native's own minimum.
 const MIN_TARGET = '15.1'
-const MARKER = '# noutube: raise pod deployment targets'
+const MARKER = '# mindtube: raise pod deployment targets'
 const POD_TARGET_FIX = `
     ${MARKER}
     installer.pods_project.targets.each do |target|

@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { AppState, Pressable, View, useColorScheme } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { t } from 'i18next'
-import { NouText } from './NouText'
+import { MindText } from './MindText'
 import { getToastColors } from '@/lib/toast-theme'
 import { pruneExpiredUndoToasts, runUndoAction, undoToasts$ } from '@/states/undo-toast'
 
@@ -40,18 +40,18 @@ export const UndoToast = () => {
             className="flex-row items-center rounded-xl px-4 py-3 shadow-xl"
             style={{ backgroundColor: toastColors.background }}
           >
-            <NouText
+            <MindText
               pointerEvents="none"
               className="min-w-0 flex-1"
               style={{ color: toastColors.text }}
               numberOfLines={2}
             >
               {toast.message}
-            </NouText>
+            </MindText>
             <Pressable accessibilityRole="button" onPress={() => runUndoAction(toast.id)} className="ml-4 px-2 py-1">
-              <NouText className="font-semibold" style={{ color: toastColors.accent }}>
+              <MindText className="font-semibold" style={{ color: toastColors.accent }}>
                 {t('buttons.undo')}
-              </NouText>
+              </MindText>
             </Pressable>
           </View>
         ))}

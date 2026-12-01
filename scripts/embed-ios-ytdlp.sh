@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eo pipefail
 
-module=../modules/nou-tube-view/ios
+module=../modules/mind-tube-view/ios
 framework="$module/vendor/Python.xcframework"
 test -d "$PROJECT_DIR/$framework" || { echo 'error: Run bash scripts/prepare-ios-ytdlp.sh'; exit 1; }
 
@@ -25,4 +25,4 @@ source "$PROJECT_DIR/$framework/build/utils.sh"
 install_python "$framework"
 mkdir -p "$CODESIGNING_FOLDER_PATH/python/app_packages"
 rsync -a --delete "$PROJECT_DIR/$module/vendor/app_packages/" "$CODESIGNING_FOLDER_PATH/python/app_packages/"
-cp "$PROJECT_DIR/$module/ytdlp/nou_download.py" "$CODESIGNING_FOLDER_PATH/python/app_packages/"
+cp "$PROJECT_DIR/$module/ytdlp/mind_download.py" "$CODESIGNING_FOLDER_PATH/python/app_packages/"

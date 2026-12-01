@@ -3,11 +3,11 @@ import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { Bookmark } from '@/states/bookmarks'
 import { updateUrl } from '@/states/ui'
 import { colors } from '@/lib/colors'
-import { NouText } from '../NouText'
+import { MindText } from '../MindText'
 import { nIf, isWeb, isIos } from '@/lib/utils'
 import { getThumbnail } from '@/lib/page'
 import { queue$ } from '@/states/queue'
-import { NouMenu } from '../menu/NouMenu'
+import { MindMenu } from '../menu/MindMenu'
 import { MaterialButton } from '../button/IconButtons'
 
 import { t } from 'i18next'
@@ -46,9 +46,9 @@ export const QueueItem: React.FC<{ bookmark: Bookmark; playing: boolean; index: 
         </Pressable>
       </View>
       <Pressable className="flex-1 ml-3" onPress={onPress}>
-        <NouText className="leading-6" numberOfLines={3} ellipsizeMode="tail">
+        <MindText className="leading-6" numberOfLines={3} ellipsizeMode="tail">
           {bookmark.title}
-        </NouText>
+        </MindText>
       </Pressable>
       <View className="flex-col justify-center">
         <MaterialButton
@@ -68,7 +68,7 @@ export const QueueItem: React.FC<{ bookmark: Bookmark; playing: boolean; index: 
           color={index === total - 1 ? tw(colors.iconSubtle) : undefined}
         />
       </View>
-      <NouMenu
+      <MindMenu
         trigger={
           isWeb ? (
             <MaterialButton name="more-vert" size={20} />

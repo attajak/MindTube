@@ -5,9 +5,9 @@ import MaterialIcons from '@react-native-vector-icons/material-icons'
 import { SIGN_IN_FAQ_URL } from '@/lib/help'
 import { useTwColor } from '@/lib/theme'
 import { ui$ } from '@/states/ui'
-import { NouText } from '../NouText'
-import { NouButton } from '../button/NouButton'
-import { NouLink } from '../link/NouLink'
+import { MindText } from '../MindText'
+import { MindButton } from '../button/MindButton'
+import { MindLink } from '../link/MindLink'
 
 export function GoogleLoginNotice({ url }: { url: string }) {
   try {
@@ -37,9 +37,9 @@ function GoogleLoginBanner() {
   return (
     <View className="bg-amber-100 dark:bg-amber-950 px-4 py-3 gap-2">
       <View className="flex-row items-start gap-3">
-        <NouText className="flex-1 text-sm text-amber-950 dark:text-amber-100">
+        <MindText className="flex-1 text-sm text-amber-950 dark:text-amber-100">
           {t('settings.googleLoginCookieHint')}
-        </NouText>
+        </MindText>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('menus.close')}
@@ -50,12 +50,12 @@ function GoogleLoginBanner() {
         </Pressable>
       </View>
       <View className="flex-row items-center gap-4">
-        <NouButton size="1" onPress={() => ui$.cookieModalOpen.set(true)}>
+        <MindButton size="1" onPress={() => ui$.cookieModalOpen.set(true)}>
           {t('settings.injectCookieAction')}
-        </NouButton>
-        <NouLink href={SIGN_IN_FAQ_URL} className="text-sm text-blue-600 dark:text-blue-400 underline">
+        </MindButton>
+        <MindLink href={SIGN_IN_FAQ_URL} className="text-sm text-blue-600 dark:text-blue-400 underline">
           {t('settings.cookieFaq')}
-        </NouLink>
+        </MindLink>
       </View>
     </View>
   )

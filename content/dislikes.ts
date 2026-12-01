@@ -1,8 +1,8 @@
-import { noutubeSettingsEvent } from './noutube'
+import { mindtubeSettingsEvent } from './mindtube'
 
-const countClass = '_nou_dislike_count'
-const loadedClass = '_nou_dislike_loaded'
-const styleId = '_nou_dislike_css'
+const countClass = '_mind_dislike_count'
+const loadedClass = '_mind_dislike_loaded'
+const styleId = '_mind_dislike_css'
 const apiUrl = 'https://returnyoutubedislikeapi.com/votes?videoId='
 
 const cache = new Map<string, string>()
@@ -20,7 +20,7 @@ const labelSelector = [
 ].join(',')
 
 function isEnabled() {
-  return Boolean(window.NouTube?.getSettings?.()?.showDislikes)
+  return Boolean(window.MindTube?.getSettings?.()?.showDislikes)
 }
 
 function getVideoId() {
@@ -71,17 +71,17 @@ function ensureStyle() {
 function removeCounts() {
   document.querySelectorAll<HTMLElement>(`.${countClass}`).forEach((node) => {
     const button = node.closest<HTMLElement>('button')
-    if (button?.dataset.nouDislikeIconButton === 'true') {
+    if (button?.dataset.mindDislikeIconButton === 'true') {
       button.classList.add('ytSpecButtonShapeNextIconButton')
       button.classList.remove('ytSpecButtonShapeNextIconLeading')
-      delete button.dataset.nouDislikeIconButton
+      delete button.dataset.mindDislikeIconButton
     }
-    const originalText = node.dataset.nouOriginalText
-    if (originalText != null && node.dataset.nouReused === 'true') {
+    const originalText = node.dataset.mindOriginalText
+    if (originalText != null && node.dataset.mindReused === 'true') {
       node.textContent = originalText
       node.classList.remove(countClass)
-      delete node.dataset.nouOriginalText
-      delete node.dataset.nouReused
+      delete node.dataset.mindOriginalText
+      delete node.dataset.mindReused
       return
     }
     node.remove()
@@ -156,8 +156,8 @@ function renderCount(count: string) {
     if (!node) {
       node = Array.from(button.querySelectorAll<HTMLElement>(labelSelector)).find(isVisible) || null
       if (node) {
-        node.dataset.nouOriginalText = node.textContent || ''
-        node.dataset.nouReused = 'true'
+        node.dataset.mindOriginalText = node.textContent || ''
+        node.dataset.mindReused = 'true'
         node.classList.add(countClass)
       } else {
         node = document.createElement('div')
@@ -165,7 +165,7 @@ function renderCount(count: string) {
         const feedback = button.querySelector('yt-touch-feedback-shape')
         button.insertBefore(node, feedback || null)
         if (button.classList.contains('ytSpecButtonShapeNextIconButton')) {
-          button.dataset.nouDislikeIconButton = 'true'
+          button.dataset.mindDislikeIconButton = 'true'
           button.classList.remove('ytSpecButtonShapeNextIconButton')
           button.classList.add('ytSpecButtonShapeNextIconLeading')
         }
@@ -230,13 +230,13 @@ async function updateDislikes() {
       renderCount(count)
     }
   } catch (error) {
-    console.warn('NouScript dislikes:', error)
+    console.warn('MindScript dislikes:', error)
   }
 }
 
 export function installDislikeCount() {
   updateDislikes()
-  window.addEventListener(noutubeSettingsEvent, updateDislikes)
+  window.addEventListener(mindtubeSettingsEvent, updateDislikes)
   for (const name of ['yt-navigate-finish', 'state-navigateend', 'popstate']) {
     window.addEventListener(name, updateDislikes)
     document.addEventListener(name, updateDislikes)

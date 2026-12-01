@@ -49,7 +49,7 @@ function appendText(element: HTMLElement, text: any) {
     const emoji = run.emoji
     if (emoji) {
       const image = document.createElement('img')
-      image.className = '_nou_replay_emoji'
+      image.className = '_mind_replay_emoji'
       image.alt = emoji.image?.accessibility?.accessibilityData?.label || emoji.shortcuts?.[0] || emoji.emojiId || ''
       const src = chatReplayImageUrl(emoji.image?.thumbnails?.[0]?.url)
       if (src) {
@@ -64,11 +64,11 @@ function appendText(element: HTMLElement, text: any) {
 
 function renderMessage(message: ReplayMessage) {
   const row = document.createElement('article')
-  row.className = '_nou_replay_message'
+  row.className = '_mind_replay_message'
   const photo = chatReplayImageUrl(message.authorPhoto?.thumbnails?.[0]?.url)
   if (photo) {
     const image = document.createElement('img')
-    image.className = '_nou_replay_avatar'
+    image.className = '_mind_replay_avatar'
     image.src = photo
     image.alt = ''
     row.append(image)
@@ -86,7 +86,7 @@ function renderMessage(message: ReplayMessage) {
   const sticker = chatReplayImageUrl(message.sticker?.thumbnails?.at(-1)?.url)
   if (sticker) {
     const image = document.createElement('img')
-    image.className = '_nou_replay_sticker'
+    image.className = '_mind_replay_sticker'
     image.src = sticker
     image.alt = message.sticker?.accessibility?.accessibilityData?.label || 'Paid sticker'
     body.append(image)
@@ -97,21 +97,21 @@ function renderMessage(message: ReplayMessage) {
 
 export function mountChatReplay(container: Element, videoId: string, initialContinuation: string) {
   const panel = document.createElement('section')
-  panel.className = '_nou_replay_panel'
+  panel.className = '_mind_replay_panel'
   const header = document.createElement('header')
   const title = document.createElement('span')
   title.textContent = 'Chat replay'
   header.append(title)
-  const close = container.querySelector('._nou_livechat_close')
+  const close = container.querySelector('._mind_livechat_close')
   if (close) header.append(close)
   const status = document.createElement('p')
   status.textContent = 'Loading...'
   const retry = document.createElement('button')
-  retry.className = '_nou_replay_retry'
+  retry.className = '_mind_replay_retry'
   retry.textContent = 'Retry'
   retry.hidden = true
   const list = document.createElement('section')
-  list.className = '_nou_replay_messages'
+  list.className = '_mind_replay_messages'
   list.setAttribute('aria-label', 'Chat replay messages')
   panel.append(header, status, retry, list)
   container.prepend(panel)
