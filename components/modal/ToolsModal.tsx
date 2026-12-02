@@ -149,7 +149,7 @@ export const ToolsModal = () => {
       scrollToDownloadsRef.current = true
     }
 
-    mainClient.downloadVideo(targetUrl, formatId, effectiveDownloadPath, !isIos && useCookies).catch((err) => {
+    mainClient.downloadVideo(targetUrl, formatId, effectiveDownloadPath, !isIos && useCookies).catch((err: unknown) => {
       // Setup and bridge failures can reject before any progress event arrives.
       // Keep a more detailed error already reported by the downloader.
       failDownload(targetUrl, err instanceof Error ? err.message : t('modals.downloadFailed'))

@@ -190,7 +190,7 @@ export const SettingsTree = forwardRef<
     let active = true
     mainClient
       .isUpdateSupported()
-      .then((supported) => {
+      .then((supported: boolean) => {
         if (active) setUpdateSupported(supported)
       })
       .catch(() => {

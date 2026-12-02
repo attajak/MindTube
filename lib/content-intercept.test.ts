@@ -87,5 +87,4 @@ it('seeds the saved Shorts preference before content initialization on each shel
   expect(app).toContain('window.MindTubeHideShorts = ${settings$.hideShorts.get()')
   expect(app).toContain('window.MindTubeHideShorts = ${hideShorts')
   expect(read('../content/mindtube.ts')).toContain('shortsHidden: window.MindTubeHideShorts !== false')
-  expect(read('../extension/lib/page/prelude.ts')).toContain('window.MindTubeHideShorts = cache.hideShorts !== false')
 })

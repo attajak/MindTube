@@ -2,7 +2,10 @@ import MindTubeViewModule from '@/modules/mind-tube-view'
 import { StorageAccessFramework } from 'expo-file-system/legacy'
 import { isAndroid } from './utils'
 import { settings$ } from '@/states/settings'
-import type { UpdateCheckResult } from '../desktop/src/main/lib/auto-update'
+export type UpdateCheckResult =
+  | { status: 'available'; version: string }
+  | { status: 'not-available' }
+  | { status: 'error'; message?: string }
 import type { TaskbarControlsState } from './taskbar-controls'
 
 export type FormatOption = {
@@ -39,6 +42,16 @@ export interface MainClient {
   discordLogin(): Promise<{ loggedIn: boolean }>
   discordLogout(): Promise<void> | void
   getDiscordStatus(): Promise<{ loggedIn: boolean }> | { loggedIn: boolean }
+  setDiscordPlayback(data: unknown): Promise<void>
+  setDiscordPresence(enabled: boolean): Promise<void>
+  setProxy(proxy: {
+    enabled: boolean
+    type: string
+    host: string
+    port: string
+    username: string
+    password: string
+  }): Promise<void>
   setTaskbarControls(state: TaskbarControlsState): Promise<void> | void
 }
 
@@ -137,5 +150,8 @@ export const mainClient: MainClient = {
   async getDiscordStatus() {
     return nativeModule.getDiscordStatus?.() ?? { loggedIn: false }
   },
+  async setDiscordPlayback() {},
+  async setDiscordPresence() {},
+  async setProxy() {},
   async setTaskbarControls() {},
 }

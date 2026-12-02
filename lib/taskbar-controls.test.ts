@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import './i18n'
+import { mainClient } from '@/lib/main-client'
 import { tabs$ } from '@/states/tabs'
 import { queue$ } from '@/states/queue'
 import {
@@ -134,7 +135,7 @@ describe('resolveTaskbarTarget', () => {
 
 describe('taskbarControls actions', () => {
   const originalWindow = (globalThis as any).window
-  const ipcInvoke = mock(async () => {})
+  const setTaskbarControlsSpy = spyOn(mainClient, 'setTaskbarControls')
   const executed: string[] = []
   let canGoBack = true
   const goBack = mock(() => {})
@@ -148,8 +149,7 @@ describe('taskbarControls actions', () => {
   }
 
   beforeEach(() => {
-    ;(globalThis as any).window = { electron: { ipcRenderer: { invoke: ipcInvoke } } }
-    ipcInvoke.mockClear()
+    setTaskbarControlsSpy.mockClear()
     executed.length = 0
     canGoBack = true
     goBack.mockClear()
@@ -236,7 +236,7 @@ describe('taskbarControls actions', () => {
 
   test('sends localized tooltip labels with setTaskbarControls', () => {
     taskbarControls.setTabUrl('tab-prev-test', 'https://www.youtube.com/watch?v=videoA')
-    expect(ipcInvoke).toHaveBeenLastCalledWith('channel:main', 'setTaskbarControls', {
+    expect(setTaskbarControlsSpy).toHaveBeenLastCalledWith({
       enabled: true,
       playing: false,
       labels: {

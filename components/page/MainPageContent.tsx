@@ -16,7 +16,7 @@ import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
 import { clsx, isAndroid, isIos, isWeb, nIf } from '@/lib/utils'
-import type { WebviewTag } from 'electron'
+type WebviewTag = any
 import { MindHeader } from '../header/MindHeader'
 import { WebviewContainer } from './webview-container'
 import { PageLoadError } from './PageLoadError'

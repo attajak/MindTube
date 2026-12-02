@@ -1,5 +1,3 @@
-import type { ElectronAPI } from '@electron-toolkit/preload'
-
 interface MindTubeI {
   onMessage: (payload: string) => void
   notify: (title: string, author: string, seconds: number, thumbnail: string) => void
@@ -36,6 +34,6 @@ declare global {
     MindTubeFsIntent?: number
     MindTube: any
     trustedTypes: any
-    electron: ElectronAPI
+    electron?: any
   }
 }

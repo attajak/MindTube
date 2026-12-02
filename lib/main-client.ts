@@ -1,28 +1,53 @@
-import { MAIN_CHANNEL } from '../desktop/src/main/ipc/constants'
-import type { MainInterface } from '../desktop/src/main/ipc/main'
+import type { FormatOption, MainClient, UpdateCheckResult } from './main-client.native'
 
-export type FormatOption = {
-  formatId: string
-  label: string
-  description: string
-  advanced?: boolean
-  // Video-independent descriptor of what the option is, used to match a pinned format
-  // against the options of the next video. Absent on the curated options, which have
-  // stable format ids of their own.
-  kind?: 'video' | 'audio'
-  height?: number
-  fps?: number
-  codec?: string
-}
+export type { FormatOption, MainClient, UpdateCheckResult }
 
-type Asyncify<T> = {
-  [K in keyof T]: T[K] extends (...args: infer Args) => infer Result ? (...args: Args) => Promise<Awaited<Result>> : never
-}
-
-export type MainClient = Asyncify<MainInterface>
-
-export const mainClient = new Proxy({} as MainClient, {
-  get(_target, name) {
-    return async (...args: any[]) => window.electron.ipcRenderer.invoke(MAIN_CHANNEL, name, ...args)
+export const mainClient: MainClient = {
+  async clearData() {},
+  async toggleInterception() {},
+  async listFormats() {
+    return { title: '', formats: [] }
   },
-})
+  async downloadVideo() {
+    throw new Error('Downloads are only supported on native builds')
+  },
+  async getDownloadsPath() {
+    return ''
+  },
+  async selectFolder() {
+    return null
+  },
+  async openFolder() {},
+  async openFile() {},
+  async updateYtDlp() {},
+  async fetchFeed(url: string) {
+    const res = await fetch(url)
+    return {
+      ok: res.ok,
+      status: res.status,
+      statusText: res.statusText,
+      body: await res.text(),
+    }
+  },
+  async setCookie() {},
+  async setBlocklist() {},
+  async setBlockAds() {},
+  async isUpdateSupported() {
+    return false
+  },
+  async checkForUpdate() {
+    return { status: 'not-available' }
+  },
+  async quitAndInstall() {},
+  async discordLogin() {
+    return { loggedIn: false }
+  },
+  async discordLogout() {},
+  getDiscordStatus() {
+    return { loggedIn: false }
+  },
+  async setDiscordPlayback() {},
+  async setDiscordPresence() {},
+  async setProxy() {},
+  async setTaskbarControls() {},
+}
