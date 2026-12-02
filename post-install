@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# This is a file called "post-install" in the root of the project
+
+# Bundle
+bun run bundle
+
+if [[ "$EAS_BUILD_PLATFORM" == "android" ]]; then
+  echo "Run commands for Android builds here"
+elif [[ "$EAS_BUILD_PLATFORM" == "ios" ]]; then
+  echo "Run commands for iOS builds here"
+fi

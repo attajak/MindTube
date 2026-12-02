@@ -6,13 +6,26 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "environment": "development",
+      "extends": "preview",
+      "android": {
+	"gradleCommand": ":app:assembleFullDebug"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "environment": "preview",
+      "distribution": "internal",
+      "credentialsSource": "remote",
+      "bun": "1.4.5",
+      "node": "24.22.3",
+      "android": {
+	"gradleCommand": ":app:assembleFullRelease"
+      }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "environment": "production",
+      "extends": "preview"
     }
   },
   "submit": {
