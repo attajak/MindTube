@@ -38,9 +38,10 @@ android {
     full {
       dimension "distribution"
     }
-    foss {
-      dimension "distribution"
-    }
+    // Temporarily disabled; uncomment to re-enable the FOSS flavor.
+    // foss {
+    //   dimension "distribution"
+    // }
   }
   defaultConfig {
     versionCode 1

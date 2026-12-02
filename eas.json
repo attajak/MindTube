@@ -6,25 +6,13 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal",
-      "android": {
-        "gradleCommand": ":assembleFullDebug"
-      },
-      "bun": "1.4.5"
+      "distribution": "internal"
     },
     "preview": {
-      "distribution": "internal",
-      "android": {
-	"gradleCommand": ":assembleFullDebug"
-      },
-      "bun": "1.4.5"
+      "distribution": "internal"
     },
     "production": {
-      "autoIncrement": true,
-      "android": {
-        "gradleCommand": ":assembleFullRelease"
-      },
-      "bun": "1.4.5"
+      "autoIncrement": true
     }
   },
   "submit": {

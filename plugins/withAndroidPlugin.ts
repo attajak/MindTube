@@ -240,9 +240,10 @@ android {
         full {
             dimension "distribution"
         }
-        foss {
-            dimension "distribution"
-        }
+        // Temporarily disabled; uncomment to re-enable the FOSS flavor.
+        // foss {
+        //     dimension "distribution"
+        // }
     }`,
       )
       .replace('zh-Hans', 'b+zh+Hans')
@@ -263,7 +264,7 @@ android {
         abi {
             reset()
             enable true
-            universalApk false
+            universalApk true
             include project.ext.abiCodes.keySet() as String[]
         }
     }
