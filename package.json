@@ -16,8 +16,10 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "postinstall": "bun run bundle",
-    "prebuild": "bun run bundle && expo prebuild -p android --clean --no-install",
-    "eas:build:preview": "bunx eas-cli build -p android -e preview",
+    "prebuild": "bun run bundle && bun expo prebuild",
+    "prebuild-android": "bun bundle && bun prebuild -- -p android --clean --no-install",
+    "eas-build": "bunx eas-cli@latest build -p android",
+    "eas-build-preview": "bun eas-build -- -e preview",
     "eas-build-post-install": "bun run bundle"
   },
   "dependencies": {
