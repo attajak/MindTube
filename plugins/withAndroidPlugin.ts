@@ -264,7 +264,7 @@ android {
         abi {
             reset()
             enable true
-            universalApk true
+            universalApk false
             include project.ext.abiCodes.keySet() as String[]
         }
     }
