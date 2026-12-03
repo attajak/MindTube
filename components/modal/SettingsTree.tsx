@@ -29,12 +29,10 @@ import { useTwColor } from '@/lib/theme'
 import { FAQ_URL } from '@/lib/help'
 import { SettingsScrollContext, useSettingsScrollView } from './settings-scroll'
 
-const repo = 'https://github.com/nonbili/MindTube'
+const repo = 'https://github.com/attajak/MindTube'
 const donateLinks = [
-  { label: 'GitHub Sponsors', detail: 'github.com/sponsors/rnons', url: 'https://github.com/sponsors/rnons' },
-  { label: 'Liberapay', detail: 'liberapay.com/rnons', url: 'https://liberapay.com/rnons' },
-  { label: 'PayPal', detail: 'paypal.me/nonbili', url: 'https://paypal.me/nonbili' },
-  { label: 'Stripe', detail: 'donate.stripe.com', url: 'https://donate.stripe.com/cNiaEXbunbcS0oTa9P48000' },
+  { label: 'GitHub Sponsors', detail: 'github.com/sponsors/attajak', url: 'https://github.com/sponsors/attajak' },
+  { label: 'PayPal', detail: 'paypal.me/attajak', url: 'https://paypal.me/attajak' },
 ]
 export const surfaceCls =
   'overflow-hidden rounded-[24px] bg-white dark:bg-zinc-900'

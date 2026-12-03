@@ -5,7 +5,7 @@ import { createLogger } from '@/lib/log'
 import { isIos } from '@/lib/utils'
 import { auth$ } from '@/states/auth'
 
-export const IOS_SYNC_PRODUCT_ID = 'com.mindtube.app.sync'
+export const IOS_SYNC_PRODUCT_ID = 'com.attajak.mindtube.sync'
 
 const logger = createLogger('ios-billing')
 const delivering = new Map<string, Promise<void>>()

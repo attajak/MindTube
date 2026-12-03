@@ -25,7 +25,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
     userInterfaceStyle: 'automatic',
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'com.mindtube.app',
+      bundleIdentifier: 'com.attajak.mindtube',
       // Pinned so new builds stay on the same TestFlight version; review may still be required.
       version: iosVersion,
       buildNumber,
@@ -46,7 +46,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
         backgroundColor: '#ffffff',
       },
       predictiveBackGestureEnabled: false,
-      package: 'com.mindtube.app',
+      package: 'com.attajak.mindtube',
       intentFilters,
     },
     web: {
@@ -80,14 +80,14 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       [
         'expo-localization',
         {
-          supportedLocales: ['en', 'de', 'es', 'fr', 'gl', 'id', 'it', 'ja', 'pl', 'pt', 'pt-BR', 'ru', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant'],
+          supportedLocales: ['en', 'de', 'es', 'fr', 'gl', 'id', 'it', 'ja', 'pl', 'pt', 'pt-BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant'],
         },
       ],
       [
         'expo-sharing',
         {
           // No ios entry: the share extension needs the app group
-          // group.com.mindtube.app registered with the Apple team before it
+          // group.com.attajak.mindtube registered with the Apple team before it
           // can be signed. Until then lib/incoming-share.ios.ts stands in.
           android: {
             enabled: true,

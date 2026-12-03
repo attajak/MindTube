@@ -13,7 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 // brings in Firebase. Tapping one launches MindTube with EXTRA_FEED, which the module turns into
 // a feedNotificationOpened event.
 object MindNotifications {
-  const val EXTRA_FEED = "com.mindtube.app.FEED_NOTIFICATION"
+  const val EXTRA_FEED = "com.attajak.mindtube.FEED_NOTIFICATION"
 
   fun areEnabled(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 

@@ -4,11 +4,11 @@ Instructions for coding agents working in **MindTube**.
 
 ## Project Overview
 
-MindTube is an Expo (SDK 58) / React Native (`0.88.1`) app forked from MindTube. It wraps `m.youtube.com` and `music.youtube.com` in a custom native WebView, injects browser scripts for ad blocking, playback controls, SponsorBlock, and UI customization, and provides local library, history, feed reader, and download features.
+MindTube is an Expo (SDK 58) / React Native (`0.88.1`) app forked from NouTube. It wraps `m.youtube.com` and `music.youtube.com` in a custom native WebView, injects browser scripts for ad blocking, playback controls, SponsorBlock, and UI customization, and provides local library, history, feed reader, and download features.
 
 - **App Name:** `MindTube`
 - **Slug / URL Scheme:** `mindtube` (`mindtube://`, `mindtube:auth`)
-- **Bundle / Package ID:** `com.mindtube.app` (configured in `app.config.ts`)
+- **Bundle / Package ID:** `com.attajak.mindtube` (configured in `app.config.ts`)
 - **Entry Point:** `index.js` (registers `lib/i18n`, `lib/feed-notifications`, then `expo-router/entry`)
 
 ## Tech Stack
@@ -49,9 +49,15 @@ bun run dev
 # Start Expo dev server
 bun start
 
+# Prebuild native Android project
+bun run prebuild
+
 # Run native builds (requires Android SDK / Xcode)
 bun run android
 bun run ios
+
+# Build Android preview with EAS
+bun run eas:build:preview
 
 # Verify Expo config
 bunx expo config --type public
@@ -67,7 +73,8 @@ bunx tsc --noEmit
 ## Conventions & Gotchas
 
 - **Injected script bundle:** `assets/scripts/main.bjs` is gitignored and loaded by Metro as a `.bjs` asset (`metro.config.js`). Always run `bun run bundle` after modifying files in `content/`.
-- **App identity & internal bridge names:** Both user-facing branding (`MindTube`, `mindtube://`, `mindtube:auth`, `com.mindtube.app`) and internal WebView/native bridge identifiers (`window.MindTube`, `MindTubeViewModule`, `mind:settings`, `--mind-*` CSS variables, `modules/mind-tube-view`, `modules/mind-billing`) use MindTube naming — keep both sides of the bridge consistent.
+- **App identity & internal bridge names:** Both user-facing branding (`MindTube`, `mindtube://`, `mindtube:auth`, `com.attajak.mindtube`) and internal WebView/native bridge identifiers (`window.MindTube`, `MindTubeViewModule`, `mind:settings`, `--mind-*` CSS variables, `modules/mind-tube-view`, `modules/mind-billing`) use MindTube naming — keep both sides of the bridge consistent.
 - **Platform-specific files:** Native vs. web/desktop code is split using `.native.ts(x)`, `.android.tsx`, and `.ios.ts` extensions.
 - **Omitted upstream workspaces:** Unlike upstream NouTube, `MindTube` does not include `desktop/`, `extension/`, `flatpak/`, or `fastlane/`. Non-native fallback files (`lib/main-client.ts`, `components/menu/MindMenu.tsx`, `components/menu/TabContextMenu.tsx`, `lib/toast.ts`, `content/types.ts`) use local mobile-safe stubs/types with no `../desktop`, `electron`, or desktop-UI dependencies.
+- **Android flavors:** `plugins/withAndroidPlugin.ts` and `modules/mind-tube-view/android/build.gradle` define `full` (with Google ML Kit translation) and `foss` (without ML Kit) under `flavorDimensions "distribution"`. `bun run android` targets `fullDebug`.
 - **Testing:** `bunfig.toml` preloads `test/setup.ts` to stub `react-native` and `react-native-mmkv` for `bun test`.

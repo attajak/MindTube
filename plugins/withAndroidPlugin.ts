@@ -240,10 +240,9 @@ android {
         full {
             dimension "distribution"
         }
-        // Temporarily disabled; uncomment to re-enable the FOSS flavor.
-        // foss {
-        //     dimension "distribution"
-        // }
+        foss {
+            dimension "distribution"
+        }
     }`,
       )
       .replace('zh-Hans', 'b+zh+Hans')

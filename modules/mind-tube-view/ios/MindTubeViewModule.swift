@@ -18,7 +18,7 @@ public final class MindTubeViewModule: Module {
   private var sleepTimer: Timer?
   private var sleepTimerEndsAt: Date?
   private var localeStrings: [String: String] = [:]
-  private let downloadQueue = DispatchQueue(label: "com.mindtube.app.download")
+  private let downloadQueue = DispatchQueue(label: "com.attajak.mindtube.download")
 
   private func downloadsDirectory() throws -> URL {
     let caches = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask,
