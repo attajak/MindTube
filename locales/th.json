@@ -41,7 +41,8 @@
     "updateYtDlp": "อัปเดต yt-dlp",
     "updating": "กำลังอัปเดต...",
     "ytDlpUpdated": "yt-dlp เป็นเวอร์ชันล่าสุดแล้ว",
-    "retry": "ลองใหม่"
+    "retry": "ลองใหม่",
+    "paste": "วาง"
   },
   "library": {
     "videos": "วิดีโอ",
@@ -118,7 +119,13 @@
     "playbackQuality": "คุณภาพการเล่น",
     "sharePageUrl": "URL ของหน้า",
     "shareVideoUrl": "URL ของวิดีโอ",
-    "shareIncludePosition": "รวมตำแหน่งเวลาปัจจุบัน"
+    "shareIncludePosition": "รวมตำแหน่งเวลาปัจจุบัน",
+    "savedToFolder": "บันทึกไปยัง {{folder}}",
+    "cookiesOn": "ใช้คุกกี้",
+    "cookiesOff": "ไม่ใช้คุกกี้",
+    "downloadingCount_one": "กำลังดาวน์โหลด {{count}} รายการ · {{progress}}%",
+    "downloadingCount_other": "กำลังดาวน์โหลด {{count}} รายการ · {{progress}}%",
+    "noUrlInClipboard": "ไม่พบลิงก์ในคลิปบอร์ด"
   },
   "update": {
     "check": "ตรวจสอบอัปเดต",
@@ -188,7 +195,8 @@
     "emptyTitleWaiting": "กำลังรออัปเดตฟีด",
     "emptyBodyWaiting": "ช่องที่บันทึกไว้ของคุณพร้อมแล้ว เปิดแอปค้างไว้สักครู่หรือกลับมาเปิดใหม่ภายหลัง แล้ววิดีโอที่อัปโหลดล่าสุดจะปรากฏที่นี่",
     "removeTitle": "ลบ {{title}}?",
-    "removeMessage": "การดำเนินการนี้จะลบช่องออกจากคลังและล้างวิดีโอในฟีดของช่องนี้"
+    "removeMessage": "การดำเนินการนี้จะลบช่องออกจากคลังและล้างวิดีโอในฟีดของช่องนี้",
+    "fetchToastPartial": "ไม่สามารถรีเฟรชบางช่องได้"
   },
   "settings": {
     "label": "การตั้งค่า",
@@ -256,7 +264,8 @@
       "queue": "คิว",
       "scripts": "สคริปต์ที่ปักหมุด",
       "moveUp": "เลื่อนขึ้น",
-      "moveDown": "เลื่อนลง"
+      "moveDown": "เลื่อนลง",
+      "loop": "เล่นวนซ้ำ"
     },
     "showHomeButtonInHeader": "แสดงปุ่มหน้าแรกบนแถบเครื่องมือ",
     "showBackButtonInHeader": "แสดงปุ่มย้อนกลับบนแถบเครื่องมือ",
@@ -269,7 +278,7 @@
     "mediaNotificationButtons": "ปุ่มบนการแจ้งเตือนสื่อ",
     "showMediaNotificationPrevButton": "แสดงปุ่มก่อนหน้า",
     "showMediaNotificationNextButton": "แสดงปุ่มถัดไป",
-    "showMediaNotificationRewindButton": "แสดงปุ่มย้อนกลับ",
+    "showMediaNotificationRewindButton": "แสดงปุ่มกรอย้อนกลับ",
     "showMediaNotificationForwardButton": "แสดงปุ่มกรอไปข้างหน้า",
     "showMediaNotificationSpeedButton": "แสดงปุ่มความเร็วในการเล่น",
     "showMediaNotificationCloseButton": "แสดงปุ่มปิด",
@@ -460,7 +469,13 @@
     "preferencesComments": "ความคิดเห็น",
     "sidebar": "แถบด้านข้าง",
     "preferencesYouTubeHint": "ค่ากำหนดของ YouTube",
-    "preferencesMindTubeHint": "ค่ากำหนดของ MindTube"
+    "preferencesMindTubeHint": "ค่ากำหนดของ MindTube",
+    "openQueueOnLaunch": "เปิดคิวเมื่อเริ่มแอป",
+    "openQueueOnLaunchHint": "เล่นคิวต่อจากจุดที่ค้างไว้โดยอัตโนมัติเมื่อเปิดแอป",
+    "showLoopButtonInHeader": "แสดงปุ่มเล่นวนซ้ำบนแถบเครื่องมือ",
+    "showDownloadButtonInHeader": "แสดงปุ่มดาวน์โหลดบนแถบเครื่องมือ",
+    "lockScreenButtons": "ปุ่มบนหน้าจอล็อก",
+    "lockScreenButtonsHint": "หน้าจอล็อกมีปุ่มหนึ่งปุ่มในแต่ละด้านของปุ่มเล่น ปุ่มกรอย้อนกลับและกรอไปข้างหน้าจะใช้ตำแหน่งนั้นเมื่อเปิดอยู่ ปิดเพื่อแสดงปุ่มก่อนหน้าและถัดไปแทน"
   },
   "native": {
     "format_bestQuality": "คุณภาพดีที่สุด",

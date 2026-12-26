@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, ScrollView, useColorScheme, useWindowDimensions, View } from 'react-native'
+import { ActivityIndicator, I18nManager, Pressable, ScrollView, useColorScheme, useWindowDimensions, View } from 'react-native'
 import { useValue } from '@legendapp/state/react'
 import { settings$ } from '@/states/settings'
 import { colors } from '@/lib/colors'
@@ -47,6 +47,8 @@ import {
 import { navigateHistory } from '@/lib/history-navigation'
 import { togglePictureInPicture } from '@/lib/picture-in-picture'
 import { useTwColor } from '@/lib/theme'
+import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
+import { useToolbarBesideWindowControls } from '@/lib/hooks/useToolbarBesideWindowControls'
 
 const getTabLabel = (tab: { title?: string; pageUrl?: string; url?: string }) => {
   if (tab.title) {
@@ -106,6 +108,9 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
   const showStarButtonInHeader = useValue(settings$.showStarButtonInHeader)
   const showQueueButtonInHeader = useValue(settings$.showQueueButtonInHeader)
   const showScriptsButtonInHeader = useValue(settings$.showScriptsButtonInHeader)
+  const showLoopButtonInHeader = useValue(settings$.showLoopButtonInHeader)
+  const showDownloadButtonInHeader = useValue(settings$.showDownloadButtonInHeader)
+  const loopVideo = useValue(settings$.loopVideo)
   const toolbarButtonOrder = useValue(settings$.toolbarButtonOrder)
   const toolbarMenuButtons = useValue(settings$.toolbarMenuButtons)
   const { width, height: windowHeight } = useWindowDimensions()
@@ -206,6 +211,20 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
     }
   }
 
+  const windowControls = useWindowControlsInsets()
+  const toolbarBesideControls = useToolbarBesideWindowControls()
+  // Beside the iPadOS window controls the bar slides clear of them; otherwise the
+  // root layout starts the page below them instead. UIKit reports physical edges,
+  // and React Native swaps left and right in RTL.
+  const swapEdges = I18nManager.isRTL && I18nManager.getConstants().doLeftAndRightSwapInRTL
+  const windowControlsPadding =
+    toolbarBesideControls && (windowControls.left > 0 || windowControls.right > 0)
+      ? {
+          paddingLeft: 8 + (swapEdges ? windowControls.right : windowControls.left),
+          paddingRight: 8 + (swapEdges ? windowControls.left : windowControls.right),
+        }
+      : null
+
   const { Root, style: animatedStyle } = useHeaderAnimation({
     autoHideHeader,
     doubleTapToToggleHeader: isAndroid && doubleTapToToggleHeader,
@@ -225,9 +244,13 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
   // Only Android has switches for these, so only Android hides them.
   const showQueueButton = !isYTMusic && queueSize > 0 && (!isAndroid || showQueueButtonInHeader)
   const showScriptsButton = pinnedScripts.length > 0 && (!isAndroid || showScriptsButtonInHeader)
+  // YouTube Music has its own repeat button. Like the sleep timer, an active
+  // loop keeps its button, so it can always be switched off.
+  const showLoopButton = !isYTMusic && pageType?.type === 'watch' && (loopVideo || showLoopButtonInHeader)
   const showMenuButton = (id: ToolbarButtonId) => isAndroid && (toolbarMenuButtons as string[]).includes(id)
   // A Tools button the user placed takes over the download button, so there is only one.
   const showDownloadButton =
+    showDownloadButtonInHeader &&
     !showMenuButton('tools') &&
     (!isIos || 'downloadVideo' in MindTubeViewModule) &&
     (pageType?.type === 'watch' || hasDownloads)
@@ -271,6 +294,7 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
   const playbackButtonShown: Record<PlaybackToolbarButtonId, boolean> = {
     speed: showPlaybackSpeedControl,
     quality: showPlaybackQualityControl,
+    loop: showLoopButton,
     'sleep-timer': showSleepTimerButton,
     queue: showQueueButton,
     scripts: showScriptsButton,
@@ -363,6 +387,16 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
       ) : (
         renderPill(playbackQualityLabel, () => ui$.playbackQualityModalOpen.set(true))
       ),
+    loop: () => (
+      <MaterialButton
+        name={loopVideo ? 'repeat-one' : 'repeat'}
+        color={loopVideo ? tw('blue-400') : headerControlColor}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: loopVideo }}
+        accessibilityLabel={getToolbarButtonLabel('loop')}
+        onPress={() => settings$.loopVideo.set(!loopVideo)}
+      />
+    ),
     'sleep-timer': () => (
       <MaterialButton
         name="bedtime"
@@ -403,7 +437,7 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
 
   return (
     <Root
-      style={animatedStyle}
+      style={[animatedStyle, windowControlsPadding]}
       onLayout={(e) => ui$.headerHeight.set(e.nativeEvent.layout.height)}
       className={clsx(
         'bg-zinc-100 dark:bg-zinc-800 flex-row justify-between px-2 py-1',
@@ -469,7 +503,10 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
                 disabled={!canGoForward}
                 onPress={goForward}
               />
-              {nIf(showReloadButtonInHeader, <MaterialButton color={headerControlColor} name="refresh" onPress={reloadPage} />)}
+              {nIf(
+                showReloadButtonInHeader,
+                <MaterialButton color={headerControlColor} name="refresh" onPress={reloadPage} />,
+              )}
             </>,
           )}
         </ScrollView>
@@ -514,35 +551,33 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
                       : []),
                   ]}
                 >
-                <div className="group relative shrink-0" title={getTabLabel(tab)}>
-                  <Pressable
-                    onPress={() => tabs$.setActiveTabIndex(index)}
-                    className={clsx(
-                      'h-9 w-9 items-center justify-center rounded-lg',
-                      active
-                        ? 'bg-white shadow-sm dark:bg-zinc-700'
-                        : 'hover:bg-zinc-200 dark:hover:bg-zinc-700/60',
-                    )}
-                  >
-                    {tab.isLoading ? (
-                      <ActivityIndicator size="small" color={headerControlColor} />
-                    ) : (
-                      <TabFavicon tab={tab} color={headerControlColor} />
-                    )}
-                  </Pressable>
-                  {tabs.length > 1 && (
-                    <div
-                      title={t('menus.close', 'Close')}
-                      className="absolute -right-1 -top-1 hidden h-4 w-4 items-center justify-center rounded-full bg-zinc-300 group-hover:flex dark:bg-zinc-600"
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        tabs$.closeTab(index)
-                      }}
+                  <div className="group relative shrink-0" title={getTabLabel(tab)}>
+                    <Pressable
+                      onPress={() => tabs$.setActiveTabIndex(index)}
+                      className={clsx(
+                        'h-9 w-9 items-center justify-center rounded-lg',
+                        active ? 'bg-white shadow-sm dark:bg-zinc-700' : 'hover:bg-zinc-200 dark:hover:bg-zinc-700/60',
+                      )}
                     >
-                      <MaterialIcons name="close" size={10} color={headerControlColor} />
-                    </div>
-                  )}
-                </div>
+                      {tab.isLoading ? (
+                        <ActivityIndicator size="small" color={headerControlColor} />
+                      ) : (
+                        <TabFavicon tab={tab} color={headerControlColor} />
+                      )}
+                    </Pressable>
+                    {tabs.length > 1 && (
+                      <div
+                        title={t('menus.close', 'Close')}
+                        className="absolute -right-1 -top-1 hidden h-4 w-4 items-center justify-center rounded-full bg-zinc-300 group-hover:flex dark:bg-zinc-600"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          tabs$.closeTab(index)
+                        }}
+                      >
+                        <MaterialIcons name="close" size={10} color={headerControlColor} />
+                      </div>
+                    )}
+                  </div>
                 </TabContextMenu>
               )
             })}
@@ -592,12 +627,24 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
         {nIf(trailingPlaybackButtonIds.includes('scripts'), playbackButtons.scripts())}
         <MindMenu
           trigger={
-            isWeb ? <MaterialButton color={headerControlColor} name="more-vert" /> : isIos ? 'ellipsis' : 'filled.MoreVert'
+            isWeb ? (
+              <MaterialButton color={headerControlColor} name="more-vert" />
+            ) : isIos ? (
+              'ellipsis'
+            ) : (
+              'filled.MoreVert'
+            )
           }
           items={[
             {
               label: isYTMusic ? 'YouTube' : 'YouTube Music',
-              icon: <MaterialIcons name={isYTMusic ? 'video-library' : 'library-music'} size={18} color={headerControlColor} />,
+              icon: (
+                <MaterialIcons
+                  name={isYTMusic ? 'video-library' : 'library-music'}
+                  size={18}
+                  color={headerControlColor}
+                />
+              ),
               systemImage: isYTMusic ? 'play.rectangle.stack' : 'music.note.house',
               handler: onToggleHome,
             },
@@ -665,10 +712,7 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
                         )}
                       >
                         <MindText
-                          className={clsx(
-                            'text-[11px] font-medium',
-                            desktopMode ? 'text-indigo-200' : 'text-zinc-400',
-                          )}
+                          className={clsx('text-[11px] font-medium', desktopMode ? 'text-indigo-200' : 'text-zinc-400')}
                         >
                           {desktopMode ? t('menus.on') : t('menus.off')}
                         </MindText>
@@ -697,9 +741,7 @@ export const MindHeader: React.FC<{ getMindtube: () => any }> = ({ getMindtube }
                     label: t('menus.tools', 'Tools'),
                     icon: <MaterialIcons name="download" size={18} color={headerControlColor} />,
                     systemImage: 'arrow.down.circle',
-                    handler: () => {
-                      ui$.toolsModalOpen.set(true)
-                    },
+                    handler: openDownload,
                   },
                 ]),
             {

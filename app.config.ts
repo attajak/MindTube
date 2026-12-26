@@ -33,6 +33,8 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
         // The player keeps going with the screen off and on the lock screen.
         UIBackgroundModes: ['audio'],
         NSMicrophoneUsageDescription: 'Voice search on YouTube uses the microphone.',
+        // The webview's long-press "Save to Photos" on an image; without this key iOS kills the app.
+        NSPhotoLibraryAddUsageDescription: 'Images you choose to save from YouTube are added to your photo library.',
         // Only standard HTTPS, so builds skip the export compliance prompt.
         ITSAppUsesNonExemptEncryption: false,
       },
@@ -52,7 +54,7 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
     web: {
       bundler: 'metro',
       output: 'static',
-      favicon: './assets/images/favicon.png',
+      favicon: './assets/images/icon.png',
     },
     plugins: [
       './plugins/withAndroidPlugin.ts',
@@ -103,6 +105,11 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
     extra: {
       eas: {
         projectId: 'df251b7c-9921-4784-8772-5e3410c41526',
+      },
+      router: {
+        asyncRoutes: {
+          web: true,
+        }
       }
     }
   }

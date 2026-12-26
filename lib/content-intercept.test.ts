@@ -88,3 +88,44 @@ it('seeds the saved Shorts preference before content initialization on each shel
   expect(app).toContain('window.MindTubeHideShorts = ${hideShorts')
   expect(read('../content/mindtube.ts')).toContain('shortsHidden: window.MindTubeHideShorts !== false')
 })
+
+it('still filters when the page declared its data before the script ran', () => {
+  class FakeXHR {
+    get response() { return '' }
+    get responseText() { return '' }
+    open() {}
+    send() {}
+  }
+  const globals = ['window', 'location', 'XMLHttpRequest'] as const
+  const saved = globals.map((key) => Object.getOwnPropertyDescriptor(globalThis, key))
+  const originalFetch = globalThis.fetch
+  const originalError = console.error
+  const win: any = { MindTube: { getSettings: () => ({ blockAds: true }), shortsHidden: true } }
+  // What a top-level `var` leaves behind: writable, but not configurable.
+  const declare = (key: string, value: any) =>
+    Object.defineProperty(win, key, { value, writable: true, enumerable: true, configurable: false })
+  declare('ytInitialData', { contents: [{ shortsLockupViewModel: { entityId: 'short' } }] })
+  declare('ytInitialPlayerResponse', { adPlacements: [{}], videoDetails: { videoId: 'a' } })
+  declare(
+    'ytInitialReelWatchSequenceResponse',
+    JSON.stringify({ entries: [{ command: { reelWatchEndpoint: { adClientParams: { isAd: true } } } }] }),
+  )
+  const xhrOpen = FakeXHR.prototype.open
+  try {
+    console.error = () => {}
+    Object.assign(globalThis, { window: win, location: { origin: 'https://m.youtube.com' }, XMLHttpRequest: FakeXHR })
+    expect(() => intercept()).not.toThrow()
+    expect(win.ytInitialData.contents).toEqual([])
+    expect(win.ytInitialPlayerResponse).toEqual({ videoDetails: { videoId: 'a' } })
+    expect(JSON.parse(win.ytInitialReelWatchSequenceResponse).entries).toEqual([])
+    expect(win.fetch).toBeFunction()
+    expect(FakeXHR.prototype.open).not.toBe(xhrOpen)
+  } finally {
+    console.error = originalError
+    globals.forEach((key, i) => {
+      if (saved[i]) Object.defineProperty(globalThis, key, saved[i]!)
+      else delete (globalThis as any)[key]
+    })
+    globalThis.fetch = originalFetch
+  }
+})

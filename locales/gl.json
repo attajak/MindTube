@@ -41,7 +41,8 @@
     "updateYtDlp": "Actualizar yt-dlp",
     "updating": "Actualizando...",
     "ytDlpUpdated": "yt-dlp está actualizado",
-    "retry": "Tentar de novo"
+    "retry": "Tentar de novo",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Vídeos",
@@ -112,7 +113,13 @@
     "playbackQuality": "Calidade de reprodución",
     "sharePageUrl": "URL da páxina",
     "shareVideoUrl": "URL do vídeo",
-    "shareIncludePosition": "Incluír a posición actual"
+    "shareIncludePosition": "Incluír a posición actual",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "update": {
     "check": "Comprobe se hai actualizacións",
@@ -181,7 +188,8 @@
     "emptyTitleWaiting": "Agardando as actualizacións do feed",
     "emptyBodyWaiting": "As túas canles gardadas están listas. Mantén a aplicación aberta un anaco ou volve abrila máis tarde, e as subidas recentes aparecerán aquí.",
     "removeTitle": "Eliminar {{title}}?",
-    "removeMessage": "Isto elimina a canle da Biblioteca e borra os vídeos do seu feed."
+    "removeMessage": "Isto elimina a canle da Biblioteca e borra os vídeos do seu feed.",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "settings": {
     "label": "Configuración",
@@ -434,7 +442,16 @@
     "disableAutoplay": "Desactivar a reprodución automática",
     "disableAutoplayHint": "Mantén desactivada a opción de reprodución automática de YouTube para evitar que se reproduzan os seguintes vídeos recomendados. As colas e as listas de reprodución seguirán reproducíndose.",
     "forceLandscape": "Forzar a orientación horizontal",
-    "forceLandscapeDescription": "Mantén a aplicación en orientación horizontal nos teléfonos, mesmo cando a rotación automática estea desactivada. É posible que Android ignore isto nas tabletas e nos dispositivos pregables despregados."
+    "forceLandscapeDescription": "Mantén a aplicación en orientación horizontal nos teléfonos, mesmo cando a rotación automática estea desactivada. É posible que Android ignore isto nas tabletas e nos dispositivos pregables despregados.",
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "native": {
     "format_bestQuality": "Mellor calidade",

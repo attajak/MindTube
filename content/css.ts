@@ -1,6 +1,7 @@
 import { getEnabledUserStyleCss } from '../lib/user-styles'
 import { getCaptionCss } from './captions'
 import { mindtubeSettingsEvent, mindtubeUserStylesEvent } from './mindtube'
+import { whenRootReady } from './utils'
 
 const injectedStyleId = '_mind_injected_css'
 
@@ -727,7 +728,19 @@ export function injectCSS() {
   window.addEventListener(mindtubeUserStylesEvent, update)
 }
 
+let shortsStyleWanted = false
+
 export function hideShorts() {
+  shortsStyleWanted = true
+  // The app can ask before the page has a root to put the style in.
+  whenRootReady(() => {
+    if (shortsStyleWanted && !document.querySelector('style#mindtube-shorts')) {
+      addShortsStyle()
+    }
+  })
+}
+
+function addShortsStyle() {
   const style = document.createElement('style')
   style.id = 'mindtube-shorts'
   style.type = 'text/css'
@@ -744,9 +757,10 @@ ytm-video-with-context-renderer:has(a[href^='/shorts']) {
   display: none !important;
 }
 `
-  document.head.appendChild(style)
+  ;(document.head || document.documentElement).appendChild(style)
 }
 
 export function showShorts() {
+  shortsStyleWanted = false
   document.querySelector('style#mindtube-shorts')?.remove()
 }

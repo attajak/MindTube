@@ -46,11 +46,20 @@ public final class MindTubeViewModule: Module {
   public func definition() -> ModuleDefinition {
     Name("MindTubeView")
 
-    Events("log", "sleepTimer", "downloadProgress", "captionStyle", "desktopMode", "pictureInPicture")
+    Events("log", "sleepTimer", "downloadProgress", "captionStyle", "desktopMode", "pictureInPicture",
+           "windowControls")
 
     OnCreate {
       MindNowPlaying.shared.activateAudioSession()
       self.pruneStagedDownloads()
+      // The probe reads this on the main thread, so it is only touched there.
+      // JS subscribes before asking for the current value, so a change that
+      // lands in between is never lost.
+      DispatchQueue.main.async {
+        MindWindowControls.shared.onChange = { [weak self] insets in
+          self?.sendEvent("windowControls", insets)
+        }
+      }
     }
 
     OnDestroy {
@@ -80,6 +89,12 @@ public final class MindTubeViewModule: Module {
         port: settings.proxyPort.trimmingCharacters(in: .whitespacesAndNewlines),
         username: settings.proxyUsername, password: settings.proxyPassword
       ))
+      MindNowPlaying.shared.setButtons(
+        prev: settings.showMediaNotificationPrevButton,
+        next: settings.showMediaNotificationNextButton,
+        rewind: settings.showMediaNotificationRewindButton,
+        forward: settings.showMediaNotificationForwardButton
+      )
     }
 
     Function("setLocaleStrings") { (strings: [String: String]) in
@@ -135,6 +150,12 @@ public final class MindTubeViewModule: Module {
     }
 
     Function("getTranslationSupportedLanguages") { [String]() }
+
+    // Extra insets that keep content clear of the iPadOS window controls.
+    AsyncFunction("getWindowControlsInsets") { () -> [String: Double] in
+      MindWindowControls.shared.install()
+      return MindWindowControls.shared.insets
+    }.runOnQueue(.main)
 
     View(MindTubeView.self) {
       Events("onLoad", "onMessage")

@@ -38,7 +38,8 @@
     "ytDlpUpdated": "yt-dlp está actualizado",
     "undo": "Deshacer",
     "retry": "Reintentar",
-    "confirm": "Confirmar"
+    "confirm": "Confirmar",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Vídeos",
@@ -99,7 +100,13 @@
     "showFewerFormats": "Mostrar menos formatos",
     "pinnedFormat": "Fijado",
     "pinFormat": "Fijar como formato predeterminado",
-    "unpinFormat": "Desfijar formato predeterminado"
+    "unpinFormat": "Desfijar formato predeterminado",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "sleepTimer": {
     "label": "Temporizador de apagado",
@@ -159,7 +166,8 @@
     "notificationSummary_one": "{{count}} vídeo nuevo de {{channels}} canales",
     "notificationSummary_other": "{{count}} videos nuevos de {{channels}} canales",
     "notificationBody_one": "{{count}} video nuevo de {{channel}}",
-    "notificationBody_other": "{{count}} vídeos nuevos de {{channel}}"
+    "notificationBody_other": "{{count}} vídeos nuevos de {{channel}}",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "settings": {
     "hubHint": "Herramientas de reproducción, sincronización, importación y vista web en un solo lugar.",
@@ -412,7 +420,16 @@
     "dynamicColor": {
       "label": "Color dinámico",
       "hint": "Usar la paleta de colores del sistema."
-    }
+    },
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "native": {
     "format_bestQuality": "Mejor calidad",

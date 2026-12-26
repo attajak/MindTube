@@ -41,7 +41,8 @@
     "ytDlpUpdated": "yt-dlp jest aktualny",
     "undo": "Cofnij",
     "retry": "Ponów",
-    "confirm": "Potwierdź"
+    "confirm": "Potwierdź",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Filmy",
@@ -108,7 +109,13 @@
     "downloadIosHint": "Pobiera pojedynczy plik MP4, gdy jest dostępny. Pobieraj wyłącznie filmy, do których zapisywania masz uprawnienia.",
     "exportDownload": "Eksportuj",
     "downloadErrorSignInIos": "YouTube wymaga zalogowania się do obejrzenia tego filmu, co nie jest obsługiwane w systemie iOS.",
-    "downloadErrorFormatIos": "Dla tego filmu nie jest dostępny żaden zgodny progresywny format MP4."
+    "downloadErrorFormatIos": "Dla tego filmu nie jest dostępny żaden zgodny progresywny format MP4.",
+    "savedToFolder": "Zapisano w {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "update": {
     "check": "Sprawdź aktualizacje",
@@ -178,7 +185,8 @@
     "notificationSummary_other": "{{count}} nowych filmów z {{channels}} kanałów",
     "notificationBody_one": "{{count}} nowy film z {{channel}}",
     "notificationBody_other": "{{count}} nowy film z {{channel}}",
-    "communityPost": "Post społeczności"
+    "communityPost": "Post społeczności",
+    "fetchToastPartial": "Nie udało się odświeżyć niektórych kanałów"
   },
   "settings": {
     "label": "Ustawienia",
@@ -449,7 +457,16 @@
     "forceLandscape": "Wymuś tryb poziomy",
     "forceLandscapeDescription": "Utrzymuj aplikację w orientacji poziomej na telefonach, nawet gdy automatyczne obracanie jest wyłączone. System Android może zignorować to ustawienie na tabletach i rozłożonych urządzeniach składanych.",
     "feedPosts": "Posty społeczności na kanale",
-    "feedPostsDescription": "Sprawdzaj także zakładkę Posty każdego zapisanego kanału. Odświeżanie kanałów zużywa więcej danych."
+    "feedPostsDescription": "Sprawdzaj także zakładkę Posty każdego zapisanego kanału. Odświeżanie kanałów zużywa więcej danych.",
+    "openQueueOnLaunch": "Otwórz kolejkę przy uruchomieniu",
+    "openQueueOnLaunchHint": "Automatycznie wznawiaj kolejkę od ostatniego miejsca po uruchomieniu aplikacji.",
+    "toolbarButton": {
+      "loop": "Powtarzanie"
+    },
+    "showLoopButtonInHeader": "Pokaż przycisk powtarzania na pasku narzędzi",
+    "showDownloadButtonInHeader": "Pokaż przycisk pobierania na pasku narzędzi",
+    "lockScreenButtons": "Przyciski na ekranie blokady",
+    "lockScreenButtonsHint": "Na ekranie blokady znajduje się po jednym przycisku z każdej strony przycisku odtwarzania. Gdy włączone są przyciski przewijania do tyłu i do przodu, zajmują one te miejsca; wyłącz je, aby zamiast nich wyświetlać przyciski poprzedniego i następnego utworu."
   },
   "native": {
     "format_bestQuality": "Najlepsza jakość",

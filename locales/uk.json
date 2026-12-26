@@ -41,7 +41,8 @@
     "move": "Перемістити",
     "undo": "Відмінити",
     "retry": "Ще раз",
-    "confirm": "Підтвердити"
+    "confirm": "Підтвердити",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Відео",
@@ -106,7 +107,13 @@
     "useDownloadsFolder": "Обрати теку завантажень",
     "failedToSelectFolder": "Не вдалось обрати теку. Спробуйте ще раз.",
     "exportDownload": "Експорт",
-    "downloadErrorSignInIos": "YouTube запитує авторизацію для доступу до цього відео, не підтримується на iOS."
+    "downloadErrorSignInIos": "YouTube запитує авторизацію для доступу до цього відео, не підтримується на iOS.",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "update": {
     "check": "Перевірити оновлення",
@@ -176,7 +183,8 @@
     "notificationSummary_other": "{{count}} нових відео з {{channels}} каналів",
     "notificationBody_one": "{{count}} нове відео з {{channel}}",
     "notificationBody_other": "{{count}} нові відео з {{channel}}",
-    "communityPost": "Пост спільноти"
+    "communityPost": "Пост спільноти",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "settings": {
     "label": "Налаштування",
@@ -391,7 +399,16 @@
       "label": "Блокувати рекламу",
       "hint": "Вимкніть щоб дозволити YouTube показ реклами, для підтримки авторів."
     },
-    "feedPosts": "Пости спільноти в стрічці"
+    "feedPosts": "Пости спільноти в стрічці",
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "native": {
     "download_complete": "Завантаження завершено",
@@ -421,5 +438,8 @@
   },
   "history": {
     "cleared": "Історію очищено"
+  },
+  "extension": {
+    "refreshFeeds": "Оновити стрічки"
   }
 }

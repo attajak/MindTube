@@ -42,8 +42,10 @@ export interface SettingsSnapshot {
   clickbaitThumbnail: 'default' | 'hq1' | 'hq2' | 'hq3'
   playbackRate: number
   playbackQuality: string
+  loopVideo: boolean
   disableAutoplay: boolean
   restoreOnStart: boolean
+  openQueueOnLaunch: boolean
   pullToRefreshEnabled: boolean
   sponsorBlock: boolean
   blockAds: boolean
@@ -63,6 +65,8 @@ export interface SettingsSnapshot {
   showStarButtonInHeader: boolean
   showQueueButtonInHeader: boolean
   showScriptsButtonInHeader: boolean
+  showLoopButtonInHeader: boolean
+  showDownloadButtonInHeader: boolean
   // Order of the leading toolbar buttons (Android), and the ⋮ menu entries shown there.
   toolbarButtonOrder: ToolbarButtonId[]
   toolbarMenuButtons: MenuToolbarButtonId[]
@@ -162,6 +166,15 @@ export const normalizeSettings = <T extends Partial<SettingsSnapshot> | undefine
   }
   if (typeof data.showScriptsButtonInHeader !== 'boolean') {
     data.showScriptsButtonInHeader = true
+  }
+  if (typeof data.loopVideo !== 'boolean') {
+    data.loopVideo = false
+  }
+  if (typeof data.showLoopButtonInHeader !== 'boolean') {
+    data.showLoopButtonInHeader = false
+  }
+  if (typeof data.showDownloadButtonInHeader !== 'boolean') {
+    data.showDownloadButtonInHeader = true
   }
   data.toolbarButtonOrder = sanitizeToolbarButtonOrder(data.toolbarButtonOrder)
   data.toolbarMenuButtons = sanitizeToolbarMenuButtons(data.toolbarMenuButtons)
@@ -278,6 +291,7 @@ export const getSettingsSnapshot = (value: Partial<Store> | undefined = settings
   playbackQuality: typeof value?.playbackQuality === 'string' ? value.playbackQuality : 'auto',
   disableAutoplay: typeof value?.disableAutoplay === 'boolean' ? value.disableAutoplay : false,
   restoreOnStart: typeof value?.restoreOnStart === 'boolean' ? value.restoreOnStart : false,
+  openQueueOnLaunch: typeof value?.openQueueOnLaunch === 'boolean' ? value.openQueueOnLaunch : false,
   pullToRefreshEnabled: typeof value?.pullToRefreshEnabled === 'boolean' ? value.pullToRefreshEnabled : true,
   sponsorBlock: typeof value?.sponsorBlock === 'boolean' ? value.sponsorBlock : true,
   blockAds: typeof value?.blockAds === 'boolean' ? value.blockAds : true,
@@ -299,6 +313,10 @@ export const getSettingsSnapshot = (value: Partial<Store> | undefined = settings
   showQueueButtonInHeader: typeof value?.showQueueButtonInHeader === 'boolean' ? value.showQueueButtonInHeader : true,
   showScriptsButtonInHeader:
     typeof value?.showScriptsButtonInHeader === 'boolean' ? value.showScriptsButtonInHeader : true,
+  loopVideo: Boolean(value?.loopVideo),
+  showLoopButtonInHeader: Boolean(value?.showLoopButtonInHeader),
+  showDownloadButtonInHeader:
+    typeof value?.showDownloadButtonInHeader === 'boolean' ? value.showDownloadButtonInHeader : true,
   toolbarButtonOrder: sanitizeToolbarButtonOrder(value?.toolbarButtonOrder),
   toolbarMenuButtons: sanitizeToolbarMenuButtons(value?.toolbarMenuButtons),
   showMediaNotificationPrevButton:
@@ -356,6 +374,7 @@ export const settings$ = observable<Store>({
   playbackQuality: 'auto',
   disableAutoplay: false,
   restoreOnStart: false,
+  openQueueOnLaunch: false,
   pullToRefreshEnabled: true,
   sponsorBlock: true,
   blockAds: true,
@@ -375,6 +394,9 @@ export const settings$ = observable<Store>({
   showStarButtonInHeader: true,
   showQueueButtonInHeader: true,
   showScriptsButtonInHeader: true,
+  loopVideo: false,
+  showLoopButtonInHeader: false,
+  showDownloadButtonInHeader: true,
   toolbarButtonOrder: defaultToolbarButtonOrder,
   toolbarMenuButtons: [],
   showMediaNotificationPrevButton: true,

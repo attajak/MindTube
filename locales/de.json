@@ -26,7 +26,8 @@
     "ytDlpUpdated": "yt-dlp ist auf dem neuesten Stand",
     "clearAll": "Alles leeren",
     "undo": "Rückgängig",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Videos",
@@ -78,7 +79,13 @@
     "downloadErrorSignIn": "YouTube verlangt für dieses Video, dass du angemeldet bist. Aktiviere die Option „Meine Cookies verwenden“ und versuche es erneut.",
     "downloadErrorFormat": "Dieses Format ist nicht mehr verfügbar. Lade die Formate erneut und wähle ein anderes aus.",
     "downloadErrorNetwork": "YouTube konnte nicht erreicht werden. Überprüfe deine Verbindung und versuche es erneut.",
-    "failedToLoadFormats": "Das Laden der Formate ist fehlgeschlagen"
+    "failedToLoadFormats": "Das Laden der Formate ist fehlgeschlagen",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "label": "Einstellungen",
@@ -211,7 +218,20 @@
     "preferencesComments": "Kommentare",
     "sidebar": "Seitenleiste",
     "preferencesYouTubeHint": "YouTube-Voreinstellungen",
-    "preferencesMindTubeHint": "MindTube-Voreinstellungen"
+    "preferencesMindTubeHint": "MindTube-Voreinstellungen",
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "showMediaNotificationPrevButton": "„Vorheriges“-Schaltfläche anzeigen",
+    "showMediaNotificationNextButton": "„Nächstes“-Schaltfläche anzeigen",
+    "showMediaNotificationRewindButton": "„Zurückspulen“-Schaltfläche anzeigen",
+    "showMediaNotificationForwardButton": "„Vorspulen“-Schaltfläche anzeigen",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "sync": {
     "label": "Synchronisieren",
@@ -265,7 +285,8 @@
     "emptyActionFetchNow": "Jetzt abrufen",
     "fetchToastRunning": "Auffrischen läuft bereits",
     "emptyActionAllFolders": "Alles anzeigen",
-    "removeTitle": "{{title}} entfernen?"
+    "removeTitle": "{{title}} entfernen?",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "bookmarks": {
     "removed": "Lesezeichen entfernt",
@@ -284,5 +305,8 @@
     "format_audio": "Audio ({{ext}})",
     "download_complete": "Herunterladen abgeschlossen",
     "download_failed": "Herunterladen fehlgeschlagen"
+  },
+  "extension": {
+    "refreshFeeds": "Feeds aktualisieren"
   }
 }

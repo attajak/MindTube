@@ -31,7 +31,8 @@
     "ytDlpUpdated": "yt-dlp уже обновлён",
     "undo": "Отменить",
     "retry": "Повторить",
-    "confirm": "Подтвердить"
+    "confirm": "Подтвердить",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Видео",
@@ -98,7 +99,13 @@
     "downloadIosHint": "Скачивает единый MP4-файл, если он доступен. Скачивайте только те видео, которые вам разрешено сохранять.",
     "exportDownload": "Экспортировать",
     "downloadErrorSignInIos": "Для этого видео YouTube требует входа в аккаунт, что не поддерживается на iOS.",
-    "downloadErrorFormatIos": "Для этого видео недоступен совместимый прогрессивный формат MP4."
+    "downloadErrorFormatIos": "Для этого видео недоступен совместимый прогрессивный формат MP4.",
+    "savedToFolder": "Сохранено в {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "label": "Настройки",
@@ -369,7 +376,16 @@
     "forceLandscape": "Принудительная альбомная ориентация",
     "forceLandscapeDescription": "Сохранять альбомную ориентацию приложения на телефонах, даже если автоповорот отключён. Android может игнорировать эту настройку на планшетах и раскрытых складных устройствах.",
     "feedPosts": "Записи сообществ в ленте",
-    "feedPostsDescription": "Также проверять вкладку «Записи» у каждого сохраненного канала. Обновление лент расходует больше трафика."
+    "feedPostsDescription": "Также проверять вкладку «Записи» у каждого сохраненного канала. Обновление лент расходует больше трафика.",
+    "openQueueOnLaunch": "Открывать очередь при запуске",
+    "openQueueOnLaunchHint": "Автоматически возобновлять очередь с места остановки при запуске приложения.",
+    "toolbarButton": {
+      "loop": "Повтор"
+    },
+    "showLoopButtonInHeader": "Показывать кнопку «Повтор» на панели инструментов",
+    "showDownloadButtonInHeader": "Показывать кнопку «Скачать» на панели инструментов",
+    "lockScreenButtons": "Кнопки на экране блокировки",
+    "lockScreenButtonsHint": "На экране блокировки слева и справа от кнопки воспроизведения — по одной кнопке. Когда «Перемотка назад» и «Перемотка вперед» включены, они занимают эти места. Отключите их, чтобы показывать «Предыдущий» и «Следующий»."
   },
   "sync": {
     "label": "Синхронизация",
@@ -449,7 +465,8 @@
     "notificationSummary_other": "{{count}} новых видео с {{channels}} каналов",
     "notificationBody_one": "{{count}} новое видео от {{channel}}",
     "notificationBody_other": "{{count}} новых видео от {{channel}}",
-    "communityPost": "Запись сообщества"
+    "communityPost": "Запись сообщества",
+    "fetchToastPartial": "Не удалось обновить некоторые каналы"
   },
   "changelog": {
     "label": "Журнал изменений",

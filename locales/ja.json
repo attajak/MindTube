@@ -1,1 +1,34 @@
-{}
+{
+  "buttons": {
+    "paste": "Paste"
+  },
+  "modals": {
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
+  },
+  "feeds": {
+    "fetchToastPartial": "Some channels could not be refreshed"
+  },
+  "settings": {
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "showMediaNotificationPrevButton": "前へボタンを表示",
+    "showMediaNotificationNextButton": "次へボタンを表示",
+    "showMediaNotificationRewindButton": "巻き戻しボタンを表示",
+    "showMediaNotificationForwardButton": "早送りボタンを表示",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
+  },
+  "extension": {
+    "refreshFeeds": "フィードを更新"
+  }
+}

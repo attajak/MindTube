@@ -28,7 +28,8 @@
     "ytDlpUpdated": "yt-dlp sudah versi terbaru",
     "undo": "Batalkan",
     "confirm": "Konfirmasi",
-    "retry": "Coba lagi"
+    "retry": "Coba lagi",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Video",
@@ -89,7 +90,13 @@
     "unpinFormat": "Lepaskan sematan format default",
     "sharePageUrl": "URL Halaman",
     "shareVideoUrl": "URL Video",
-    "shareIncludePosition": "Sertakan posisi saat ini"
+    "shareIncludePosition": "Sertakan posisi saat ini",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "label": "Pengaturan",
@@ -325,7 +332,16 @@
     "dynamicColor": {
       "label": "Warna dinamis",
       "hint": "Gunakan palet warna sistem Anda."
-    }
+    },
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "sync": {
     "label": "Sinkronisasi",
@@ -413,7 +429,8 @@
     "emptyTitleWaiting": "Menunggu pembaruan feed",
     "emptyBodyWaiting": "Channel tersimpan Anda sudah siap. Biarkan aplikasi tetap terbuka sebentar atau buka kembali nanti, dan upload terbaru akan muncul di sini.",
     "removeTitle": "Hapus {{title}}?",
-    "removeMessage": "Ini akan menghapus channel dari Pustaka dan membersihkan video feed-nya."
+    "removeMessage": "Ini akan menghapus channel dari Pustaka dan membersihkan video feed-nya.",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "native": {
     "format_bestQuality": "Kualitas terbaik",

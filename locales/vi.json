@@ -38,7 +38,8 @@
     "ytDlpUpdated": "yt-dlp đang ở phiên bản mới nhất",
     "undo": "Hoàn tác",
     "confirm": "Xác nhận",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Đoạn phim",
@@ -116,7 +117,8 @@
     "emptyActionAllFolders": "Hiện tất cả",
     "emptyTitleWaiting": "Đang đợi cập nhật từ trang",
     "emptyBodyWaiting": "Các kênh đã lưu đã sẵn sàng. Giữ ứng dụng mở một lúc hoặc mở lại sau, và các đăng tải mới sẽ hiện ở đây.",
-    "removeTitle": "Loại bỏ {{title}}?"
+    "removeTitle": "Loại bỏ {{title}}?",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "modals": {
     "editBookmark": "Chỉnh sửa dấu trang",
@@ -135,7 +137,13 @@
     "downloadFailed": "Tải thất bại",
     "failedToLoadFormats": "Mở định dạng thất bại",
     "playbackSpeed": "Tốc độ phát",
-    "playbackQuality": "Chất lượng phát"
+    "playbackQuality": "Chất lượng phát",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "showOriginalVideoTitle": "Hiện tiêu đề gốc",
@@ -159,7 +167,20 @@
       "defaultLabel": "Cỡ chữ",
       "defaultHint": "Tùy chỉnh cỡ chữ của YouTube."
     },
-    "appearance": "Giao diện"
+    "appearance": "Giao diện",
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "showMediaNotificationPrevButton": "Hiện nút Trước",
+    "showMediaNotificationNextButton": "Hiện nút Tiếp theo",
+    "showMediaNotificationRewindButton": "Hiện nút Tua lại",
+    "showMediaNotificationForwardButton": "Hiện nút Tua đi",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "native": {
     "format_bestQualityDesc": "Lên đến {{height}}p cho đoạn phim + âm thanh",
@@ -182,5 +203,8 @@
   },
   "folders": {
     "removed": "Đã xoá thư mục {{name}}"
+  },
+  "extension": {
+    "refreshFeeds": "Làm mới nguồn cấp"
   }
 }

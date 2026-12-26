@@ -28,7 +28,8 @@
     "ytDlpUpdated": "yt-dlp 已是最新版本",
     "undo": "撤销",
     "confirm": "确认",
-    "retry": "重试"
+    "retry": "重试",
+    "paste": "Paste"
   },
   "library": {
     "videos": "视频",
@@ -89,7 +90,13 @@
     "showFewerFormats": "显示较少格式",
     "pinnedFormat": "已固定",
     "pinFormat": "固定为默认格式",
-    "unpinFormat": "取消固定默认格式"
+    "unpinFormat": "取消固定默认格式",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "label": "设置",
@@ -331,7 +338,16 @@
     "dynamicColor": {
       "label": "动态配色",
       "hint": "使用您的系统调色板。"
-    }
+    },
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "sync": {
     "label": "同步",
@@ -391,7 +407,8 @@
     "emptyTitleWaiting": "等待订阅源更新",
     "emptyBodyWaiting": "您保存的频道已准备就绪。请保持应用打开片刻或稍后重新打开，近期上传内容将显示在此处。",
     "removeTitle": "移除 {{title}}？",
-    "removeMessage": "这将从媒体库中移除该频道并清除其订阅源视频。"
+    "removeMessage": "这将从媒体库中移除该频道并清除其订阅源视频。",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "changelog": {
     "label": "更新日志",

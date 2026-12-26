@@ -5,7 +5,7 @@ import { installClickbaitThumbnails } from './clickbait'
 import { injectCSS } from './css'
 import { initMindTube } from './mindtube'
 import { handleMutations, handleVideoPlayer } from './player'
-import { emit } from './utils'
+import { emit, whenRootReady } from './utils'
 import { handleDialogs } from './dialogs'
 import { handleMenu } from './menu'
 import { pinchToZoom } from './pinch'
@@ -19,6 +19,7 @@ import { installIOSFullscreen } from './ios-fullscreen'
 import { installSystemCaptionStyle } from './captions'
 import { installEncodedAuthorNameFix } from './author-names'
 import { guardMediaSessionHandlers, installBackgroundGuard } from './background-guard'
+import { installIOSMediaSession } from './ios-media-session'
 import { installSplitView, navigateWatch, setMuted, setNativeMini } from './split-view'
 import { installPlayerGestures } from './player-gestures'
 
@@ -40,8 +41,9 @@ try {
   }
 
   window.MindTube = initMindTube()
+  installIOSMediaSession()
   installIOSFullscreen()
-  if ((window as any).MindTubeNoAdRequests) installNoAdWatchLinks()
+  if ((window as any).MindTubeNoAdRequests) installNoAdWatchLinks(navigateWatch)
   ;(window.MindTube as any).setMuted = setMuted
   ;(window.MindTube as any).setNativeMini = setNativeMini
   ;(window.MindTube as any).navigateWatch = navigateWatch
@@ -53,19 +55,12 @@ try {
     intercept()
   }
 
-  if (document.documentElement) {
+  whenRootReady(() => {
     injectCSS()
     installSystemCaptionStyle()
     emit('onload')
     initObserver()
-  } else {
-    document.addEventListener('DOMContentLoaded', () => {
-      injectCSS()
-      installSystemCaptionStyle()
-      emit('onload')
-      initObserver()
-    })
-  }
+  })
 
   // YouTube pauses playback with a "Continue watching?" prompt once _lact goes
   // stale for hours. Refreshing it every minute keeps the session active for
@@ -104,7 +99,13 @@ async function initObserver() {
     installBackgroundGuard()
   }
 
-  pinchToZoom()
+  // The viewport tag it rewrites is in a <head> that is not parsed yet when
+  // this runs at document start.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', pinchToZoom, { once: true })
+  } else {
+    pinchToZoom()
+  }
 }
 
 function installDoubleTapGestures() {

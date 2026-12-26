@@ -34,7 +34,8 @@
     "browse": "瀏覽",
     "updateYtDlp": "更新 yt-dlp",
     "updating": "更新中...",
-    "ytDlpUpdated": "yt-dlp 已是最新"
+    "ytDlpUpdated": "yt-dlp 已是最新",
+    "paste": "Paste"
   },
   "library": {
     "videos": "影片",
@@ -70,7 +71,13 @@
     "downloadComplete": "下載完成",
     "downloadFailed": "下載失敗",
     "failedToLoadFormats": "無法載入格式",
-    "playbackSpeed": "播放速度"
+    "playbackSpeed": "播放速度",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "sleepTimer": {
     "label": "睡眠計時器",
@@ -125,6 +132,25 @@
     "emptyTitleWaiting": "等待訂閱源更新",
     "emptyBodyWaiting": "您儲存的頻道已準備就緒。 將應用程式保持開啟狀態一段時間或稍後重新打開，最近上傳的內容將顯示在此。",
     "removeTitle": "刪除 {{title}}？",
-    "removeMessage": "這將從資料庫中刪除該頻道並清除其訂閱源影片。"
+    "removeMessage": "這將從資料庫中刪除該頻道並清除其訂閱源影片。",
+    "fetchToastPartial": "Some channels could not be refreshed"
+  },
+  "settings": {
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "showMediaNotificationPrevButton": "顯示「上一個」按鈕",
+    "showMediaNotificationNextButton": "顯示「下一個」按鈕",
+    "showMediaNotificationRewindButton": "顯示倒轉按鈕",
+    "showMediaNotificationForwardButton": "顯示快轉按鈕",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
+  },
+  "extension": {
+    "refreshFeeds": "重新整理動態"
   }
 }

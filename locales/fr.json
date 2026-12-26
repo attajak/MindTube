@@ -31,7 +31,8 @@
     "ytDlpUpdated": "yt-dlp est à jour",
     "undo": "Défaire",
     "retry": "Réessayer",
-    "confirm": "Confirmer"
+    "confirm": "Confirmer",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Vidéos",
@@ -92,7 +93,13 @@
     "showFewerFormats": "Afficher moins de formats",
     "pinnedFormat": "Épinglé",
     "pinFormat": "Définir comme format par défaut",
-    "unpinFormat": "Désélectionner le format par défaut"
+    "unpinFormat": "Désélectionner le format par défaut",
+    "savedToFolder": "Enregistré dans {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "label": "Paramètres",
@@ -360,7 +367,16 @@
     "forceLandscape": "Forcer l'orientation paysage",
     "forceLandscapeDescription": "Veillez à ce que l'application reste en mode paysage sur les téléphones, même lorsque la rotation automatique est désactivée. Android peut ne pas tenir compte de ce paramètre sur les tablettes et les appareils pliables dépliés.",
     "feedPosts": "Publications de la communauté dans le fil d'actualité",
-    "feedPostsDescription": "Pensez également à consulter l'onglet « Publications » de chaque chaîne enregistrée. L'actualisation des flux consomme davantage de données."
+    "feedPostsDescription": "Pensez également à consulter l'onglet « Publications » de chaque chaîne enregistrée. L'actualisation des flux consomme davantage de données.",
+    "openQueueOnLaunch": "Ouvrir la file d'attente au démarrage",
+    "openQueueOnLaunchHint": "Reprendre automatiquement la file d'attente là où elle s'était arrêtée au lancement de l'application.",
+    "toolbarButton": {
+      "loop": "Boucle"
+    },
+    "showLoopButtonInHeader": "Afficher le bouton « Boucle » dans la barre d'outils",
+    "showDownloadButtonInHeader": "Afficher le bouton « Télécharger » dans la barre d'outils",
+    "lockScreenButtons": "Boutons de l'écran de verrouillage",
+    "lockScreenButtonsHint": "L'écran de verrouillage comporte un bouton de chaque côté de la touche « Lecture ». Les boutons « Retour rapide » et « Avance rapide » s'affichent à ces emplacements lorsqu'ils sont activés ; désactivez-les pour afficher à la place les boutons « Précédent » et « Suivant »."
   },
   "sync": {
     "label": "Synchronisation",
@@ -440,7 +456,8 @@
     "notificationSummary_other": "{{count}} nouvelles vidéos provenant de {{channels}} chaînes",
     "notificationBody_one": "{{count}} nouvelle vidéo de {{channel}}",
     "notificationBody_other": "{{count}} nouvelles vidéos de la chaîne {{channel}}",
-    "communityPost": "Message de la communauté"
+    "communityPost": "Message de la communauté",
+    "fetchToastPartial": "Certaines chaînes n'ont pas pu être actualisées"
   },
   "changelog": {
     "label": "Journal des modifications",

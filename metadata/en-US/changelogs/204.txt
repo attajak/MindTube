@@ -1,0 +1,14 @@
+- Add pull to refresh and a refresh button to Feeds, and retry failed feeds sooner
+- Add a pinnable Loop toolbar button and an option to hide the Download button
+- Add a setting to start autoplaying from the queue on launch
+- Redesign the download modal with clipboard paste support and clearer download status
+- Embed metadata and cover art in Opus downloads
+- Apply the channel blocklist to community posts and polls
+- Show Previous/Next on the iOS lock screen instead of skip buttons
+- Keep the toolbar clear of iPadOS window controls and keep iPad fullscreen open on rotation
+- Block ads more reliably on Android by injecting the content script at document start
+- Match the user agent Chrome version to the WebView on Android
+- Speed up video start by handling YouTube's ad wait and recommended-video links
+- Fix download folder label, Clear all layout, invisible dialog input, and keep Like/Dislike visible when hiding Ask
+- Fix Save to Photos crash and iOS TestFlight Python framework packaging
+- Update translations

@@ -11,7 +11,7 @@ import { EmbedVideoModal } from '@/components/modal/EmbedVideoModal'
 import MindTubeViewModule, { MindTubeView } from '@/modules/mind-tube-view'
 import { AppState, StyleSheet, View } from 'react-native'
 import { setPageUrl } from '@/lib/page'
-import { advanceQueue, trackQueuePlaying } from '@/lib/queue'
+import { advanceQueue, trackQueuePlaying, getQueueLaunchUrl } from '@/lib/queue'
 import { getLastPlaying } from '@/lib/last-playing'
 import { normalizeUrl } from '@/lib/url'
 import { showToast } from '@/lib/toast'
@@ -146,6 +146,7 @@ const getContentSettingsSnapshot = () => {
     blockAds,
     playbackRate,
     playbackQuality,
+    loopVideo,
     disableAutoplay,
     miniPlayer,
     pictureInPicture,
@@ -156,12 +157,17 @@ const getContentSettingsSnapshot = () => {
     translationTargetLanguage,
     replaceWatchNavigation,
     useSystemCaptionStyle,
+    showMediaNotificationPrevButton,
+    showMediaNotificationNextButton,
+    showMediaNotificationRewindButton,
+    showMediaNotificationForwardButton,
   } = settings$.get()
   return {
     sponsorBlock,
     blockAds,
     playbackRate,
     playbackQuality,
+    loopVideo,
     disableAutoplay,
     miniPlayer,
     pictureInPicture,
@@ -171,6 +177,11 @@ const getContentSettingsSnapshot = () => {
     translateComments: !isWeb && translateComments && Boolean(translationTargetLanguage),
     replaceWatchNavigation,
     captionStyle: useSystemCaptionStyle ? getSystemCaptionStyle() : null,
+    // iOS takes the lock screen buttons from the page (content/ios-media-session.ts).
+    showMediaNotificationPrevButton,
+    showMediaNotificationNextButton,
+    showMediaNotificationRewindButton,
+    showMediaNotificationForwardButton,
   }
 }
 
@@ -393,6 +404,7 @@ const DesktopTabView: React.FC<{
   useObserveEffect(settings$.blockAds, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackRate, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackQuality, () => syncSettingsToWebview())
+  useObserveEffect(settings$.loopVideo, () => syncSettingsToWebview())
   useObserveEffect(settings$.disableAutoplay, () => syncSettingsToWebview())
   useObserveEffect(settings$.miniPlayer, () => syncSettingsToWebview())
   useObserveEffect(settings$.pictureInPicture, () => syncSettingsToWebview())
@@ -642,17 +654,21 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     }
     // Start straight on the last playing video with its position in the url:
     // loading home first and letting the page restore itself loads twice, the
-    // first time from 0.
-    const lastPlaying = settings$.restoreOnStart.get() ? getLastPlaying() : undefined
+    // first time from 0. An unfinished queue takes precedence over the last
+    // playing video when both settings are on.
+    const queueUrl = settings$.openQueueOnLaunch.get() ? getQueueLaunchUrl() : undefined
+    const startUrl = queueUrl ?? (settings$.restoreOnStart.get() ? getLastPlaying()?.url : undefined)
     const home = isYTMusic ? 'https://music.youtube.com' : 'https://m.youtube.com'
-    if (lastPlaying) {
+    if (startUrl) {
       restored = true
-      const url = normalizeUrl(lastPlaying.url)
+      const url = normalizeUrl(startUrl)
       // In the split view the restored video belongs to the player, and the
-      // browsing webview still needs a page of its own to come back to.
+      // browsing webview still needs a page of its own to come back to. Only
+      // youtube.com videos reach the player, and YouTube Music on the browsing
+      // side would close it (see setSplitPageUrl), so that page is YouTube.
       if (isSplitWatchEnabled() && isWatchUrl(url)) {
         skipFirstUrlObserve.current = true
-        ui$.url.set(home)
+        ui$.url.set('https://m.youtube.com')
         openInPlayer(url)
         return
       }
@@ -1042,6 +1058,7 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   useObserveEffect(settings$.blockAds, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackRate, () => syncSettingsToWebview())
   useObserveEffect(settings$.playbackQuality, () => syncSettingsToWebview())
+  useObserveEffect(settings$.loopVideo, () => syncSettingsToWebview())
   useObserveEffect(settings$.disableAutoplay, () => syncSettingsToWebview())
   useObserveEffect(settings$.miniPlayer, () => syncSettingsToWebview())
   useObserveEffect(settings$.pictureInPicture, () => syncSettingsToWebview())
@@ -1051,6 +1068,10 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
   useObserveEffect(settings$.translateComments, () => syncSettingsToWebview())
   useObserveEffect(settings$.translationTargetLanguage, () => syncSettingsToWebview())
   useObserveEffect(settings$.useSystemCaptionStyle, () => syncSettingsToWebview())
+  useObserveEffect(settings$.showMediaNotificationPrevButton, () => syncSettingsToWebview())
+  useObserveEffect(settings$.showMediaNotificationNextButton, () => syncSettingsToWebview())
+  useObserveEffect(settings$.showMediaNotificationRewindButton, () => syncSettingsToWebview())
+  useObserveEffect(settings$.showMediaNotificationForwardButton, () => syncSettingsToWebview())
 
   // Track whether Android runs us on a desktop-class screen. The manual
   // desktop-site override only lasts for one such session, so drop it whenever

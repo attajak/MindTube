@@ -41,7 +41,8 @@
     "ytDlpUpdated": "yt-dlp güncel",
     "undo": "Geri al",
     "retry": "Yeniden dene",
-    "confirm": "Onayla"
+    "confirm": "Onayla",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Videolar",
@@ -102,7 +103,13 @@
     "showFewerFormats": "Daha az biçim göster",
     "pinnedFormat": "Sabitlendi",
     "pinFormat": "Varsayılan biçim olarak sabitle",
-    "unpinFormat": "Varsayılan biçim sabitlemesini kaldır"
+    "unpinFormat": "Varsayılan biçim sabitlemesini kaldır",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "update": {
     "check": "Güncellemeleri denetle",
@@ -171,7 +178,8 @@
     "notificationSummary_one": "{{channels}} kanaldan {{count}} yeni video",
     "notificationSummary_other": "{{channels}} kanaldan {{count}} yeni video",
     "notificationBody_one": "{{channel}} kanalından {{count}} yeni video",
-    "notificationBody_other": "{{channel}} kanalından {{count}} yeni video"
+    "notificationBody_other": "{{channel}} kanalından {{count}} yeni video",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "settings": {
     "label": "Ayarlar",
@@ -427,7 +435,16 @@
     },
     "googleLoginCookieHint": "Google ile oturum açma işlemi, web görünümünde genellikle çalışmaz. Oturum açtığınız bir tarayıcıdan çerezleri enjekte etmeniz gerekebilir.",
     "cookieFaq": "Çerezler nasıl enjekte edilir",
-    "injectCookieAction": "Çerez enjekte et"
+    "injectCookieAction": "Çerez enjekte et",
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "native": {
     "format_bestQuality": "En iyi kalite",

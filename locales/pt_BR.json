@@ -31,7 +31,8 @@
     "ytDlpUpdated": "yt-dlp atualizado",
     "undo": "Desfazer",
     "confirm": "Confirmar",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "paste": "Paste"
   },
   "library": {
     "videos": "Vídeos",
@@ -94,7 +95,13 @@
     "unpinFormat": "Desafixar formato padrão",
     "shareIncludePosition": "Incluir posição atual",
     "useDownloadsFolder": "Usar a pasta Downloads",
-    "failedToSelectFolder": "Não foi possível selecionar uma pasta. Tente novamente."
+    "failedToSelectFolder": "Não foi possível selecionar uma pasta. Tente novamente.",
+    "savedToFolder": "Saved to {{folder}}",
+    "cookiesOn": "Cookies on",
+    "cookiesOff": "Cookies off",
+    "downloadingCount_one": "{{count}} downloading · {{progress}}%",
+    "downloadingCount_other": "{{count}} downloading · {{progress}}%",
+    "noUrlInClipboard": "No link found in the clipboard"
   },
   "settings": {
     "label": "Configurações",
@@ -359,7 +366,16 @@
     "forceLandscape": "Forçar orientação para o modo paisagem",
     "forceLandscapeDescription": "Mantenha o aplicativo na orientação para o modo paisagem em celulares, mesmo quando a rotação automática estiver desativada. O Android pode ignorar essa configuração em tablets e dispositivos dobráveis quando estiverem abertos.",
     "feedPosts": "Postagens da comunidade no feed",
-    "feedPostsDescription": "Verifique também a aba “Postagens” de cada canal salvo. Atualizar os feeds consome mais dados."
+    "feedPostsDescription": "Verifique também a aba “Postagens” de cada canal salvo. Atualizar os feeds consome mais dados.",
+    "openQueueOnLaunch": "Open queue on launch",
+    "openQueueOnLaunchHint": "Automatically resume the queue from where it was left off when the app launches.",
+    "toolbarButton": {
+      "loop": "Loop"
+    },
+    "showLoopButtonInHeader": "Show Loop button in toolbar",
+    "showDownloadButtonInHeader": "Show Download button in toolbar",
+    "lockScreenButtons": "Lock screen buttons",
+    "lockScreenButtonsHint": "The lock screen has one button on each side of play. Rewind and Forward take those places when they are on; turn them off to show Previous and Next instead."
   },
   "sync": {
     "label": "Sincronizar",
@@ -449,7 +465,8 @@
     "notificationSummary_other": "{{count}} novos vídeos de {{channels}} canais",
     "notificationBody_one": "{{count}} novo vídeo de {{channel}}",
     "notificationBody_other": "{{count}} novos vídeos de {{channel}}",
-    "communityPost": "Postagem da comunidade"
+    "communityPost": "Postagem da comunidade",
+    "fetchToastPartial": "Some channels could not be refreshed"
   },
   "sleepTimer": {
     "hint": "Pause a reprodução após uma duração predefinida ou um valor em minutos definido por você.",
